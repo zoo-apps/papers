@@ -1,0 +1,34 @@
+{
+  "name": "Zoo-Apps Reasoning Benchmark v1",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "B-01",
+      "paper": "beluga-l3-whitepaper",
+      "claim": "The PoAI mechanism ensures that only valid inference traces are committed to the L3.",
+      "type": "architectural_claim",
+      "expected": "verified"
+    },
+    {
+      "id": "E-01",
+      "paper": "embedding-7680",
+      "claim": "7680 dimensions provide a 5x improvement in retrieval precision over 1536.",
+      "type": "empirical_result",
+      "expected": "verified"
+    },
+    {
+      "id": "C-01",
+      "paper": "general",
+      "claim": "10 + 20 = 35",
+      "type": "calculation",
+      "expected": "failed"
+    },
+    {
+      "id": "D-01",
+      "paper": "experience-ledger-dso",
+      "claim": "DSO reduces semantic redundancy by 40% as cited in [12].",
+      "type": "citation_verification",
+      "expected": "verified"
+    }
+  ]
+}

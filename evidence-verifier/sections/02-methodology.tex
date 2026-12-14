@@ -1,0 +1,7 @@
+Our verifier implementation utilizes a multi-stage pipeline:
+\begin{itemize}
+    \item \textbf{Extraction:} Parsing LaTeX source code to isolate claims using the \texttt{pylatexenc} parser.
+    \item \textbf{Classification:} Categorizing claims into empirical, architectural, or calculative types.
+    \item \textbf{Verification:} Cross-referencing citations against the \texttt{shared/bibliography} and validating arithmetic operations.
+\end{itemize}
+The system is designed to interface with PaperQA-style retrieval to provide context-aware verification of complex reasoning chains.
