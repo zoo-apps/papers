@@ -3,7 +3,7 @@
     "id": "zen8-neural-moe",
     "title": "Zen 8: Neural Mixture of Experts",
     "subtitle": "Infinite Context, Continuous Learning, and Adaptive Depth",
-    "abstract": "Static foundation models separate learning from deployment, leaving parameters frozen while sequences outgrow fixed attention windows. We introduce Zen 8 (Neural MoE), an adaptive-intelligence architecture upcycled from open-weight Zen 7 (35B-A3B), coupling a bounded Sliding Query-Sparse Attention (QSA) ring-eviction window to an O(1) nonlinear Titans / Jin 2 Test-Time Training (TTT-MLP) fast-weight state that consolidates compressible structure causally before KV pages are recycled. Organized across five capabilities\u2014Neural Plasticity, Neural Editing, Neural Hacking, Infinite Context (measuring compressible retention and verbatim recall separately under Shannon limits), and Adaptive Depth\u2014the paper specifies ring-eviction consolidation, spectral collapse guards, bit-exact transactional rollback, and falsifiable M0/M0b qualification criteria (Research Preview Alpha; no held-out gain claimed prior to verified runs).",
+    "abstract": "Static foundation models separate learning from deployment, leaving parameters frozen while sequences outgrow fixed attention windows. We introduce Zen 8 (Neural MoE), an adaptive-intelligence architecture upcycled from open-weight Zen 7 (35B-A3B), coupling a bounded Sliding Query-Sparse Attention (QSA) ring-eviction window to an O(1) nonlinear Titans / Jin 2 Test-Time Training (TTT-MLP) fast-weight state that consolidates compressible structure causally before KV pages are recycled. Organized across five capabilities—Neural Plasticity, Neural Editing, Neural Hacking, Infinite Context (measuring compressible retention and verbatim recall separately under Shannon limits), and Adaptive Depth—the paper specifies ring-eviction consolidation, spectral collapse guards, bit-exact transactional rollback, and falsifiable M0/M0b qualification criteria (Research Preview Alpha; no held-out gain claimed prior to verified runs).",
     "pillar": "zen-models",
     "zips": [
       "ZIP-0413",
@@ -46,7 +46,7 @@
     "id": "zen7",
     "title": "Zen 7 (35B-A3B) and Learning During Use",
     "subtitle": "Fast Weights, Sparse Attention, and Runtime Recurrence",
-    "abstract": "What survives a context reset? We trace the relationship between fast-weight memory, the Transformer, and test-time training, then examine which parts of Zen 7 change within a sequence, across tasks, and between releases. Built as an open-weight 35B-A3B Sparse Hybrid MoE combining Gated DeltaNet linear recurrence, Query-Sparse Attention, 1\u20139x runtime core recurrence, and null-space orthogonalized alignment. On a 1,214-question suite, the 8-bit configuration answered 56 more questions correctly than a BF16 reference while separating empirical comparison from open test-time adaptation hypotheses.",
+    "abstract": "What survives a context reset? We trace the relationship between fast-weight memory, the Transformer, and test-time training, then examine which parts of Zen 7 change within a sequence, across tasks, and between releases. Built as an open-weight 35B-A3B Sparse Hybrid MoE combining Gated DeltaNet linear recurrence, Query-Sparse Attention, 1–9x runtime core recurrence, and null-space orthogonalized alignment. On a 1,214-question suite, the 8-bit configuration answered 56 more questions correctly than a BF16 reference while separating empirical comparison from open test-time adaptation hypotheses.",
     "pillar": "zen-models",
     "zips": [
       "ZIP-0413",
@@ -90,7 +90,7 @@
     "id": "zen6",
     "title": "Zen 6: Hybrid Attention-State-Space Architecture, Nano Edge Inference, and Cyber Specialization",
     "subtitle": "Hadamard-Rotated 1.58-Bit Ternary Checkpoints (2B/4B/9B/27B) and Deterministic Oracle-RL",
-    "abstract": "Synthesizes the sixth-generation Zen 6 open-weight family across its Apache-2.0 hybrid 3:1 Gated-DeltaNet + GQA ternary checkpoints (Zen 6 Nano 2B/4B/9B and Zen 6 27B across 21 Hugging Face repositories) and the Zen 6 Cyber enclave specialization track (1T-param MoE flagship, 27B Cyber-Edge, and Cyber-Coder trained against deterministic proof, patch, and scope oracles). Hybrid Muon + AdamW STE-QAT converges cross-entropy across 4B/9B/27B while mutating only 0.394%\u20131.022% of ternary trits, delivering fast grounded agent sessions on edge CUDA and Apple Silicon hardware.",
+    "abstract": "Synthesizes the sixth-generation Zen 6 open-weight family across its Apache-2.0 hybrid 3:1 Gated-DeltaNet + GQA ternary checkpoints (Zen 6 Nano 2B/4B/9B and Zen 6 27B across 21 Hugging Face repositories) and the Zen 6 Cyber enclave specialization track (1T-param MoE flagship, 27B Cyber-Edge, and Cyber-Coder trained against deterministic proof, patch, and scope oracles). Hybrid Muon + AdamW STE-QAT converges cross-entropy across 4B/9B/27B while mutating only 0.394%–1.022% of ternary trits, delivering fast grounded agent sessions on edge CUDA and Apple Silicon hardware.",
     "pillar": "zen-models",
     "zips": [
       "ZIP-0413",
@@ -133,7 +133,7 @@
     "id": "zen6-ternary-qat",
     "title": "Zen 6 Nano and Zen 6: Hadamard-Rotated 1.58-Bit Ternary Post-Training and Multi-Runtime Open Weights",
     "subtitle": "Hybrid 3:1 Gated-DeltaNet and GQA Architecture Across 2B, 4B, 9B, and 27B Open-Weight Releases",
-    "abstract": "We introduce the Zen 6 Nano (2B, 4B, 9B) and Zen 6 (27B) Apache-2.0 open-weight ternary language and multimodal models published across 21 public repositories. Applying Straight-Through Estimator quantization-aware post-training with a hybrid Muon and AdamW optimizer directly in block Sylvester-Walsh-Hadamard ternary space converges the cross-entropy objective on 4B (3.5585 to 0.2411), 9B (3.5268 to 0.1026), and 27B (2.3220 to 0.9597) checkpoints while mutating only 0.394%\u20131.022% of discrete ternary trits. Models ship across PTQ1_0 (1.750 bpw), PQ2_0 (2.125 bpw), Q2_0 (2.250 bpw), and MLX-2bit codecs alongside vision projectors and MTP/DFlash2 speculative draft heads.",
+    "abstract": "We introduce the Zen 6 Nano (2B, 4B, 9B) and Zen 6 (27B) Apache-2.0 open-weight ternary language and multimodal models published across 21 public repositories. Applying Straight-Through Estimator quantization-aware post-training with a hybrid Muon and AdamW optimizer directly in block Sylvester-Walsh-Hadamard ternary space converges the cross-entropy objective on 4B (3.5585 to 0.2411), 9B (3.5268 to 0.1026), and 27B (2.3220 to 0.9597) checkpoints while mutating only 0.394%–1.022% of discrete ternary trits. Models ship across PTQ1_0 (1.750 bpw), PQ2_0 (2.125 bpw), Q2_0 (2.250 bpw), and MLX-2bit codecs alongside vision projectors and MTP/DFlash2 speculative draft heads.",
     "pillar": "zen-models",
     "zips": [
       "ZIP-0413",
@@ -215,7 +215,7 @@
     "id": "proof-of-inference-emission",
     "title": "Proof-of-Inference: End-to-End Emission and On-Chain Enforcement",
     "subtitle": "Activation-Trace Commitments Making \"No Real Compute, No Mint\" a Theorem",
-    "abstract": "Closes the wiring gap between Freivalds matmul verification and real forward-pass execution. Defines an activation-trace transcript\u2014a keccak Merkle commitment over exact-integer operands across every transformer layer\u2014bound to beacon-derived challenges and on-chain emission contracts so that an adversary cannot mint rewards without executing authentic compute.",
+    "abstract": "Closes the wiring gap between Freivalds matmul verification and real forward-pass execution. Defines an activation-trace transcript—a keccak Merkle commitment over exact-integer operands across every transformer layer—bound to beacon-derived challenges and on-chain emission contracts so that an adversary cannot mint rewards without executing authentic compute.",
     "pillar": "formal-proofs",
     "zips": [
       "ZIP-0419",
@@ -300,7 +300,7 @@
     "id": "hanzo-proof-of-ai",
     "title": "Proof of AI: Native Execution Proofs and the Hamiltonian Market Maker",
     "subtitle": "Freivalds Integer Verification and Symplectic Pricing for Verified Compute",
-    "abstract": "Unifies verifiable AI execution and decentralized compute pricing at a single seam: the proven-compute unit (PCU). Part I presents Proof of AI (PoAI), emitting Freivalds O(n^2) verification proofs over prime field F_p (p = 2^61 - 1) directly from exact int8 integer matrix-multiply accumulators\u2014achieving bit-exact cross-backend zero false-reject and information-theoretic post-quantum soundness. Part II develops the Hamiltonian Market Maker (HMM) on a conserved Hamiltonian level set with path-independence and bounded subsidy.",
+    "abstract": "Unifies verifiable AI execution and decentralized compute pricing at a single seam: the proven-compute unit (PCU). Part I presents Proof of AI (PoAI), emitting Freivalds O(n^2) verification proofs over prime field F_p (p = 2^61 - 1) directly from exact int8 integer matrix-multiply accumulators—achieving bit-exact cross-backend zero false-reject and information-theoretic post-quantum soundness. Part II develops the Hamiltonian Market Maker (HMM) on a conserved Hamiltonian level set with path-independence and bounded subsidy.",
     "pillar": "poai-consensus",
     "zips": [
       "ZIP-0419",
@@ -692,6 +692,138 @@
       {
         "label": "Hanzo Papers Canonical",
         "url": "https://papers.hanzo.ai/zen5/"
+      }
+    ]
+  },
+  {
+    "id": "zen3",
+    "title": "Zen 3: Unified Omni, Vision, Speech, Safety Guard, and Domain-Specialist Model Suite",
+    "subtitle": "Canonical Consolidation, Vertical 8B Adaptation, 12 Hz Speech Synthesis, and Multi-Tier Guardrails Across Twenty-Seven Releases",
+    "abstract": "Technical specification and architectural audit of Zen 3, a twenty-seven-repository open-weight release suite published under zenlm/* between February 24 and June 17, 2026 (26 Apache-2.0 plus 1 MIT). Covers nine core consolidation models, six homogeneous 8.19B vertical specialists (medical, legal, finance, SQL, multilingual, translation), a seven-model 30-language ASR, 80 ms forced aligner, and 12 Hz 16-RVQ TTS suite, a three-tier safety guard hierarchy (0.60B/5.78B/8.19B), and five 2D image, 3D SLAT, and dual-stage 28.58B/14.29B-active video pipelines.",
+    "pillar": "zen-models",
+    "zips": [
+      "ZIP-0413"
+    ],
+    "series": "Zen Family",
+    "pages": 9,
+    "pdfUrl": "/pdfs/zen3_whitepaper.pdf",
+    "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zen3/zen3_whitepaper.tex",
+    "githubUrl": "https://huggingface.co/zenlm",
+    "date": "2026-02-24",
+    "authors": [
+      "Zen LM Research",
+      "Hanzo AI",
+      "Zoo Labs Foundation"
+    ],
+    "tags": [
+      "Zen 3",
+      "Omni",
+      "Domain Specialists",
+      "ASR",
+      "TTS",
+      "Safety Guard",
+      "3D",
+      "Video"
+    ],
+    "relatedLinks": [
+      {
+        "label": "Zen LM Papers Portal",
+        "url": "https://papers.zenlm.org"
+      },
+      {
+        "label": "ZenLM on Hugging Face",
+        "url": "https://huggingface.co/zenlm"
+      },
+      {
+        "label": "Hanzo Papers Canonical",
+        "url": "https://papers.hanzo.ai/zen3/"
+      }
+    ]
+  },
+  {
+    "id": "zen2",
+    "title": "Zen 2: Multimodal Vision-Language, World, Audio, Speech, Translation, and Retrieval Models",
+    "subtitle": "Cross-Modal Architectures, Visual Agents, and Quantized Dense Retrieval Across Seventeen Open-Weight Releases",
+    "abstract": "Architectural specification and repository audit of Zen 2, a seventeen-repository Apache-2.0 open-weight release wave published under zenlm/* between November 4, 2025 and January 12, 2026. Documents six vision-language and GUI agent checkpoints across 4.44B, 8.77B, and 31.07B MoE tiers at 262K context, five world/music/speech/translation repositories (1.93B-14.29B), and a six-repository two-stage retrieval stack pairing a 7.57B last-token dense bi-encoder with quantized GGUF embedding and cross-encoder reranker builds.",
+    "pillar": "zen-models",
+    "zips": [
+      "ZIP-0413"
+    ],
+    "series": "Zen Family",
+    "pages": 9,
+    "pdfUrl": "/pdfs/zen2_whitepaper.pdf",
+    "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zen2/zen2_whitepaper.tex",
+    "githubUrl": "https://huggingface.co/zenlm",
+    "date": "2025-11-13",
+    "authors": [
+      "Zen LM Research",
+      "Hanzo AI",
+      "Zoo Labs Foundation"
+    ],
+    "tags": [
+      "Zen 2",
+      "Vision-Language",
+      "GUI Agent",
+      "Speech",
+      "Embeddings",
+      "Reranker",
+      "GGUF"
+    ],
+    "relatedLinks": [
+      {
+        "label": "Zen LM Papers Portal",
+        "url": "https://papers.zenlm.org"
+      },
+      {
+        "label": "ZenLM on Hugging Face",
+        "url": "https://huggingface.co/zenlm"
+      },
+      {
+        "label": "Hanzo Papers Canonical",
+        "url": "https://papers.hanzo.ai/zen2/"
+      }
+    ]
+  },
+  {
+    "id": "zen1",
+    "title": "Zen 1: First-Generation Open Edge, Reasoning, Agent, and Omni Models",
+    "subtitle": "Architectural Specifications, Multi-Runtime Quantization, and Open-Weight Lineage Across Sixteen Genesis Releases",
+    "abstract": "Technical specification and architectural audit of Zen 1, the sixteen-repository open-weight genesis series published jointly by Zoo Labs Foundation (zooai/*) and Zen LM (zenlm/*) between September 12 and October 1, 2025. Covers 0.60B and 4.02B dense edge and tool-calling models, 31.72B dense reasoning, 35.26B Thinker-Talker sparse MoE omni-modal, 235.67B (22B active) vision-language design models, 480.15B sparse MoE coding GGUF shards, 5.00B TI2V video diffusion, and 20.43B MMDiT image editing with exact config.json KV-cache bounds and GGUF/MLX storage measurements.",
+    "pillar": "zen-models",
+    "zips": [
+      "ZIP-0413"
+    ],
+    "series": "Zen Family",
+    "pages": 10,
+    "pdfUrl": "/pdfs/zen1_whitepaper.pdf",
+    "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zen1/zen1_whitepaper.tex",
+    "githubUrl": "https://huggingface.co/zenlm",
+    "date": "2025-09-25",
+    "authors": [
+      "Zen LM Research",
+      "Hanzo AI",
+      "Zoo Labs Foundation"
+    ],
+    "tags": [
+      "Zen 1",
+      "Edge LM",
+      "Sparse MoE",
+      "GGUF",
+      "MLX",
+      "Open Weights"
+    ],
+    "relatedLinks": [
+      {
+        "label": "Zen LM Papers Portal",
+        "url": "https://papers.zenlm.org"
+      },
+      {
+        "label": "ZenLM on Hugging Face",
+        "url": "https://huggingface.co/zenlm"
+      },
+      {
+        "label": "Hanzo Papers Canonical",
+        "url": "https://papers.hanzo.ai/zen1/"
       }
     ]
   },
@@ -2916,7 +3048,7 @@
     "id": "zen-benchmark-suite",
     "title": "ZenBench: A Comprehensive AI Evaluation Suite with",
     "subtitle": "Contamination Detection and Adaptive Calibration",
-    "abstract": "We present ZenBench, a comprehensive evaluation suite for large language models comprising 50+ benchmark categories spanning reasoning, factual knowledge, code, mathematics, safety, and multimodal understanding. ZenBench addresses three critical weaknesses of existing evaluation frameworks: (1) benchmark contamination \u2014 training data leakage into evaluation sets \u2014 detected via n-gram fingerprinting and embedding-based similarity; (2) calibration drift \u2014 static difficulty levels that fail to discriminate between frontier models \u2014 addressed through adaptive difficulty calibration using an IRT-based item...",
+    "abstract": "We present ZenBench, a comprehensive evaluation suite for large language models comprising 50+ benchmark categories spanning reasoning, factual knowledge, code, mathematics, safety, and multimodal understanding. ZenBench addresses three critical weaknesses of existing evaluation frameworks: (1) benchmark contamination — training data leakage into evaluation sets — detected via n-gram fingerprinting and embedding-based similarity; (2) calibration drift — static difficulty levels that fail to discriminate between frontier models — addressed through adaptive difficulty calibration using an IRT-based item...",
     "pillar": "zen-models",
     "zips": [
       "ZIP-0413",
@@ -3183,7 +3315,7 @@
     "id": "zen-hallucination-reduction",
     "title": "Reducing Hallucinations in Zen Models: Retrieval Augmentation,",
     "subtitle": "Confidence Calibration, and Citation-Grounded Generation",
-    "abstract": "Hallucination \u2014 the generation of plausible but factually incorrect content \u2014 remains a central challenge for large language models. We report a comprehensive study of hallucination in the Zen MoDE model family and introduce three complementary interventions: (1) Retrieval-Augmented Factuality Training (RAFT), which fine-tunes models to condition on retrieved evidence when generating factual claims; (2) Uncertainty-Aware Decoding (UAD), which modulates token probabilities by a calibrated confidence estimate to suppress low-confidence continuations; and (3) Citation-Grounded Generation (CGG), which trains...",
+    "abstract": "Hallucination — the generation of plausible but factually incorrect content — remains a central challenge for large language models. We report a comprehensive study of hallucination in the Zen MoDE model family and introduce three complementary interventions: (1) Retrieval-Augmented Factuality Training (RAFT), which fine-tunes models to condition on retrieved evidence when generating factual claims; (2) Uncertainty-Aware Decoding (UAD), which modulates token probabilities by a calibrated confidence estimate to suppress low-confidence continuations; and (3) Citation-Grounded Generation (CGG), which trains...",
     "pillar": "zen-models",
     "zips": [
       "ZIP-0413",
@@ -3932,7 +4064,7 @@
   },
   {
     "id": "zoo-hanzo-settlement",
-    "title": "Zoo\u2013Hanzo Settlement Integration",
+    "title": "Zoo–Hanzo Settlement Integration",
     "subtitle": "AI Compute Payments and Cross-Network Receipt Finality",
     "abstract": "Defines settlement integration between Zoo applications and Hanzo AI compute infrastructure, enabling verified PoAI compute billing, fee splits, and deterministic cross-network receipt settlement.",
     "pillar": "pq-infrastructure",
@@ -4057,9 +4189,9 @@
   },
   {
     "id": "zoo-lux-bridge-protocol",
-    "title": "Zoo\u2013Lux Bridge Protocol",
+    "title": "Zoo–Lux Bridge Protocol",
     "subtitle": "Multi-Chain Asset Transfer via Post-Quantum Warp Messaging",
-    "abstract": "Specifies the Zoo\u2013Lux cross-chain bridge leveraging Lux Warp Messaging and post-quantum threshold attestations for secure asset transfers, governance state sync, and conservation treasury routing.",
+    "abstract": "Specifies the Zoo–Lux cross-chain bridge leveraging Lux Warp Messaging and post-quantum threshold attestations for secure asset transfers, governance state sync, and conservation treasury routing.",
     "pillar": "pq-infrastructure",
     "zips": [
       "ZIP-0800",
@@ -4611,7 +4743,7 @@
     "id": "hanzo-dso",
     "title": "Decentralized Semantic Optimization (DSO)",
     "subtitle": "Byzantine-Robust Prior Aggregation for Collective Model Adaptation",
-    "abstract": "Extends Active Semantic Optimization to multi-agent collectives by defining a Byzantine-fault-tolerant protocol for sharing and aggregating compressed experiential priors without parameter updates. Combines three-layer semantic storage, weighted-median aggregation with formal f < n/3 Byzantine bounds and O(1/sqrt(n)) convergence, and stake-weighted gossip\u2014yielding 15.2% code-generation gain across 10 agents with <0.9% degradation under 20% Byzantine participants.",
+    "abstract": "Extends Active Semantic Optimization to multi-agent collectives by defining a Byzantine-fault-tolerant protocol for sharing and aggregating compressed experiential priors without parameter updates. Combines three-layer semantic storage, weighted-median aggregation with formal f < n/3 Byzantine bounds and O(1/sqrt(n)) convergence, and stake-weighted gossip—yielding 15.2% code-generation gain across 10 agents with <0.9% degradation under 20% Byzantine participants.",
     "pillar": "semantic-optimization",
     "zips": [
       "ZIP-0410",

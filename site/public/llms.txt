@@ -13,9 +13,9 @@
 - Lux Research Papers: https://papers.lux.network
 - Lux LPs: https://lps.lux.network
 
-Total published papers: 148
+Total published papers: 151
 
-## ZenLM & Foundation Models (93)
+## ZenLM & Foundation Models (96)
 
 - [Zen 8: Neural Mixture of Experts](https://papers.zoo.ngo/zen8-neural-moe/) (2026-12-20, 11p) [ZIP-0413, ZIP-0414, ZIP-0426] — Infinite Context, Continuous Learning, and Adaptive Depth. PDF: https://papers.zoo.ngo/pdfs/zen8-neural-moe.pdf
 - [Zen 7 (35B-A3B) and Learning During Use](https://papers.zoo.ngo/zen7/) (2026-12-15, 10p) [ZIP-0413, ZIP-0414, ZIP-0412] — Fast Weights, Sparse Attention, and Runtime Recurrence. PDF: https://papers.zoo.ngo/pdfs/zen7.pdf
@@ -28,6 +28,9 @@ Total published papers: 148
 - [Zen-Video-I2V: Photorealistic Image-to-Video Generation](https://papers.zoo.ngo/zen-video-i2v/) (2026-06-16, 9p) [ZIP-0413, ZIP-0416] — with Controllable Motion Dynamics [0.5em] Technical Whitepaper v2025.04. PDF: https://papers.zoo.ngo/pdfs/zen-video-i2v_whitepaper.pdf
 - [Zen-3D: Controllable 3D Asset Generation](https://papers.zoo.ngo/zen-3d/) (2026-06-16, 9p) [ZIP-0413, ZIP-0416] — Image-to-3D Mesh and Texture Synthesis. PDF: https://papers.zoo.ngo/pdfs/zen-3d.pdf
 - [Zen 5: Reasoning-Native Frontier MoE and Coding Specialists (zen5.8, zen5.8-coder)](https://papers.zoo.ngo/zen5/) (2026-05-30, 4p) [ZIP-0413, ZIP-0415] — Generational Architecture Record Bridging Zen 4 to Zen 6. PDF: https://papers.zoo.ngo/pdfs/zen5.pdf
+- [Zen 3: Unified Omni, Vision, Speech, Safety Guard, and Domain-Specialist Model Suite](https://papers.zoo.ngo/zen3/) (2026-02-24, 9p) [ZIP-0413] — Canonical Consolidation, Vertical 8B Adaptation, 12 Hz Speech Synthesis, and Multi-Tier Guardrails Across Twenty-Seven Releases. PDF: https://papers.zoo.ngo/pdfs/zen3_whitepaper.pdf
+- [Zen 2: Multimodal Vision-Language, World, Audio, Speech, Translation, and Retrieval Models](https://papers.zoo.ngo/zen2/) (2025-11-13, 9p) [ZIP-0413] — Cross-Modal Architectures, Visual Agents, and Quantized Dense Retrieval Across Seventeen Open-Weight Releases. PDF: https://papers.zoo.ngo/pdfs/zen2_whitepaper.pdf
+- [Zen 1: First-Generation Open Edge, Reasoning, Agent, and Omni Models](https://papers.zoo.ngo/zen1/) (2025-09-25, 10p) [ZIP-0413] — Architectural Specifications, Multi-Runtime Quantization, and Open-Weight Lineage Across Sixteen Genesis Releases. PDF: https://papers.zoo.ngo/pdfs/zen1_whitepaper.pdf
 - [Zen Multilingual](https://papers.zoo.ngo/zen-multilingual/) (2026-03-02, 6p) [ZIP-0413, ZIP-0429] — 100+ Language Coverage and Low-Resource NLP. PDF: https://papers.zoo.ngo/pdfs/zen-multilingual.pdf
 - [Zen-Medical: Clinical Reasoning and Biomedical AI](https://papers.zoo.ngo/zen-medical/) (2026-03-02, 19p) [ZIP-0413, ZIP-0414] — Evidence-Grounded Medical Language Models. PDF: https://papers.zoo.ngo/pdfs/zen-medical.pdf
 - [Zen Legal](https://papers.zoo.ngo/zen-legal-ai/) (2026-03-02, 6p) [ZIP-0413, ZIP-0414] — AI-Assisted Legal Research and Analysis. PDF: https://papers.zoo.ngo/pdfs/zen-legal-ai.pdf

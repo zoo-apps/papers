@@ -19,6 +19,9 @@
   <url><loc>https://papers.zoo.ngo/zen-video-i2v/</loc><lastmod>2026-06-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zen-3d/</loc><lastmod>2026-06-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zen5/</loc><lastmod>2026-05-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen3/</loc><lastmod>2026-02-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen2/</loc><lastmod>2025-11-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen1/</loc><lastmod>2025-09-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zoo-per-llm-chain-soundness/</loc><lastmod>2026-04-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zoo-dao-governance-soundness/</loc><lastmod>2026-04-26</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zen-multilingual/</loc><lastmod>2026-03-02</lastmod><priority>0.8</priority></url>
@@ -167,6 +170,9 @@
   <url><loc>https://papers.zoo.ngo/pdfs/zen-video-i2v_whitepaper.pdf</loc><lastmod>2026-06-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zen-3d.pdf</loc><lastmod>2026-06-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zen5.pdf</loc><lastmod>2026-05-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen3_whitepaper.pdf</loc><lastmod>2026-02-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen2_whitepaper.pdf</loc><lastmod>2025-11-13</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen1_whitepaper.pdf</loc><lastmod>2025-09-25</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zoo-per-llm-chain-soundness.pdf</loc><lastmod>2026-04-26</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zoo-dao-governance-soundness.pdf</loc><lastmod>2026-04-26</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zen-multilingual.pdf</loc><lastmod>2026-03-02</lastmod><priority>0.6</priority></url>
