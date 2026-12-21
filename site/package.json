@@ -1,10 +1,11 @@
 {
   "name": "@zooai/papers-site",
-  "version": "1.0.0",
-  "description": "Zoo Labs research papers - papers.zoo.ngo",
+  "version": "1.1.0",
+  "description": "Zoo Labs Foundation research papers - papers.zoo.ngo",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "node scripts/generate-catalog.mjs && next dev",
+    "prebuild": "node scripts/generate-catalog.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
