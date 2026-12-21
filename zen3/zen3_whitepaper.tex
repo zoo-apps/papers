@@ -1,0 +1,546 @@
+\newif\ifarxiv
+\arxivfalse % Set \arxivtrue for standalone arXiv upload (omits Zen/Hanzo cover)
+
+\documentclass[11pt,letterpaper]{article}
+
+\ifarxiv
+  \usepackage[margin=0.9in,headheight=15pt]{geometry}
+  \usepackage{tikz}
+  \usepackage{xcolor}
+  \usepackage{graphicx}
+\else
+  \IfFileExists{../shared/hanzocover.sty}{%
+    \usepackage{../shared/hanzocover}
+    \geometry{margin=0.9in,headheight=15pt}
+  }{%
+    \usepackage[margin=0.9in,headheight=15pt]{geometry}
+    \usepackage{tikz}
+    \usepackage{xcolor}
+    \usepackage{graphicx}
+  }
+\fi
+
+\makeatletter
+\providecommand{\hanzosubtitle}[1]{\gdef\@hanzosubtitle{#1}}
+\providecommand{\hanzocoverauthor}[1]{\gdef\@hanzocoverauthor{#1}}
+\@ifundefined{@hanzosubtitle}{\def\@hanzosubtitle{}}{}
+\@ifundefined{@hanzocoverauthor}{\def\@hanzocoverauthor{}}{}
+\@ifundefined{hanzocoverpage}{%
+  \newcommand{\hanzocoverpage}{%
+    \newgeometry{margin=0pt}
+    \thispagestyle{empty}
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[black] (current page.south west) rectangle (current page.north east);
+      \node[anchor=north west] at ([xshift=1.4cm,yshift=-1.2cm]current page.north west) {%
+        \begin{tikzpicture}[scale=0.014]
+          \fill[white] (44.5,44.6) rectangle (66.7,67);
+          \fill[white] (44.5,0) rectangle (66.7,22.3);
+          \fill[white] (0,44.6) rectangle (22.2,67);
+          \fill[white] (0,0) rectangle (22.2,22.3);
+          \fill[white] (0,22.3) -- (22.2,44.6) -- (66.7,44.6) -- (44.5,22.3) -- cycle;
+        \end{tikzpicture}%
+      };
+      \node[white, font=\fontsize{22}{28}\selectfont\bfseries,
+            text width=13.8cm, align=center] (hzc-title)
+        at ([yshift=1.4cm]current page.center)
+        {\tolerance=9999\emergencystretch=2em\hyphenpenalty=10000\exhyphenpenalty=10000\@title};
+      \ifx\@hanzosubtitle\@empty
+        \coordinate (hzc-aftertitle) at ([yshift=-0.75cm]hzc-title.south);
+      \else
+        \node[white!65, font=\fontsize{10.5}{14.5}\selectfont,
+              text width=13.0cm, align=center, anchor=north] (hzc-sub)
+          at ([yshift=-0.45cm]hzc-title.south)
+          {\tolerance=9999\emergencystretch=2em\hyphenpenalty=10000\exhyphenpenalty=10000\@hanzosubtitle};
+        \coordinate (hzc-aftertitle) at ([yshift=-0.75cm]hzc-sub.south);
+      \fi
+      \draw[white!30, line width=0.4pt]
+        ([xshift=-3.2cm]hzc-aftertitle) -- ([xshift=3.2cm]hzc-aftertitle);
+      \node[white!85, font=\fontsize{10.5}{13}\selectfont, anchor=north] (hzc-auth)
+        at ([yshift=-0.65cm]hzc-aftertitle)
+        {\@hanzocoverauthor};
+      \node[white!52, font=\fontsize{8.5}{11}\selectfont, anchor=north] (hzc-org)
+        at ([yshift=-0.28cm]hzc-auth.south)
+        {Zen LM Technical Report Series};
+      \node[white!38, font=\fontsize{8}{10.5}\selectfont, anchor=north]
+        at ([yshift=-0.35cm]hzc-org.south)
+        {\@date};
+      \node[white!24, font=\fontsize{6.5}{8}\selectfont, anchor=south west]
+        at ([xshift=1.4cm,yshift=1cm]current page.south west)
+        {Zen LM \quad$\cdot$\quad Hanzo AI \quad$\cdot$\quad Zoo Labs Foundation};
+      \node[white!24, font=\fontsize{6.5}{8}\selectfont, anchor=south east]
+        at ([xshift=-1.4cm,yshift=1cm]current page.south east)
+        {RESEARCH};
+    \end{tikzpicture}
+    \restoregeometry
+    \newpage
+  }%
+}{}
+\makeatother
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+\definecolor{ink}{HTML}{000000}
+\definecolor{slate}{HTML}{334155}
+\definecolor{slateMid}{HTML}{475569}
+\definecolor{muted}{HTML}{64748B}
+\definecolor{slateLight}{HTML}{94A3B8}
+\definecolor{borderGray}{HTML}{CBD5E1}
+\definecolor{softBg}{HTML}{F8FAFC}
+\definecolor{rowAlt}{HTML}{F1F5F9}
+\definecolor{guardRed}{HTML}{B91C1C}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ink,
+  urlcolor=slate,
+  citecolor=slate,
+  pdftitle={Zen 3: Unified Omni, Vision, Speech, Safety Guard, and Domain-Specialist Model Suite},
+  pdfauthor={Zen LM Research, Hanzo AI, Zoo Labs Foundation}
+}
+
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted}\textsc{Zen 3: Unified Omni, Speech, Guard, and Domain Suite}}
+\fancyhead[R]{\footnotesize\color{muted}\textsc{Zen LM Research}}
+\fancyfoot[C]{\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{borderGray}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{Zen 3: Unified Omni, Vision, Speech, Safety Guard, and Domain-Specialist Model Suite}
+\hanzosubtitle{Canonical Consolidation, Vertical 8B Adaptation,\\12\,Hz Speech Synthesis, and Multi-Tier Guardrails Across Twenty-Seven Releases}
+\hanzocoverauthor{Zen LM Research $\cdot$ Hanzo AI $\cdot$ Zoo Labs Foundation}
+\author{Zen LM Research, Hanzo AI, and Zoo Labs Foundation}
+\date{February 2026}
+
+\begin{document}
+
+\ifarxiv\else
+  \pagenumbering{roman}
+  \hanzocoverpage
+  \pagenumbering{arabic}
+  \setcounter{page}{1}
+\fi
+
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{ink} Zen 3: Unified Omni, Vision, Speech, Safety Guard, and Domain-Specialist Model Suite\par}
+  \vspace{4pt}
+  {\large\color{slate} Canonical Consolidation, Vertical 8B Adaptation, 12\,Hz Speech Synthesis, and Multi-Tier Guardrails Across Twenty-Seven Releases\par}
+  \vspace{10pt}
+  {\normalsize Zen LM Research \quad$\cdot$\quad Hanzo AI \quad$\cdot$\quad Zoo Labs Foundation\par}
+  \vspace{2pt}
+  {\small\color{muted} \texttt{research@hanzo.ai} \quad$\cdot$\quad \texttt{https://zenlm.org} \quad$\cdot$\quad \texttt{https://huggingface.co/zenlm}\par}
+  \vspace{2pt}
+  {\small\color{muted} February 2026\par}
+\end{center}
+\vspace{6pt}
+
+\begin{abstract}
+After rapid first- and second-generation experimentation across heterogeneous sizes and modalities, enterprise deployment demanded canonical model identifiers, vertical domain adaptation, full-duplex speech pipelines, and dedicated content-safety guardrails. We present the technical specification and architectural audit of Zen~3, a twenty-seven-repository open-weight release suite published under \code{zenlm/*} between February~24 and June~17, 2026 (twenty-six Apache-2.0 repositories plus one MIT 3D pipeline). Zen~3 spans four coordinated tracks: nine core consolidation models anchored by \code{zen3-nano} ($8.19\text{B}$), \code{zen3-omni} ($35.26\text{B}$ MoE), \code{zen3-vl} ($8.77\text{B}$), \code{zen3-guard} ($5.78\text{B}$), \code{zen3-image-fast} ($11.89\text{B}$), \code{zen3-image-ssd} ($1.33\text{B}$), \code{zen-pro} ($8.19\text{B}$), \code{zen-designer-gguf} ($235.09\text{B}$ \code{Q4\_K\_M}), and \code{zen-reranker} ($4.02\text{B}$); six vertical $8.19\text{B}$ domain specialists covering medical, legal, financial, SQL, multilingual, and translation workflows; seven speech checkpoints implementing $30$-language ASR, $80\text{ ms}$ forced alignment, and $12\text{ Hz}$ neural TTS with voice design and cloning; and five vision, 3D, video, and streaming-safety models. Grounding every parameter and file size in archived Hugging Face manifests, we analyze speech codec math, multi-tier guardrail overhead, and the lineage bridge into Zen~4 through Zen~7.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+
+By early 2026, the Zen~LM open-weight catalog had grown across thirty-three Zen~1 and Zen~2 repositories, introducing parallel model aliases (\code{zen-nano-0.6b}, \code{zen-omni-30b-*}, \code{zen-vl-\{4,8,30\}b-*}) alongside specialized prototypes. Zen~3 was conceived to consolidate those tracks into canonical production identifiers while completing four missing pillars of a full-stack open AI platform: dedicated vertical domain specialists, an end-to-end speech recognition and synthesis stack, multi-tier safety guardrails, and high-capacity visual media generators covering 2D images, 3D assets, and image-to-video synthesis.
+
+Between February~24 and June~17, 2026, twenty-seven repositories were published under \code{zenlm/*}~\cite{zen3hf2026}. Every architectural dimension, parameter total, shard count, codec rate, and artifact size in this report is extracted directly from Hugging Face Hub API records, \code{config.json} files, \code{model\_index.json} diffusion manifests, and GGUF binary headers.
+
+\subsection{Research Questions}
+
+This technical report investigates three concrete architectural questions across the Zen~3 suite:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{RQ1 (Canonical Consolidation and Uniform 8B Specialization):} How does standardizing seven general and vertical specialist models (\code{zen-pro} plus six domain checkpoints) onto a single $8.19\text{B}$ ($36\text{L} \times 4{,}096$) GQA backbone simplify serving topology, memory budgeting, and multi-tenant deployment?
+  \item \emph{RQ2 (End-to-End Speech and Safety Pipeline Coupling):} What frame rates, codebook dimensions, and KV-cache footprints govern the interaction between Zen~3's seven ASR/alignment/TTS checkpoints and its three-tier safety guard hierarchy ($0.60\text{B}$ streaming, $5.78\text{B}$ long-context classifier, and $8.19\text{B}$ generative evaluator)?
+  \item \emph{RQ3 (Multi-Scale Generative Media Architecture):} How do the four Zen~3 generative visual pipelines---spanning a $1.33\text{B}$ distilled UNet, $11.89\text{B}$ and $20.43\text{B}$ MMDiT image transformers, an eight-component $3.30\text{ GB}$ 3D structured-latent flow pipeline, and a dual-stage $28.58\text{B}$ ($14.29\text{B}$ active) video MoE---trade model capacity against inference steps and active compute?
+\end{enumerate}
+
+\subsection{Primary Contributions}
+
+This report delivers three bounded contributions:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Complete twenty-seven-repository architectural matrix:} We catalog exact release dates, licenses, parameter counts, backbone depths, and media/speech interfaces across all four Zen~3 publication waves (February~24, February~27--28, March~2, and May~30--June~17, 2026).
+  \item \emph{Systems analysis of speech, guardrail, and diffusion pipelines:} We compute exact KV-cache overhead for the three guardrail tiers, derive bit-rate and upsampling metrics for the $12\text{ Hz}$ $16$-quantizer speech tokenizer, and quantify active-versus-total memory across the 2D, 3D, and video generators.
+  \item \emph{Audit boundaries and generational bridge to Zen~4--7:} We document licensing distinctions (Apache-2.0 vs.\ MIT), domain safety disclaimers, superseded guard/video aliases, and the architectural transition from Zen~3's uniform dense/MoE suite to Zen~4 through Zen~7 without fabricating retrospective benchmark scores.
+\end{itemize}
+
+% ============================================================================
+\section{Complete Zen 3 Release Matrix}
+\label{sec:inventory}
+% ============================================================================
+
+Twenty-six of the twenty-seven Zen~3 repositories are distributed under the Apache License~2.0, while \code{zenlm/zen-3d} inherits the permissive MIT License. As in Zen~1 and Zen~2, checkpoints combine post-training adaptation (identity alignment, domain instruction tuning, agentic formatting, and quantization) with curated Apache-2.0/MIT architectural foundations; repository-level \code{LICENSE} and \code{NOTICE} manifests on Hugging Face retain full upstream attributions, and no Zen~3 repository claims from-scratch pretraining.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabularx}{\textwidth}{@{}l c l r l r L@{}}
+\toprule
+\textbf{Hugging Face Repository} & \textbf{Date} & \textbf{Lic.} & \textbf{Params} & \textbf{Track / Role} & \textbf{Context} & \textbf{Verified Architecture} \\
+\midrule
+\code{zenlm/zen3-nano} & 2026-02-24 & Ap-2.0 & 8.19B & Core Edge LM & 40,960 & 36L $\times$ 4096 GQA (32/8) \\
+\code{zenlm/zen3-omni} & 2026-02-24 & Ap-2.0 & 35.26B & Core Omni MoE & 65,536 & 48L Thinker + 20L Talker + Voc. \\
+\code{zenlm/zen3-vl} & 2026-02-24 & Ap-2.0 & 8.77B & Core Vision-LM & 262,144 & 36L $\times$ 4096 + 27L p16 ViT \\
+\code{zenlm/zen3-guard} & 2026-02-24 & Ap-2.0 & 5.78B & Core Safety Guard & 131,072 & 28L $\times$ 4096 GQA ($V=49{,}155$) \\
+\code{zenlm/zen3-image-fast} & 2026-02-24 & Ap-2.0 & 11.89B & 4-Step T2I & --- & 19D+38S MMDiT (24H, 64-ch) \\
+\code{zenlm/zen3-image-ssd} & 2026-02-24 & Ap-2.0 & 1.33B & Distilled T2I & --- & Latent UNet ([320,640,1280]) \\
+\code{zenlm/zen-pro} & 2026-02-27 & Ap-2.0 & 8.19B & Core Generalist & 40,960 & 36L $\times$ 4096 GQA (post-tr.) \\
+\code{zenlm/zen-designer-gguf} & 2026-02-27 & Ap-2.0 & 235.09B & MoE VL GGUF & 262,144 & 3-shard \code{Q4\_K\_M} (142.15\,GB)+mm \\
+\code{zenlm/zen-reranker} & 2026-02-28 & Ap-2.0 & 4.02B & Core Reranker & 40,960 & 36L $\times$ 2560 GQA (BF16) \\
+\midrule
+\code{zenlm/zen-medical} & 2026-03-02 & Ap-2.0 & 8.19B & Biomedical LM & 40,960 & 36L $\times$ 4096 GQA (BF16) \\
+\code{zenlm/zen-legal} & 2026-03-02 & Ap-2.0 & 8.19B & Legal LM & 40,960 & 36L $\times$ 4096 GQA (BF16) \\
+\code{zenlm/zen-finance} & 2026-03-02 & Ap-2.0 & 8.19B & Financial LM & 40,960 & 36L $\times$ 4096 GQA (BF16) \\
+\code{zenlm/zen-sql} & 2026-03-02 & Ap-2.0 & 8.19B & Multi-Dialect SQL & 40,960 & 36L $\times$ 4096 GQA (BF16) \\
+\code{zenlm/zen-multilingual} & 2026-03-02 & Ap-2.0 & 8.19B & 30+ Lang LM & 40,960 & 36L $\times$ 4096 GQA (BF16) \\
+\code{zenlm/zen-translate} & 2026-03-02 & Ap-2.0 & 8.19B & 50+ Pair Transl. & 40,960 & 36L $\times$ 4096 GQA (BF16) \\
+\midrule
+\code{zenlm/zen3-asr} & 2026-05-30 & Ap-2.0 & 2.35B & Primary ASR & 65,536 & 24L $d=1024$ enc + 28L dec (30L) \\
+\code{zenlm/zen3-asr-0.6B} & 2026-05-30 & Ap-2.0 & 0.94B & Edge ASR & 65,536 & 18L $d=896$ enc + 28L dec (30L) \\
+\code{zenlm/zen3-asr-aligner} & 2026-05-30 & Ap-2.0 & 0.92B & Forced Aligner & 8,192 & 24L enc + 28L dec (80\,ms, 11L) \\
+\code{zenlm/zen3-tts} & 2026-05-30 & Ap-2.0 & 1.93B & Base 12\,Hz TTS & 32,768 & 28L $d=2048$ + 24\,kHz spkr enc \\
+\code{zenlm/zen3-tts-0.6B} & 2026-05-30 & Ap-2.0 & 0.91B & Edge 12\,Hz TTS & 32,768 & 28L $d=1024$ + 24\,kHz spkr enc \\
+\code{zenlm/zen3-tts-voice-design} & 2026-05-30 & Ap-2.0 & 1.92B & Prompted Voice & 32,768 & 28L $d=2048$ NL voice control \\
+\code{zenlm/zen3-tts-custom-voice} & 2026-05-30 & Ap-2.0 & 1.92B & Voice Cloning & 32,768 & 28L $d=2048$ zero-shot cloning \\
+\midrule
+\code{zenlm/zen3-image} & 2026-06-16 & Ap-2.0 & 20.43B & Flagship T2I & --- & 60L MMDiT (24H, 3D RoPE, p2) \\
+\code{zenlm/zen-3d} & 2026-06-16 & MIT & $\sim$1.65B & Image-to-3D & --- & 8 FP16 ckpts (3.30\,GB): GS/RF/Mesh \\
+\code{zenlm/zen-video-i2v} & 2026-06-16 & Ap-2.0 & 28.58B & Dual-Stage I2V & 512 txt & 2$\times$40L $d=5120$ DiT (14.29B act.) \\
+\code{zenlm/zen-guard-stream} & 2026-06-17 & Ap-2.0 & 0.60B & Stream Guard & 8,192 & 28L $\times$ 1024 GQA (16/8) \\
+\code{zenlm/zen-guard-gen} & 2026-06-17 & Ap-2.0 & 8.19B & Generative Guard & 32,768 & 36L $\times$ 4096 GQA (32/8) \\
+\bottomrule
+\end{tabularx}
+\caption{Complete inventory of all twenty-seven Zen~3 repositories published on Hugging Face between February~24 and June~17, 2026. Parameter counts derive from Safetensors or GGUF binary headers (and FP16 byte totals for \code{zen-3d} and \code{zen-video-i2v}).}
+\label{tab:zen3-inventory}
+\end{table}
+
+% ============================================================================
+\section{Core Consolidation and Uniform 8B Domain Specialists}
+\label{sec:core-domain}
+% ============================================================================
+
+The first two Zen~3 waves (February~24--March~2, 2026) resolved two operational problems inherited from Zen~1 and Zen~2: fragmented repository naming and heterogeneous serving footprints across vertical domains.
+
+\subsection{Core Canonical Checkpoints (February 24--28, 2026)}
+
+On February~24, 2026, six core repositories established canonical \code{zen3-*} identifiers: \code{zen3-nano} ($8.19\text{B}$ dense, superseding Zen~1's $0.60\text{B}$ \code{zen-nano-0.6b} as the default compact dense model), \code{zen3-omni} ($35.26\text{B}$ Thinker--Talker--Vocoder MoE, consolidating \code{zen-omni-30b-*}), \code{zen3-vl} ($8.77\text{B}$ dense vision-language with 27-layer ViT and $262{,}144$-token context, consolidating the six Zen~2 VL repositories), \code{zen3-guard} ($5.78\text{B}$ long-context risk classifier), and two fast text-to-image generators (\code{zen3-image-fast} and \code{zen3-image-ssd}).
+
+Three days later (February~27--28), Zen~3 added three companion releases: \code{zenlm/zen-pro} ($8.19\text{B}$ dense generalist post-trained for reasoning and agentic adherence), \code{zenlm/zen-reranker} ($4.02\text{B}$ full-precision BF16 cross-encoder matching Zen~2's quantized \code{zen-reranker-4B-GGUF}), and \code{zenlm/zen-designer-gguf}. The last artifact packages the $235.09\text{B}$-parameter sparse MoE vision-language Designer checkpoint into three \code{Q4\_K\_M} GGUF weight shards totaling $142.15\text{ GB}$ ($49.95\text{ GB}$, $49.93\text{ GB}$, and $42.28\text{ GB}$) plus an FP16 multimodal vision projector (\code{mmproj-ggml-model-f16.gguf}, $1.159\text{ GB}$), lowering static weight memory by $69.8\%$ relative to the $471.34\text{ GB}$ BF16 Designer checkpoints in Zen~1 while extending GGUF context metadata to $262{,}144$ tokens.
+
+\subsection{Homogeneous 8.19B Vertical Specialist Fleet (March 2, 2026)}
+
+Answering RQ1, all six domain specialists published on March~2, 2026---\code{zen-medical}, \code{zen-legal}, \code{zen-finance}, \code{zen-sql}, \code{zen-multilingual}, and \code{zen-translate}---along with \code{zen3-nano} and \code{zen-pro} share an identical $8{,}190{,}735{,}360$-parameter dense GQA transformer specification: $L = 36$ layers, $d_{\text{model}} = 4{,}096$, $d_{\text{ffn}} = 12{,}288$, $n_q = 32$ query heads, $n_{kv} = 8$ KV heads ($4:1$ GQA), $d_h = 128$, untied embeddings over $V = 151{,}936$, RoPE $\theta = 1{,}000{,}000$, and $C = 40{,}960$ native position embeddings (stored in BF16 across 4--5 Safetensors shards, $16.38\text{ GB}$ per checkpoint).
+
+Standardizing eight production models on one identical tensor layout yields three direct systems advantages: (1)~uniform per-token BF16 KV-cache sizing of exactly $144.0\text{ KB/tok}$ ($4.50\text{ GB}$ at 32K context, $5.63\text{ GB}$ at 40K), enabling deterministic VRAM capacity planning across multi-tenant serving pools; (2)~zero kernel recompilation or CUDA-graph invalidation when hot-swapping vertical specialists on identical GPU slices; and (3)~identical GGUF/FP8/INT4 quantization recipes across all six verticals. Target domain coverage spans biomedical literature and pharmacology (\code{zen-medical}), contract and regulatory synthesis (\code{zen-legal}), filings and quantitative commentary (\code{zen-finance}), multi-dialect database schemas and queries covering PostgreSQL, MySQL, SQLite, BigQuery, and Snowflake (\code{zen-sql}), cross-lingual reasoning across 30+ languages (\code{zen-multilingual}), and document translation across 50+ language pairs (\code{zen-translate}).
+
+% ============================================================================
+\section{Unified Speech, Vision, and Multi-Tier Safety Pipelines}
+\label{sec:speech-guard}
+% ============================================================================
+
+Figure~\ref{fig:zen3-pipeline} illustrates the full Zen~3 execution graph combining the May~30 speech suite, the core/domain reasoning tier, the three-tier safety guard boundary, and the June~16 generative media outputs, answering RQ2.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  tier/.style={draw=borderGray, fill=softBg, rounded corners=2pt, inner sep=4.5pt},
+  box/.style={draw=ink, fill=white, rounded corners=1.5pt, minimum height=0.62cm, align=center, inner xsep=3.5pt, inner ysep=2.5pt},
+  primary/.style={draw=ink, line width=0.9pt, fill=ink, text=white, rounded corners=1.5pt, minimum height=0.62cm, align=center, inner xsep=3.5pt, inner ysep=2.5pt},
+  guardbox/.style={draw=guardRed, line width=0.8pt, fill=white, rounded corners=1.5pt, minimum height=0.62cm, align=center, inner xsep=3.5pt, inner ysep=2.5pt},
+  arr/.style={-{Latex[length=1.7mm]}, draw=slate, line width=0.6pt},
+  garr/.style={-{Latex[length=1.7mm]}, draw=guardRed, line width=0.6pt, dashed}
+]
+  % Stage 1: Speech & Vision Ingress
+  \node[box, text width=3.1cm] (asr1) {\code{zen3-asr} (2.35B)\\\code{zen3-asr-0.6B} (0.94B)};
+  \node[box, text width=3.1cm, below=0.22cm of asr1] (asr2) {\code{zen3-asr-aligner}\\0.92B (80\,ms, 11 lang)};
+  \node[box, text width=3.1cm, below=0.22cm of asr2] (vl1) {\code{zen3-vl} (8.77B)\\\code{zen-designer-gguf}};
+
+  % Stage 2: Safety Guard Boundary (Red dashed border per STYLE.md)
+  \node[guardbox, text width=2.85cm, right=0.52cm of asr1] (g1) {\code{zen-guard-stream}\\0.60B (8K stream)};
+  \node[guardbox, text width=2.85cm, below=0.22cm of g1] (g2) {\code{zen3-guard}\\5.78B (131K classifier)};
+  \node[guardbox, text width=2.85cm, below=0.22cm of g2] (g3) {\code{zen-guard-gen}\\8.19B (32K generative)};
+
+  % Stage 3: Reasoning & Domain Core
+  \node[primary, text width=3.15cm, right=0.52cm of g1] (c1) {\code{zen3-omni} (35.26B)\\\code{zen3-nano} / \code{zen-pro}};
+  \node[box, text width=3.15cm, below=0.22cm of c1] (c2) {6 Domain 8.19B Models\\Med / Leg / Fin / SQL / ML};
+  \node[box, text width=3.15cm, below=0.22cm of c2] (c3) {\code{zen-reranker} (4.02B)\\Cross-encoder scoring};
+
+  % Stage 4: Speech & Visual Synthesis Egress
+  \node[box, text width=3.25cm, right=0.52cm of c1] (o1) {\code{zen3-tts} (1.93B / 0.91B)\\12\,Hz 16-RVQ codec};
+  \node[box, text width=3.25cm, below=0.22cm of o1] (o2) {\code{tts-voice-design}\\+ \code{tts-custom-voice}};
+  \node[primary, text width=3.25cm, below=0.22cm of o2] (o3) {\code{zen3-image*} (1.3--20.4B)\\\code{zen-3d} \& \code{zen-video-i2v}};
+
+  % Labels
+  \node[above=0.12cm of asr1, font=\scriptsize\scshape, text=ink] (l1) {1. Perception Ingress};
+  \node[above=0.12cm of g1, font=\scriptsize\scshape, text=guardRed] (l2) {2. Guard Boundary};
+  \node[above=0.12cm of c1, font=\scriptsize\scshape, text=ink] (l3) {3. Core \& Domains};
+  \node[above=0.12cm of o1, font=\scriptsize\scshape, text=ink] (l4) {4. Speech \& Media};
+
+  \begin{scope}[on background layer]
+    \node[tier, fit=(asr1)(vl1)(l1)] {};
+    \node[draw=guardRed, dashed, fill=softBg, rounded corners=2pt, inner sep=4.5pt, fit=(g1)(g3)(l2)] {};
+    \node[tier, fit=(c1)(c3)(l3)] {};
+    \node[tier, fit=(o1)(o3)(l4)] {};
+  \end{scope}
+
+  \draw[arr] (asr1.east) -- (g1.west);
+  \draw[arr] (asr2.east) -- (g2.west);
+  \draw[arr] (vl1.east) -- (g3.west);
+  \draw[garr] (g1.east) -- (c1.west);
+  \draw[garr] (g2.east) -- (c2.west);
+  \draw[garr] (g3.east) -- (c3.west);
+  \draw[arr] (c1.east) -- (o1.west);
+  \draw[arr] (c2.east) -- (o2.west);
+  \draw[arr] (c3.east) -- (o3.west);
+\end{tikzpicture}
+\caption{End-to-end Zen~3 architecture connecting perception ingress (ASR, forced alignment, VL), the three-tier safety guard boundary (dashed red outline), core and domain 8.19B models, and speech/visual synthesis egress, answering RQ2.}
+\label{fig:zen3-pipeline}
+\end{figure}
+
+\subsection{Seven-Model Speech Recognition, Alignment, and 12\,Hz TTS Suite}
+
+Published May~30, 2026, Zen~3's speech stack decomposes voice AI into modular, composable checkpoints rather than forcing every application through a 35B omni-modal checkpoint:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Automatic speech recognition (\code{zen3-asr}, $2.35\text{B}$; \code{zen3-asr-0.6B}, $0.94\text{B}$):} Both checkpoints pair convolutional-downsampled ($480$-width, chunk size $500$) transformer audio encoders with 28-layer GQA text decoders ($V=151{,}936$, $C=65{,}536$) covering 30 declared languages. Scaling from \code{zen3-asr} (24-layer $d=1{,}024$ 16-head audio encoder + $d=2{,}048$ decoder) to \code{zen3-asr-0.6B} (18-layer $d=896$ 14-head audio encoder + $d=1{,}024$ decoder) cuts total parameter count by $60.1\%$ ($2.35\text{B} \to 0.94\text{B}$) and halves decoder hidden width ($d=2{,}048 \to 1{,}024$) while keeping the $112.0\text{ KB/tok}$ GQA KV-cache geometry invariant for edge transcription.
+  \item \emph{Forced timestamp alignment (\code{zen3-asr-aligner}, $0.92\text{B}$):} Combines the 24-layer $d=1{,}024$ audio encoder with a 28-layer $d=1{,}024$ alignment decoder ($C=8{,}192$, $V=152{,}064$, \code{timestamp\_token\_id = 151705}) emitting frame-index classifications across $5{,}000$ discrete time classes at \code{timestamp\_segment\_time = 80}\,ms granularity (covering up to $400\text{ s}$ per aligned span) across 11 languages (\code{Chinese}, \code{Cantonese}, \code{English}, \code{German}, \code{Spanish}, \code{French}, \code{Italian}, \code{Portuguese}, \code{Russian}, \code{Korean}, \code{Japanese}).
+  \item \emph{12\,Hz neural speech synthesis (\code{zen3-tts}, \code{zen3-tts-0.6B}, \code{zen3-tts-\allowbreak voice-design}, \code{zen3-tts-\allowbreak custom-voice}):} All four checkpoints share a unified $24{,}000\text{ Hz}$ neural speech tokenizer operating at $12.5\text{ Hz}$ nominal frame rate (exact stride $1{,}920$ samples per frame, $24{,}000 / 1{,}920 = 12.5\text{ frames/s}$, labeled 12\,Hz in model metadata) with $16$ residual vector quantizers~\cite{zeghidour2021soundstream} ($1$ semantic + $15$ acoustic codebooks of size $2{,}048$, $11$ bits per codebook, yielding an exact codec bit-rate of $12.5 \times 16 \times 11 = 2{,}200\text{ bits/s}$). The $1.93\text{B}$ base \code{zen3-tts} and $0.91\text{B}$ edge \code{zen3-tts-0.6B} ($-52.6\%$ fewer parameters) couple 28-layer Talker backbones ($d=2{,}048$ vs.\ $d=1{,}024$, $C=32{,}768$) with $24\text{ kHz}$ speaker encoders; \code{zen3-tts-\allowbreak voice-design} ($1.92\text{B}$) synthesizes novel voices directly from natural-language timbre, accent, and affect descriptions without reference audio, while \code{zen3-tts-\allowbreak custom-voice} ($1.92\text{B}$) performs zero-shot speaker cloning from short reference clips.
+\end{itemize}
+
+\subsection{Three-Tier Content-Safety Guardrail Hierarchy}
+
+Zen~3 introduces explicit moderation models spanning three latency and context regimes, documented in Table~\ref{tab:zen3-guard}.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l c r r c r r L@{}}
+\toprule
+\textbf{Guard Model} & \textbf{Date} & \textbf{Params} & \textbf{$L \times d$} & \textbf{$n_q/n_{kv}$} & \textbf{Context} & \textbf{BF16 KV/tok} & \textbf{Operating Mode} \\
+\midrule
+\code{zen-guard-stream} & 2026-06-17 & 0.60B & $28 \times 1{,}024$ & 16 / 8 & 8,192 & 112.0\,KB & Token-level streaming gate \\
+\code{zen3-guard} & 2026-02-24 & 5.78B & $28 \times 4{,}096$ & 32 / 8 & 131,072 & 112.0\,KB & Canonical risk + RAG groundedness \\
+\code{zen-guard-gen} & 2026-06-17 & 8.19B & $36 \times 4{,}096$ & 32 / 8 & 32,768 & 144.0\,KB & Generative safety critique \\
+\bottomrule
+\end{tabularx}
+\caption{Three-tier Zen~3 safety guardrail specifications extracted from \code{config.json} files. \code{zen3-guard} uses RoPE $\theta=10^7$ and $V=49{,}155$ to evaluate long RAG contexts up to 131K tokens; \code{zen-guard-stream} and \code{zen-guard-gen} remain archived for streaming and generative workflows.}
+\label{tab:zen3-guard}
+\end{table}
+
+Notably, \code{zen3-guard} ($5.78\text{B}$, 28 layers, $n_{kv}=8$, $\theta=10{,}000{,}000$) achieves the same $112.0\text{ KB/tok}$ KV-cache footprint as the $0.60\text{B}$ \code{zen-guard-stream} while scaling context $16\times$ to $131{,}072$ tokens, allowing full RAG retrieval batches to be checked for harm, jailbreak attempts, social bias, and citation groundedness in a single pass. By contrast, \code{zen-guard-stream} reduces active weight-load bandwidth by $89.7\%$ relative to \code{zen3-guard} ($1.19\text{ GB}$ vs.\ $11.56\text{ GB}$ BF16) so token streams can be gated inline during autoregressive decoding.
+
+% ============================================================================
+\section{Multi-Scale 2D Image, 3D Asset, and Video Pipelines}
+\label{sec:media}
+% ============================================================================
+
+Answering RQ3, Zen~3 spans five generative visual repositories published across February~24 and June~16, 2026, covering three distinct spatial-temporal modalities:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Three-tier text-to-image ladder (\code{zen3-image-ssd} $1.33\text{B}$, \code{zen3-image-fast} $11.89\text{B}$, \code{zen3-image} $20.43\text{B}$):} At the lightweight tier, \code{zen3-image-ssd} deploys a $1.33\text{B}$ FP32 distilled latent UNet (\code{block\_out\_channels = [320, 640, 1280]}, cross-attention width $2{,}048$, dual text encoders) across 9 shards for low-VRAM generation. At the rapid-sampling tier, \code{zen3-image-fast} deploys an $11.89\text{B}$ BF16 rectified-flow~\cite{lipman2023flow} MMDiT combining 19 dual-stream blocks and 38 single-stream blocks ($24$ heads, $d_h=128$, $64$-channel latent space, dual text encoders) tuned for 4-step generation without classifier-free guidance (\code{guidance\_scale = 0.0}). At the flagship tier, \code{zen3-image} (June~16, 2026) scales to a $20.43\text{B}$ BF16 60-layer MMDiT ($24$ heads, $d_h=128$, three-axis RoPE \code{[16, 56, 56]}, patch size 2, 64 input / 16 output latent channels) conditioned by a multimodal vision-language text encoder across 14 shards.
+  \item \emph{Structured-latent image-to-3D (\code{zenlm/zen-3d}, MIT, $3.30\text{ GB}$ FP16):} Published June~16, 2026, \code{zen-3d} bundles eight modular FP16 Safetensors checkpoints implementing a two-stage structured-latent (SLAT) 3D flow pipeline~\cite{xiang2024slat3d}: Stage~1 generates coarse 3D occupancy via a Conv3D sparse-structure VAE ($119.1\text{ MB}$ encoder, $147.6\text{ MB}$ decoder) and a DiT-L flow model ($1{,}130.8\text{ MB}$, 25 Euler flow steps, CFG strength $5.0$); Stage~2 refines structured latents via a Swin-8 encoder ($173.2\text{ MB}$) and DiT-L flow transformer ($1{,}203.8\text{ MB}$) feeding three interchangeable native 3D decoders targeting 3D Gaussian Splats ($171.5\text{ MB}$), Radiance Fields ($171.5\text{ MB}$), and textured Triangle Meshes ($181.9\text{ MB}$).
+  \item \emph{Dual-stage noise-expert video MoE (\code{zenlm/zen-video-i2v}, $28.58\text{B}$ total / $14.29\text{B}$ active):} Published June~16, 2026, \code{zen-video-i2v} partitions the denoising trajectory across two symmetric 40-layer, $d=5{,}120$, $d_{\text{ffn}}=13{,}824$, 40-head spatiotemporal DiT experts (\code{high\_noise\_model} and \code{low\_noise\_model}, each $57.16\text{ GB}$ FP32 across 6 shards, 36-channel image-conditioned input / 16-channel output). Because only one expert executes at each diffusion timestep, active compute stays fixed at $14.29\text{B}$ parameters while doubling representational capacity across coarse motion layout and fine spatial detail.
+\end{itemize}
+
+\subsection{Component-Level Footprint Breakdown for Modular 3D and Media Pipelines}
+
+Unlike single-monolith autoregressive checkpoints, Zen~3's visual generators partition memory across specialized encoder, flow-transformer, and decoder modules. Table~\ref{tab:zen3-media-parts} details the exact verified artifact footprints across the five Zen~3 visual pipelines, including the eight FP16 Safetensors components bundled in \code{zenlm/zen-3d}.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}l r c r L@{}}
+\toprule
+\textbf{Pipeline / Submodule} & \textbf{Weight Size} & \textbf{Precision} & \textbf{Shards} & \textbf{Architectural Function} \\
+\midrule
+\code{zen3-image-ssd} & 5.33\,GB & FP32 & 9 & Distilled latent UNet + dual text encoders \\
+\code{zen3-image-fast} & 23.78\,GB & BF16 & 8 & 4-step rectified-flow MMDiT (19D + 38S) \\
+\code{zen3-image} & 40.86\,GB & BF16 & 14 & Flagship 60L MMDiT (3D RoPE, p2) + VL enc. \\
+\code{zen-video-i2v} (high + low) & 114.31\,GB & FP32 & 12 & Two 40L $d=5120$ experts (57.16\,GB each) \\
+\midrule
+\code{zen-3d}: \code{ss\_enc} + \code{ss\_dec} & 266.7\,MB & FP16 & 2 & Stage-1 sparse-structure Conv3D VAE \\
+\code{zen-3d}: \code{ss\_flow\_img\_dit\_L} & 1,130.8\,MB & FP16 & 1 & Stage-1 sparse-structure flow DiT-L (25 steps) \\
+\code{zen-3d}: \code{slat\_enc} + \code{slat\_flow} & 1,377.0\,MB & FP16 & 2 & Stage-2 Swin-8 encoder + SLAT flow DiT-L \\
+\code{zen-3d}: \code{slat\_dec\_\{gs,rf,mesh\}} & 524.9\,MB & FP16 & 3 & Native 3D Gaussian, RF, and Mesh decoders \\
+\bottomrule
+\end{tabularx}
+\caption{Component-level storage breakdown across Zen~3's 2D image, 3D structured-latent, and dual-stage video pipelines, answering RQ3. Because \code{zen-3d} decoders are independent, serving a single output representation (e.g., 3D Gaussian Splats alone) reduces active Stage-2 decoder footprint by 67.3\% ($524.9\text{ MB} \to 171.5\text{ MB}$).}
+\label{tab:zen3-media-parts}
+\end{table}
+
+\subsection{Speech Codec and Alignment Specification Matrix}
+
+Table~\ref{tab:zen3-speech-specs} consolidates the exact encoder/decoder layer counts, hidden widths, language coverage, and audio framing constants across all seven May~30, 2026 Zen~3 speech repositories.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabularx}{\textwidth}{@{}l r r r c r L@{}}
+\toprule
+\textbf{Speech Repository} & \textbf{Params} & \textbf{Audio/Spkr Enc.} & \textbf{Decoder / Talker} & \textbf{Langs} & \textbf{Context} & \textbf{Frame / Codec Spec} \\
+\midrule
+\code{zen3-asr} & 2.35B & 24L $d=1024$ (16H) & 28L $d=2048$ (16/8) & 30 & 65,536 & Chunk 500, ds width 480 \\
+\code{zen3-asr-0.6B} & 0.94B & 18L $d=896$ (14H) & 28L $d=1024$ (16/8) & 30 & 65,536 & Chunk 500, ds width 480 \\
+\code{zen3-asr-aligner} & 0.92B & 24L $d=1024$ (16H) & 28L $d=1024$ (16/8) & 11 & 8,192 & 80\,ms stride, 5,000 classes \\
+\code{zen3-tts} & 1.93B & 24\,kHz $d=2048$ & 28L $d=2048$ (16/8) & 10 & 32,768 & 12.5\,Hz, 16 RVQ (2.2\,kbps) \\
+\code{zen3-tts-0.6B} & 0.91B & 24\,kHz $d=1024$ & 28L $d=1024$ (16/8) & 10 & 32,768 & 12.5\,Hz, 16 RVQ (2.2\,kbps) \\
+\code{zen3-tts-voice-design} & 1.92B & Text-conditioned & 28L $d=2048$ (16/8) & 10 & 32,768 & 12.5\,Hz, NL voice design \\
+\code{zen3-tts-custom-voice} & 1.92B & Zero-shot ref. & 28L $d=2048$ (16/8) & 10 & 32,768 & 12.5\,Hz, speaker cloning \\
+\bottomrule
+\end{tabularx}
+\caption{Verified architectural and acoustic specifications across the seven Zen~3 speech recognition, forced alignment, and text-to-speech checkpoints published May~30, 2026.}
+\label{tab:zen3-speech-specs}
+\end{table}
+
+% ============================================================================
+\section{Generational Progression: Zen 1 Through Zen 7}
+\label{sec:lineage}
+% ============================================================================
+
+Figure~\ref{fig:zen3-lineage} synthesizes the complete parameter-scale and architectural evolution from Zen~1 (September 2025) through Zen~3 (February--June 2026) and forward into Zen~4 through Zen~7, illustrating how Zen~3 serves as the structural pivot between pure dense/MoE Transformer checkpoints and next-generation hybrid-attention and fast-weight architectures.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  % Left: Generational architecture progression (relative vertical stacking -> zero overlap)
+  \begin{scope}[xshift=0cm]
+    \node[anchor=west, font=\scriptsize\scshape, text=ink] (la) at (0,4.25) {(a) Zen 1--7 Architectural Evolution};
+    \node[draw=slateMid, fill=rowAlt, rounded corners=1.5pt, text width=6.4cm, align=left, inner sep=4pt, anchor=north west] (z1) at (0,3.95) {\textsc{Zen 1} (Sep 2025 $\cdot$ 16 repos): Edge 0.6--4B, Omni 35B MoE, Designer 235B, Coder 480B};
+    \node[draw=slateMid, fill=softBg, rounded corners=1.5pt, text width=6.4cm, align=left, inner sep=4pt, below=0.22cm of z1] (z2) {\textsc{Zen 2} (Nov 2025--Jan 2026 $\cdot$ 17 repos): VL 4/8/30B, World 14B, Music, 12\,Hz Dub, GGUF RAG};
+    \node[draw=ink, line width=0.9pt, fill=ink, text=white, rounded corners=1.5pt, text width=6.4cm, align=left, inner sep=4pt, below=0.22cm of z2] (z3) {\textsc{Zen 3} (Feb--Jun 2026 $\cdot$ 27 repos): Canonical Core, 6$\times$8B Domains, 7 Speech, 3 Guards, Media};
+    \node[draw=borderGray, fill=white, rounded corners=1.5pt, text width=6.4cm, align=left, inner sep=4pt, below=0.22cm of z3] (z4) {\textsc{Zen 4--7} (2026): Frontier MoE Coding (Zen 4/5) $\to$ 1.58-bit Ternary Hybrid (Zen 6) $\to$ Fast-Weight Zen 7};
+    \draw[-{Latex[length=1.5mm]}, draw=slate, line width=0.6pt] (z1.south) -- (z2.north);
+    \draw[-{Latex[length=1.5mm]}, draw=ink, line width=0.6pt] (z2.south) -- (z3.north);
+    \draw[-{Latex[length=1.5mm]}, draw=slate, line width=0.6pt] (z3.south) -- (z4.north);
+  \end{scope}
+
+  % Right: Zen 3 repository breakdown by functional track (27 total)
+  \begin{scope}[xshift=7.55cm, yshift=0.55cm]
+    \node[anchor=west, font=\scriptsize\scshape, text=ink] at (0.1,3.70) {(b) Zen 3 Composition (27 Repos)};
+    \draw[borderGray, line width=0.5pt] (2.25,0.20) -- (2.25,3.30);
+    \draw[borderGray, line width=0.5pt] (2.25,0.20) -- (6.95,0.20);
+    % Scale 0 to 8 repos -> 0.50 cm per repo
+    \foreach \v/\x in {0/2.25, 2/3.25, 4/4.25, 6/5.25, 8/6.25}{
+      \draw[borderGray, dashed, line width=0.3pt] (\x,0.20) -- (\x,3.30);
+      \node[below, text=muted] at (\x,0.18) {\v};
+    }
+    \node[below, text=slate] at (4.55,-0.22) {Published HF repositories};
+    % Speech ASR/Align/TTS: 7
+    \fill[ink] (2.25,2.72) rectangle ({2.25+7*0.50},3.10);
+    \node[left, text=ink] at (2.18,2.91) {Speech (ASR/TTS)};
+    \node[right, text=ink] at ({2.25+7*0.50+0.06},2.91) {7};
+    % Domain 8B specialists: 6
+    \fill[slate] (2.25,2.14) rectangle ({2.25+6*0.50},2.52);
+    \node[left, text=slate] at (2.18,2.33) {Domain 8.19B};
+    \node[right, text=slate] at ({2.25+6*0.50+0.06},2.33) {6};
+    % Core LM/Omni/VL/Rerank: 6
+    \fill[slateMid] (2.25,1.56) rectangle ({2.25+6*0.50},1.94);
+    \node[left, text=slate] at (2.18,1.75) {Core LM/VL/MoE};
+    \node[right, text=slate] at ({2.25+6*0.50+0.06},1.75) {6};
+    % Image / 3D / Video: 5
+    \fill[muted] (2.25,0.98) rectangle ({2.25+5*0.50},1.36);
+    \node[left, text=slate] at (2.18,1.17) {Image / 3D / I2V};
+    \node[right, text=slate] at ({2.25+5*0.50+0.06},1.17) {5};
+    % Safety Guards: 3
+    \fill[guardRed] (2.25,0.40) rectangle ({2.25+3*0.50},0.78);
+    \node[left, text=guardRed] at (2.18,0.59) {Safety Guards};
+    \node[right, text=guardRed] at ({2.25+3*0.50+0.06},0.59) {3};
+  \end{scope}
+\end{tikzpicture}
+\caption{Generational trajectory from Zen~1 through Zen~7 (a) and functional composition of the twenty-seven Zen~3 repositories (b). Muted red marks the dedicated safety guardrail boundary.}
+\label{fig:zen3-lineage}
+\end{figure}
+
+% ============================================================================
+\section{Limitations and Operational Boundaries}
+\label{sec:limitations}
+% ============================================================================
+
+Five technical and governance boundaries apply to the twenty-seven Zen~3 checkpoints:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Professional-domain advisory restrictions:} As explicitly stated on their model cards, \code{zen-medical}, \code{zen-legal}, and \code{zen-finance} are built for research, literature synthesis, and developer workflows; they are not certified for clinical diagnosis, legal counsel, or regulated financial advice.
+  \item \emph{Superseded aliases retained for reproducibility:} Within Zen~3, \code{zen-guard-stream} and \code{zen-guard-gen} are marked superseded by the canonical \code{zen3-guard} identifier, \code{zen-video-i2v} is marked experimental and superseded by \code{zen-director} for combined text-and-image video tasks, and \code{zen-pro} is superseded in later generations by \code{zen5-pro-gguf}. All checkpoints remain hosted on Hugging Face for reproducible pipelines.
+  \item \emph{Context-window metadata versus YaRN scaling:} Across the six March~2 $8.19\text{B}$ specialists, \code{config.json} declares $40{,}960$ native position embeddings ($\theta=10^6$), whereas model-card summaries reference $32\text{K}$ nominal windows or $128\text{K}$/$131\text{K}$ extended contexts via YaRN~\cite{peng2024yarn}. Operators extending beyond $40{,}960$ tokens must explicitly enable YaRN RoPE scaling in their serving runtime.
+  \item \emph{Mixed permissive licensing:} Twenty-six Zen~3 repositories use Apache-2.0, while \code{zenlm/zen-3d} is distributed under the MIT License; downstream packaging scripts must preserve both license notices.
+  \item \emph{Absence of archived multi-trial evaluation ledgers:} As in Zen~1 and Zen~2, the twenty-seven Zen~3 repositories do not bundle machine-readable \code{eval\_report.json} trial tables with confidence intervals across public benchmarks (such as MedQA, LegalBench, Spider, LibriSpeech WER, or GenEval). This report therefore restricts quantitative claims to directly verified architectural, codec, and storage metrics.
+\end{enumerate}
+
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ============================================================================
+
+Zen~3 consolidated the Zen~LM open-weight catalog across twenty-seven Hugging Face repositories spanning canonical core models, six homogeneous $8.19\text{B}$ vertical specialists, a seven-model $30$-language ASR and $12\text{ Hz}$ neural TTS speech stack, a three-tier safety guard hierarchy, and five generative 2D, 3D, and video pipelines. Grounded strictly in archived repository manifests, our specification documents identical $144.0\text{ KB/tok}$ KV-cache envelopes across the eight-model $8.19\text{B}$ fleet, an exact $2{,}200\text{ bits/s}$ $16$-quantizer neural speech codec, an $89.7\%$ weight-bandwidth reduction between canonical and streaming safety guards, and a $69.8\%$ storage reduction in \code{zen-designer-gguf}. Together with Zen~1 and Zen~2, Zen~3 completes the historical sixty-repository foundation underlying Zen~4 through Zen~7.
+
+\begin{thebibliography}{9}
+
+\bibitem{ainslie2023gqa}
+J.~Ainslie, J.~Lee-Thorp, M.~de~Jong, Y.~Zemlyanskiy, F.~Lebr\'on, and S.~Sanghai.
+\newblock GQA: Training generalized multi-query transformer models from multi-head checkpoints.
+\newblock In \emph{Proceedings of EMNLP}, 2023.
+
+\bibitem{peng2024yarn}
+B.~Peng, J.~Quesnelle, H.~Fan, and E.~Shippole.
+\newblock YaRN: Efficient context window extension of large language models.
+\newblock In \emph{Proceedings of ICLR}, 2024.
+
+\bibitem{lipman2023flow}
+Y.~Lipman, R.~T.~Q. Chen, H.~Ben-Hamu, M.~Nickel, and M.~Le.
+\newblock Flow matching for generative modeling.
+\newblock In \emph{Proceedings of ICLR}, 2023.
+
+\bibitem{peebles2023dit}
+W.~Peebles and S.~Xie.
+\newblock Scalable diffusion models with transformers.
+\newblock In \emph{Proceedings of ICCV}, 2023.
+
+\bibitem{zeghidour2021soundstream}
+N.~Zeghidour, A.~Luebs, A.~Omran, J.~Skoglund, and M.~Tagliasacchi.
+\newblock SoundStream: An end-to-end neural audio codec.
+\newblock \emph{IEEE/ACM Transactions on Audio, Speech, and Language Processing}, 30:495--507, 2021.
+
+\bibitem{xiang2024slat3d}
+J.~Xiang, Z.~Lv, S.~Xu, Y.~Deng, R.~Wang, B.~Zhang, D.~Chen, X.~Tong, and J.~Yang.
+\newblock Structured 3D latents for scalable and versatile 3D generation.
+\newblock \emph{arXiv preprint arXiv:2412.01506}, 2024.
+
+\bibitem{gguf2024}
+G.~Gerganov et~al.
+\newblock GGUF: Binary model format specification for quantized tensor inference.
+\newblock \url{https://github.com/ggml-org/ggml/blob/master/docs/gguf.md}, 2024.
+
+\bibitem{zen3hf2026}
+Zen~LM Research, Hanzo AI, and Zoo Labs Foundation.
+\newblock Zen~3 unified omni, vision, speech, safety guard, and domain-specialist repositories (\code{zenlm/*}).
+\newblock Hugging Face Hub, \url{https://huggingface.co/zenlm}, February--June 2026.
+
+\end{thebibliography}
+
+\end{document}
