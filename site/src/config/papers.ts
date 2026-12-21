@@ -146,6 +146,7 @@ export interface PaperConfig {
   latexUrl?: string
   githubUrl: string
   date: string
+  revised?: string
   authors: string[]
   tags: string[]
   relatedLinks?: {

@@ -782,7 +782,8 @@
         "label": "Hanzo Papers Canonical",
         "url": "https://papers.hanzo.ai/zen2/"
       }
-    ]
+    ],
+    "revised": "2026-05"
   },
   {
     "id": "zen1",
@@ -1843,7 +1844,8 @@
       "DKG",
       "Custody",
       "Cryptography"
-    ]
+    ],
+    "revised": "2026"
   },
   {
     "id": "zoo-per-llm-chains",
@@ -3006,7 +3008,8 @@
       "TFHE",
       "Confidential Smart Contracts",
       "GPU"
-    ]
+    ],
+    "revised": "2026"
   },
   {
     "id": "zen-code-benchmarks",
@@ -3104,7 +3107,8 @@
       "Airdrop",
       "DAO Governance",
       "Economics"
-    ]
+    ],
+    "revised": "2025-10"
   },
   {
     "id": "network-architecture",
@@ -3568,7 +3572,8 @@
       "Conservation",
       "DeFi",
       "Environment"
-    ]
+    ],
+    "revised": "2026"
   },
   {
     "id": "zen-mixture-of-experts",
@@ -3738,7 +3743,8 @@
       "Verification",
       "Climate",
       "Satellite"
-    ]
+    ],
+    "revised": "2026"
   },
   {
     "id": "zen-safety-evaluation",
@@ -4185,7 +4191,8 @@
       "Modeling",
       "Prediction",
       "Restoration"
-    ]
+    ],
+    "revised": "2026"
   },
   {
     "id": "zoo-lux-bridge-protocol",
@@ -4239,7 +4246,8 @@
       "Ecology",
       "Remote Sensing",
       "Deep Learning"
-    ]
+    ],
+    "revised": "2026-01"
   },
   {
     "id": "zoo-eco1-zjepa",
@@ -4428,7 +4436,8 @@
       "Inference",
       "Edge AI",
       "Field Research"
-    ]
+    ],
+    "revised": "2026-01"
   },
   {
     "id": "zoo-user-owned-models",
@@ -4456,7 +4465,8 @@
       "Model Provenance",
       "NFT",
       "Open Weights"
-    ]
+    ],
+    "revised": "2025"
   },
   {
     "id": "federated-dso",
@@ -4548,7 +4558,8 @@
       "ML-DSA-65",
       "FIPS 203",
       "FIPS 204"
-    ]
+    ],
+    "revised": "2026"
   },
   {
     "id": "zoo-omnichain-teleport",
@@ -4576,7 +4587,8 @@
       "Teleport",
       "Liquidity",
       "Cross-Chain Bridge"
-    ]
+    ],
+    "revised": "2025"
   },
   {
     "id": "zoo-gym-protocol",
@@ -4632,7 +4644,8 @@
       "Private AI",
       "Encrypted Inference",
       "Post-Quantum"
-    ]
+    ],
+    "revised": "2025"
   },
   {
     "id": "experience-ledger",
@@ -4685,7 +4698,8 @@
       "Consensus",
       "Post-Quantum",
       "Threshold Finality"
-    ]
+    ],
+    "revised": "2026"
   },
   {
     "id": "agent-nft",
@@ -4737,7 +4751,8 @@
       "AMM",
       "DeFi",
       "Conservation Finance"
-    ]
+    ],
+    "revised": "2026-02"
   },
   {
     "id": "hanzo-dso",
@@ -4803,7 +4818,8 @@
       "Open Science",
       "Provenance",
       "Reproducibility"
-    ]
+    ],
+    "revised": "2026"
   },
   {
     "id": "citizen-science",
@@ -4829,7 +4845,8 @@
       "Crowdsourcing",
       "Data Collection",
       "DeSci"
-    ]
+    ],
+    "revised": "2026-01"
   },
   {
     "id": "data-commons",
@@ -4855,7 +4872,8 @@
       "Open Data",
       "Infrastructure",
       "Science"
-    ]
+    ],
+    "revised": "2026-01"
   },
   {
     "id": "gym-training-platform",
@@ -4880,7 +4898,8 @@
       "Training",
       "Open Source",
       "Post-Training"
-    ]
+    ],
+    "revised": "2025-09"
   },
   {
     "id": "wildlife-tracking",
@@ -4906,7 +4925,8 @@
       "Tracking",
       "Computer Vision",
       "Monitoring"
-    ]
+    ],
+    "revised": "2026"
   },
   {
     "id": "species-classification",
@@ -4932,7 +4952,8 @@
       "Deep Learning",
       "Species",
       "Multi-Modal"
-    ]
+    ],
+    "revised": "2026"
   },
   {
     "id": "educational-ai",
@@ -4957,7 +4978,8 @@
       "AI",
       "Conservation",
       "Learning"
-    ]
+    ],
+    "revised": "2025-12"
   },
   {
     "id": "conservation-ai",
@@ -4983,7 +5005,8 @@
       "Wildlife",
       "AI",
       "Species Protection"
-    ]
+    ],
+    "revised": "2026-01"
   },
   {
     "id": "dao-governance",
@@ -5015,7 +5038,8 @@
         "label": "Zoo DAO Governance Soundness Proof",
         "url": "/zoo-dao-governance-soundness/"
       }
-    ]
+    ],
+    "revised": "2026"
   },
   {
     "id": "zoo-experience-ledger",
@@ -5040,7 +5064,8 @@
       "Experience Ledger",
       "Semantic Memory",
       "Content-Addressable"
-    ]
+    ],
+    "revised": "2024"
   },
   {
     "id": "zoo-agent-nft",
@@ -5066,7 +5091,8 @@
       "Agent NFT",
       "Token Standard",
       "AI Agents"
-    ]
+    ],
+    "revised": "2023"
   },
   {
     "id": "foundation-mission",
@@ -5092,6 +5118,7 @@
       "Conservation",
       "Education",
       "Mission"
-    ]
+    ],
+    "revised": "2025-10"
   }
 ]

@@ -1109,6 +1109,7 @@
           "url": "https://papers.hanzo.ai/zen2/"
         }
       ],
+      "revised": "2026-05",
       "url": "https://papers.zoo.ngo/zen2/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zen2_whitepaper.pdf",
       "zipLinks": [
@@ -2556,6 +2557,7 @@
         "Custody",
         "Cryptography"
       ],
+      "revised": "2026",
       "url": "https://papers.zoo.ngo/zoo-threshold-signatures/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-threshold-signatures.pdf",
       "zipLinks": [
@@ -4164,6 +4166,7 @@
         "Confidential Smart Contracts",
         "GPU"
       ],
+      "revised": "2026",
       "url": "https://papers.zoo.ngo/zoo-fhe/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-fhe.pdf",
       "zipLinks": [
@@ -4301,6 +4304,7 @@
         "DAO Governance",
         "Economics"
       ],
+      "revised": "2025-10",
       "url": "https://papers.zoo.ngo/tokenomics/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-tokenomics.pdf",
       "zipLinks": [
@@ -4951,6 +4955,7 @@
         "DeFi",
         "Environment"
       ],
+      "revised": "2026",
       "url": "https://papers.zoo.ngo/impact-bonds/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-impact-bonds.pdf",
       "zipLinks": [
@@ -5186,6 +5191,7 @@
         "Climate",
         "Satellite"
       ],
+      "revised": "2026",
       "url": "https://papers.zoo.ngo/carbon-credits/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-carbon-credits.pdf",
       "zipLinks": [
@@ -5802,6 +5808,7 @@
         "Prediction",
         "Restoration"
       ],
+      "revised": "2026",
       "url": "https://papers.zoo.ngo/habitat-modeling/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-habitat-modeling.pdf",
       "zipLinks": [
@@ -5882,6 +5889,7 @@
         "Remote Sensing",
         "Deep Learning"
       ],
+      "revised": "2026-01",
       "url": "https://papers.zoo.ngo/satellite-ecology/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-satellite-ecology.pdf",
       "zipLinks": [
@@ -6166,6 +6174,7 @@
         "Edge AI",
         "Field Research"
       ],
+      "revised": "2026-01",
       "url": "https://papers.zoo.ngo/mobile-inference/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-mobile-inference.pdf",
       "zipLinks": [
@@ -6207,6 +6216,7 @@
         "NFT",
         "Open Weights"
       ],
+      "revised": "2025",
       "url": "https://papers.zoo.ngo/zoo-user-owned-models/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-user-owned-models.pdf",
       "zipLinks": [
@@ -6338,6 +6348,7 @@
         "FIPS 203",
         "FIPS 204"
       ],
+      "revised": "2026",
       "url": "https://papers.zoo.ngo/zoo-pq-crypto/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-pq-crypto.pdf",
       "zipLinks": [
@@ -6391,6 +6402,7 @@
         "Liquidity",
         "Cross-Chain Bridge"
       ],
+      "revised": "2025",
       "url": "https://papers.zoo.ngo/zoo-omnichain-teleport/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-omnichain-teleport.pdf",
       "zipLinks": [
@@ -6473,6 +6485,7 @@
         "Encrypted Inference",
         "Post-Quantum"
       ],
+      "revised": "2025",
       "url": "https://papers.zoo.ngo/zoo-fhe-ai/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-fhe-ai.pdf",
       "zipLinks": [
@@ -6552,6 +6565,7 @@
         "Post-Quantum",
         "Threshold Finality"
       ],
+      "revised": "2026",
       "url": "https://papers.zoo.ngo/zoo-consensus/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-consensus.pdf",
       "zipLinks": [
@@ -6634,6 +6648,7 @@
         "DeFi",
         "Conservation Finance"
       ],
+      "revised": "2026-02",
       "url": "https://papers.zoo.ngo/zoo-dex/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-dex.pdf",
       "zipLinks": [
@@ -6726,6 +6741,7 @@
         "Provenance",
         "Reproducibility"
       ],
+      "revised": "2026",
       "url": "https://papers.zoo.ngo/zoo-desci-platform/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-desci-platform.pdf",
       "zipLinks": [
@@ -6769,6 +6785,7 @@
         "Data Collection",
         "DeSci"
       ],
+      "revised": "2026-01",
       "url": "https://papers.zoo.ngo/citizen-science/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-citizen-science.pdf",
       "zipLinks": [
@@ -6808,6 +6825,7 @@
         "Infrastructure",
         "Science"
       ],
+      "revised": "2026-01",
       "url": "https://papers.zoo.ngo/data-commons/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-data-commons.pdf",
       "zipLinks": [
@@ -6846,6 +6864,7 @@
         "Open Source",
         "Post-Training"
       ],
+      "revised": "2025-09",
       "url": "https://papers.zoo.ngo/gym-training-platform/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/gym-training-platform.pdf",
       "zipLinks": [
@@ -6881,6 +6900,7 @@
         "Computer Vision",
         "Monitoring"
       ],
+      "revised": "2026",
       "url": "https://papers.zoo.ngo/wildlife-tracking/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-wildlife-tracking.pdf",
       "zipLinks": [
@@ -6920,6 +6940,7 @@
         "Species",
         "Multi-Modal"
       ],
+      "revised": "2026",
       "url": "https://papers.zoo.ngo/species-classification/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-species-classification.pdf",
       "zipLinks": [
@@ -6958,6 +6979,7 @@
         "Conservation",
         "Learning"
       ],
+      "revised": "2025-12",
       "url": "https://papers.zoo.ngo/educational-ai/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-educational-ai.pdf",
       "zipLinks": [
@@ -6993,6 +7015,7 @@
         "AI",
         "Species Protection"
       ],
+      "revised": "2026-01",
       "url": "https://papers.zoo.ngo/conservation-ai/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-conservation-ai.pdf",
       "zipLinks": [
@@ -7038,6 +7061,7 @@
           "url": "/zoo-dao-governance-soundness/"
         }
       ],
+      "revised": "2026",
       "url": "https://papers.zoo.ngo/dao-governance/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-dao-governance.pdf",
       "zipLinks": [
@@ -7076,6 +7100,7 @@
         "Semantic Memory",
         "Content-Addressable"
       ],
+      "revised": "2024",
       "url": "https://papers.zoo.ngo/zoo-experience-ledger/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-experience-ledger.pdf",
       "zipLinks": [
@@ -7115,6 +7140,7 @@
         "Token Standard",
         "AI Agents"
       ],
+      "revised": "2023",
       "url": "https://papers.zoo.ngo/zoo-agent-nft/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-agent-nft.pdf",
       "zipLinks": [
@@ -7158,6 +7184,7 @@
         "Education",
         "Mission"
       ],
+      "revised": "2025-10",
       "url": "https://papers.zoo.ngo/foundation-mission/",
       "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-foundation-mission.pdf",
       "zipLinks": [
