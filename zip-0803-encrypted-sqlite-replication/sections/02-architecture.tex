@@ -9,15 +9,16 @@
   sidecar container sharing the data volume with the primary
   service container.
 
-\item[\texttt{hanzoai/age}] X25519 + ChaCha20-Poly1305 file
-  encryption.  Used for encrypting WAL snapshots and segments
-  at rest in S3.  Compatible with \texttt{luxfi/age} (same
-  wire format).
+\item[\texttt{hanzoai/age}] Post-quantum \texttt{ML-KEM-1024} (FIPS~203) +
+  ChaCha20-Poly1305 file encryption per ZIP-0823 (with explicit legacy
+  X25519 opt-out for backward compatibility).  Used for encrypting WAL
+  snapshots and segments at rest in S3.  Compatible with
+  \texttt{luxfi/age} (same wire format).
 
 \item[\texttt{hanzoai/s3}] S3-compatible object storage.  Deployed
-  as a ClusterIP service within the Zoo K8s cluster
-  (\texttt{s3.zoo.svc.cluster.local:9000}).  Backed by
-  DigitalOcean Spaces or MinIO depending on environment.
+  as an internal ClusterIP service within the cluster
+  (\texttt{<s3-endpoint>:9000}), backed by S3-compatible object storage
+  or MinIO depending on environment.
 
 \item[ConfigMap] Shared \texttt{replicate-config} ConfigMap
   containing the Litestream YAML configuration.  All services
