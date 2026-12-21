@@ -105,9 +105,26 @@ function formatBibtex(paper) {
   ].join('\n')
 }
 
-const papers = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'))
+const rawData = fs.readFileSync(DATA_PATH, 'utf8')
+const forbiddenPatterns = [
+  { name: 'orange #FF6B35', re: /#?FF6B35/i },
+  { name: 'Satori reference', re: /\bsatori\b/i },
+  { name: 'RFC1918 IP', re: /\b(?:192\.168|10\.\d+|172\.(?:1[6-9]|2\d|3[01]))\.\d+\.\d+\b/ },
+  { name: 'internal hostname', re: /\b(spark-|halo-|mac-studio)\S*|\.local\b/i },
+]
+for (const { name, re } of forbiddenPatterns) {
+  const hit = rawData.match(re)
+  if (hit) {
+    console.error(`Catalog privacy/branding check FAILED: matched ${name} (${hit[0]})`)
+    process.exit(1)
+  }
+}
 
-// 1. Validate uniqueness and verify every PDF exists locally and starts with %PDF-
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/
+const papers = JSON.parse(rawData)
+
+// 1. Validate uniqueness, explicit ISO original publication dates (never mtime/git log -1),
+//    and verify every PDF exists locally and starts with %PDF-
 const seenIds = new Set()
 const errors = []
 for (const paper of papers) {
@@ -115,6 +132,10 @@ for (const paper of papers) {
     errors.push(`Duplicate paper id: ${paper.id}`)
   }
   seenIds.add(paper.id)
+
+  if (!paper.date || !ISO_DATE_RE.test(paper.date)) {
+    errors.push(`${paper.id}: must have explicit ISO YYYY-MM-DD original publication date, got ${paper.date}`)
+  }
 
   if (!paper.pdfUrl || !paper.pdfUrl.startsWith('/pdfs/')) {
     errors.push(`${paper.id}: pdfUrl must be a local /pdfs/... path, got ${paper.pdfUrl}`)
