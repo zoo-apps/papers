@@ -2,137 +2,299 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://papers.zoo.ngo/</loc><lastmod>2026-12-21</lastmod><priority>1.0</priority></url>
   <url><loc>https://papers.zoo.ngo/zen8-neural-moe/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/zen7/</loc><lastmod>2026-12-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen7/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zen6/</loc><lastmod>2026-11-20</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zen6-ternary-qat/</loc><lastmod>2026-11-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/zen5/</loc><lastmod>2026-06-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/zen-family-overview/</loc><lastmod>2026-03-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zoo-poai-consensus/</loc><lastmod>2026-08-18</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/proof-of-inference-soundness/</loc><lastmod>2026-07-26</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/proof-of-inference-emission/</loc><lastmod>2026-07-26</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/thinking-chains-soundness/</loc><lastmod>2026-06-22</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/zoo-per-llm-chain-soundness/</loc><lastmod>2026-06-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/zoo-dao-governance-soundness/</loc><lastmod>2026-05-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/hanzo-proof-of-ai/</loc><lastmod>2026-06-24</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/thinking-chains/</loc><lastmod>2026-06-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/proof-of-inference-emission/</loc><lastmod>2026-06-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/proof-of-inference-soundness/</loc><lastmod>2026-06-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/hanzo-proof-of-ai/</loc><lastmod>2026-06-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zoo-dao/</loc><lastmod>2026-06-22</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/beluga-l3/</loc><lastmod>2026-04-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/thinking-chains-soundness/</loc><lastmod>2026-06-22</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/thinking-chains/</loc><lastmod>2026-06-21</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-voyager/</loc><lastmod>2026-06-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-video/</loc><lastmod>2026-06-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-guard-stream/</loc><lastmod>2026-06-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-guard-gen/</loc><lastmod>2026-06-17</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-video-i2v/</loc><lastmod>2026-06-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-3d/</loc><lastmod>2026-06-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen5/</loc><lastmod>2026-05-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zoo-per-llm-chain-soundness/</loc><lastmod>2026-04-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zoo-dao-governance-soundness/</loc><lastmod>2026-04-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-multilingual/</loc><lastmod>2026-03-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-medical/</loc><lastmod>2026-03-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-legal-ai/</loc><lastmod>2026-03-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-financial-ai/</loc><lastmod>2026-03-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-pro/</loc><lastmod>2026-02-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen3-vl/</loc><lastmod>2026-02-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen3-omni/</loc><lastmod>2026-02-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen3-nano/</loc><lastmod>2026-02-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen3-guard/</loc><lastmod>2026-02-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen3-embedding/</loc><lastmod>2026-02-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-max/</loc><lastmod>2026-02-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zoo-zchain-zkp/</loc><lastmod>2026-02-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen4-ultra/</loc><lastmod>2026-02-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen4-thinking/</loc><lastmod>2026-02-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen4-coder-pro/</loc><lastmod>2026-02-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-voice-clone/</loc><lastmod>2026-02-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-reasoning/</loc><lastmod>2026-02-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-coder-flash/</loc><lastmod>2026-02-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zip-0803-encrypted-sqlite-replication/</loc><lastmod>2026-01-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen4-pro/</loc><lastmod>2026-01-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen4-mini/</loc><lastmod>2026-01-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen4-max/</loc><lastmod>2026-01-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen4-coder-flash/</loc><lastmod>2026-01-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen4-coder/</loc><lastmod>2026-01-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen4/</loc><lastmod>2026-01-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/beluga-l3/</loc><lastmod>2026-01-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zoo-threshold-signatures/</loc><lastmod>2025-12-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zoo-per-llm-chains/</loc><lastmod>2025-12-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/zoo-pq-crypto/</loc><lastmod>2025-11-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-live/</loc><lastmod>2025-12-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-dub-live/</loc><lastmod>2025-12-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-dub/</loc><lastmod>2025-12-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-translator/</loc><lastmod>2025-11-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-privacy-federated/</loc><lastmod>2025-11-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-world/</loc><lastmod>2025-11-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-scribe/</loc><lastmod>2025-11-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-musician/</loc><lastmod>2025-11-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-embeddings-retrieval/</loc><lastmod>2025-11-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-vl/</loc><lastmod>2025-11-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zoo-quasar-benchmarks/</loc><lastmod>2025-11-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/zoo-consensus/</loc><lastmod>2025-10-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/zoo-zchain-zkp/</loc><lastmod>2025-10-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/hanzo-aso/</loc><lastmod>2025-09-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-reranker/</loc><lastmod>2025-10-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-quantization/</loc><lastmod>2025-10-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/hllm-training-free-grpo/</loc><lastmod>2025-10-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zenlm-gspo/</loc><lastmod>2025-10-05</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-next/</loc><lastmod>2025-09-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-guard/</loc><lastmod>2025-09-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-foley/</loc><lastmod>2025-09-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-coder/</loc><lastmod>2025-09-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-code/</loc><lastmod>2025-09-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-artist/</loc><lastmod>2025-09-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-director/</loc><lastmod>2025-09-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-agent/</loc><lastmod>2025-09-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-family-overview/</loc><lastmod>2025-09-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-eco/</loc><lastmod>2025-09-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-designer-thinking/</loc><lastmod>2025-09-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-designer-instruct/</loc><lastmod>2025-09-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-artist-edit/</loc><lastmod>2025-09-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-nano/</loc><lastmod>2025-09-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-base/</loc><lastmod>2025-09-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-omni/</loc><lastmod>2025-09-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zoo-fhe/</loc><lastmod>2025-09-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-code-benchmarks/</loc><lastmod>2025-09-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-benchmark-suite/</loc><lastmod>2025-09-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/tokenomics/</loc><lastmod>2025-09-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/network-architecture/</loc><lastmod>2025-09-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/hanzo-hmm/</loc><lastmod>2025-09-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/hanzo-aso/</loc><lastmod>2025-09-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/experience-ledger-dso/</loc><lastmod>2025-09-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-synthetic-data/</loc><lastmod>2025-08-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-mathematical-reasoning/</loc><lastmod>2025-08-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-hallucination-reduction/</loc><lastmod>2025-08-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-enterprise-deployment/</loc><lastmod>2025-08-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/research-coordination/</loc><lastmod>2025-08-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zoo-dao-research-governance/</loc><lastmod>2025-07-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/zoo-desci-platform/</loc><lastmod>2025-06-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-knowledge-distillation/</loc><lastmod>2025-07-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-context-extension/</loc><lastmod>2025-07-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-agent-framework/</loc><lastmod>2025-07-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/impact-bonds/</loc><lastmod>2025-07-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-mixture-of-experts/</loc><lastmod>2025-06-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-hardware-optimization/</loc><lastmod>2025-06-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-dso-protocol/</loc><lastmod>2025-06-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-distributed-training/</loc><lastmod>2025-06-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/carbon-credits/</loc><lastmod>2025-06-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-safety-evaluation/</loc><lastmod>2025-05-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-inference-optimization/</loc><lastmod>2025-05-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-chain-of-thought/</loc><lastmod>2025-05-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-audio-architecture/</loc><lastmod>2025-05-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-aso-protocol/</loc><lastmod>2025-05-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-vision-architecture/</loc><lastmod>2025-04-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-reward-modeling/</loc><lastmod>2025-04-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-finetuning/</loc><lastmod>2025-04-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-alignment/</loc><lastmod>2025-04-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zoo-hanzo-settlement/</loc><lastmod>2025-03-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-training-methodology/</loc><lastmod>2025-03-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zen-multimodal-architecture/</loc><lastmod>2025-03-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/habitat-modeling/</loc><lastmod>2025-03-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zoo-lux-bridge-protocol/</loc><lastmod>2025-02-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/conservation-ai/</loc><lastmod>2025-02-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/wildlife-tracking/</loc><lastmod>2025-02-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/habitat-modeling/</loc><lastmod>2025-02-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/species-classification/</loc><lastmod>2025-02-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/impact-bonds/</loc><lastmod>2025-02-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/carbon-credits/</loc><lastmod>2025-02-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/dao-governance/</loc><lastmod>2025-02-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/citizen-science/</loc><lastmod>2025-02-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/educational-ai/</loc><lastmod>2025-02-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/research-coordination/</loc><lastmod>2025-02-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/data-commons/</loc><lastmod>2025-02-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/mobile-inference/</loc><lastmod>2025-02-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/federated-wildlife/</loc><lastmod>2025-02-20</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/satellite-ecology/</loc><lastmod>2025-02-20</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zoo-eco1-zjepa/</loc><lastmod>2025-01-20</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zoo-bitdelta-deltasoup/</loc><lastmod>2025-01-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zip-002-zen-reranker/</loc><lastmod>2025-01-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/federated-wildlife/</loc><lastmod>2025-01-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/embedding-7680/</loc><lastmod>2025-01-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zoo-hamiltonian-llm/</loc><lastmod>2024-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/mobile-inference/</loc><lastmod>2024-12-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zoo-user-owned-models/</loc><lastmod>2024-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/federated-dso/</loc><lastmod>2024-12-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/zip-002-zen-reranker/</loc><lastmod>2024-11-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zoo-dso/</loc><lastmod>2024-10-28</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/tokenomics/</loc><lastmod>2024-10-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/network-architecture/</loc><lastmod>2024-10-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/embedding-7680/</loc><lastmod>2024-10-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/zoo-experience-ledger/</loc><lastmod>2024-09-20</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/experience-ledger-dso/</loc><lastmod>2024-09-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zoo-pq-crypto/</loc><lastmod>2024-10-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zoo-omnichain-teleport/</loc><lastmod>2024-09-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zoo-gym-protocol/</loc><lastmod>2024-09-05</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/gym-training-platform/</loc><lastmod>2024-09-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zoo-fhe-ai/</loc><lastmod>2024-08-25</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/zoo-fhe/</loc><lastmod>2024-08-20</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/experience-ledger/</loc><lastmod>2024-08-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/hllm-training-free-grpo/</loc><lastmod>2024-08-01</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/zoo-threshold-signatures/</loc><lastmod>2024-07-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zoo-consensus/</loc><lastmod>2024-07-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/agent-nft/</loc><lastmod>2024-07-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/zoo-agent-nft/</loc><lastmod>2024-07-01</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/zoo-dex/</loc><lastmod>2024-06-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://papers.zoo.ngo/foundation-mission/</loc><lastmod>2024-01-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/hanzo-dso/</loc><lastmod>2023-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zoo-desci-platform/</loc><lastmod>2023-11-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/citizen-science/</loc><lastmod>2023-09-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/data-commons/</loc><lastmod>2023-07-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/gym-training-platform/</loc><lastmod>2023-05-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/wildlife-tracking/</loc><lastmod>2023-05-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/species-classification/</loc><lastmod>2023-03-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/educational-ai/</loc><lastmod>2023-01-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/conservation-ai/</loc><lastmod>2022-11-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/dao-governance/</loc><lastmod>2022-09-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zoo-experience-ledger/</loc><lastmod>2021-10-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/zoo-agent-nft/</loc><lastmod>2021-10-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://papers.zoo.ngo/foundation-mission/</loc><lastmod>2021-10-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zen8-neural-moe.pdf</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zen7.pdf</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen7.pdf</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zen6.pdf</loc><lastmod>2026-11-20</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zen6-ternary-qat.pdf</loc><lastmod>2026-11-15</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zen5.pdf</loc><lastmod>2026-06-30</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zen-family-overview.pdf</loc><lastmod>2026-03-01</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zoo-poai-consensus.pdf</loc><lastmod>2026-08-18</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/proof-of-inference-soundness.pdf</loc><lastmod>2026-07-26</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/proof-of-inference-emission.pdf</loc><lastmod>2026-07-26</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/thinking-chains-soundness.pdf</loc><lastmod>2026-06-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-per-llm-chain-soundness.pdf</loc><lastmod>2026-06-11</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-dao-governance-soundness.pdf</loc><lastmod>2026-05-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/hanzo-proof-of-ai.pdf</loc><lastmod>2026-06-24</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/thinking-chains.pdf</loc><lastmod>2026-06-22</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/proof-of-inference-emission.pdf</loc><lastmod>2026-06-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/proof-of-inference-soundness.pdf</loc><lastmod>2026-06-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/hanzo-proof-of-ai.pdf</loc><lastmod>2026-06-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zoo-dao.pdf</loc><lastmod>2026-06-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/beluga-l3-whitepaper.pdf</loc><lastmod>2026-04-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/thinking-chains-soundness.pdf</loc><lastmod>2026-06-22</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/thinking-chains.pdf</loc><lastmod>2026-06-21</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-voyager.pdf</loc><lastmod>2026-06-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-video.pdf</loc><lastmod>2026-06-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-guard-stream_whitepaper.pdf</loc><lastmod>2026-06-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-guard-gen_whitepaper.pdf</loc><lastmod>2026-06-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-video-i2v_whitepaper.pdf</loc><lastmod>2026-06-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-3d.pdf</loc><lastmod>2026-06-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen5.pdf</loc><lastmod>2026-05-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-per-llm-chain-soundness.pdf</loc><lastmod>2026-04-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-dao-governance-soundness.pdf</loc><lastmod>2026-04-26</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-multilingual.pdf</loc><lastmod>2026-03-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-medical.pdf</loc><lastmod>2026-03-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-legal-ai.pdf</loc><lastmod>2026-03-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-financial-ai.pdf</loc><lastmod>2026-03-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-pro_whitepaper.pdf</loc><lastmod>2026-02-27</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen3-vl_whitepaper.pdf</loc><lastmod>2026-02-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen3-omni_whitepaper.pdf</loc><lastmod>2026-02-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen3-nano_whitepaper.pdf</loc><lastmod>2026-02-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen3-guard_whitepaper.pdf</loc><lastmod>2026-02-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen3-embedding_whitepaper.pdf</loc><lastmod>2026-02-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-max_whitepaper.pdf</loc><lastmod>2026-02-20</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-zchain-zkp.pdf</loc><lastmod>2026-02-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen4-ultra_whitepaper.pdf</loc><lastmod>2026-02-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen4-thinking_whitepaper.pdf</loc><lastmod>2026-02-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen4-coder-pro_whitepaper.pdf</loc><lastmod>2026-02-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-voice-clone.pdf</loc><lastmod>2026-02-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-reasoning.pdf</loc><lastmod>2026-02-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-coder-flash_whitepaper.pdf</loc><lastmod>2026-02-05</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zip-0803-encrypted-sqlite-replication.pdf</loc><lastmod>2026-01-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen4-pro_whitepaper.pdf</loc><lastmod>2026-01-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen4-mini_whitepaper.pdf</loc><lastmod>2026-01-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen4-max_whitepaper.pdf</loc><lastmod>2026-01-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen4-coder-flash_whitepaper.pdf</loc><lastmod>2026-01-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen4-coder_whitepaper.pdf</loc><lastmod>2026-01-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen4_whitepaper.pdf</loc><lastmod>2026-01-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/beluga-l3-whitepaper.pdf</loc><lastmod>2026-01-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-threshold-signatures.pdf</loc><lastmod>2025-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zoo-per-llm-chains.pdf</loc><lastmod>2025-12-15</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-pq-crypto.pdf</loc><lastmod>2025-11-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-live_whitepaper.pdf</loc><lastmod>2025-12-01</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-dub-live_whitepaper.pdf</loc><lastmod>2025-12-01</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-dub_whitepaper.pdf</loc><lastmod>2025-12-01</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-translator.pdf</loc><lastmod>2025-11-27</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-privacy-federated.pdf</loc><lastmod>2025-11-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-world.pdf</loc><lastmod>2025-11-13</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-scribe_whitepaper.pdf</loc><lastmod>2025-11-13</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-musician.pdf</loc><lastmod>2025-11-13</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-embeddings-retrieval.pdf</loc><lastmod>2025-11-13</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-vl_whitepaper.pdf</loc><lastmod>2025-11-04</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zoo-quasar-benchmarks.pdf</loc><lastmod>2025-11-01</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-consensus.pdf</loc><lastmod>2025-10-15</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-zchain-zkp.pdf</loc><lastmod>2025-10-01</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/hanzo-aso.pdf</loc><lastmod>2025-09-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-reranker.pdf</loc><lastmod>2025-10-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-quantization.pdf</loc><lastmod>2025-10-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/hllm-training-free-grpo.pdf</loc><lastmod>2025-10-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zenlm-gspo.pdf</loc><lastmod>2025-10-05</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-next_whitepaper.pdf</loc><lastmod>2025-09-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-guard_whitepaper.pdf</loc><lastmod>2025-09-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-foley.pdf</loc><lastmod>2025-09-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-coder_whitepaper.pdf</loc><lastmod>2025-09-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-code_whitepaper.pdf</loc><lastmod>2025-09-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-artist_whitepaper.pdf</loc><lastmod>2025-09-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-director.pdf</loc><lastmod>2025-09-29</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-agent.pdf</loc><lastmod>2025-09-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-family-overview.pdf</loc><lastmod>2025-09-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-eco_whitepaper.pdf</loc><lastmod>2025-09-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-designer-thinking_whitepaper.pdf</loc><lastmod>2025-09-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-designer-instruct_whitepaper.pdf</loc><lastmod>2025-09-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-artist-edit_whitepaper.pdf</loc><lastmod>2025-09-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-nano_whitepaper.pdf</loc><lastmod>2025-09-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-base_whitepaper.pdf</loc><lastmod>2025-09-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-omni_whitepaper.pdf</loc><lastmod>2025-09-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-fhe.pdf</loc><lastmod>2025-09-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-code-benchmarks.pdf</loc><lastmod>2025-09-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-benchmark-suite.pdf</loc><lastmod>2025-09-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-tokenomics.pdf</loc><lastmod>2025-09-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-network-architecture.pdf</loc><lastmod>2025-09-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/hanzo-hmm.pdf</loc><lastmod>2025-09-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/hanzo-aso.pdf</loc><lastmod>2025-09-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/experience-ledger-dso.pdf</loc><lastmod>2025-09-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-synthetic-data.pdf</loc><lastmod>2025-08-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-mathematical-reasoning.pdf</loc><lastmod>2025-08-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-hallucination-reduction.pdf</loc><lastmod>2025-08-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-enterprise-deployment.pdf</loc><lastmod>2025-08-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-research-coordination.pdf</loc><lastmod>2025-08-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zoo-dao-research-governance.pdf</loc><lastmod>2025-07-15</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-desci-platform.pdf</loc><lastmod>2025-06-01</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-knowledge-distillation.pdf</loc><lastmod>2025-07-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-context-extension.pdf</loc><lastmod>2025-07-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-agent-framework.pdf</loc><lastmod>2025-07-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-impact-bonds.pdf</loc><lastmod>2025-07-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-mixture-of-experts.pdf</loc><lastmod>2025-06-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-hardware-optimization.pdf</loc><lastmod>2025-06-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-dso-protocol.pdf</loc><lastmod>2025-06-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-distributed-training.pdf</loc><lastmod>2025-06-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-carbon-credits.pdf</loc><lastmod>2025-06-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-safety-evaluation.pdf</loc><lastmod>2025-05-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-inference-optimization.pdf</loc><lastmod>2025-05-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-chain-of-thought.pdf</loc><lastmod>2025-05-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-audio-architecture.pdf</loc><lastmod>2025-05-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-aso-protocol.pdf</loc><lastmod>2025-05-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-vision-architecture.pdf</loc><lastmod>2025-04-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-reward-modeling.pdf</loc><lastmod>2025-04-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-finetuning.pdf</loc><lastmod>2025-04-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-alignment.pdf</loc><lastmod>2025-04-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zoo-hanzo-settlement.pdf</loc><lastmod>2025-03-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-training-methodology.pdf</loc><lastmod>2025-03-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zen-multimodal-architecture.pdf</loc><lastmod>2025-03-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-habitat-modeling.pdf</loc><lastmod>2025-03-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zoo-lux-bridge-protocol.pdf</loc><lastmod>2025-02-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-conservation-ai.pdf</loc><lastmod>2025-02-20</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-wildlife-tracking.pdf</loc><lastmod>2025-02-20</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-habitat-modeling.pdf</loc><lastmod>2025-02-20</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-species-classification.pdf</loc><lastmod>2025-02-20</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-impact-bonds.pdf</loc><lastmod>2025-02-20</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-carbon-credits.pdf</loc><lastmod>2025-02-20</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-dao-governance.pdf</loc><lastmod>2025-02-20</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-citizen-science.pdf</loc><lastmod>2025-02-20</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-educational-ai.pdf</loc><lastmod>2025-02-20</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-research-coordination.pdf</loc><lastmod>2025-02-20</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-data-commons.pdf</loc><lastmod>2025-02-20</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-mobile-inference.pdf</loc><lastmod>2025-02-20</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-federated-wildlife.pdf</loc><lastmod>2025-02-20</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zoo-satellite-ecology.pdf</loc><lastmod>2025-02-20</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zoo-eco1-zjepa.pdf</loc><lastmod>2025-01-20</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zoo-bitdelta-deltasoup.pdf</loc><lastmod>2025-01-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zip-002-zen-reranker.pdf</loc><lastmod>2025-01-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-federated-wildlife.pdf</loc><lastmod>2025-01-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/embedding-7680.pdf</loc><lastmod>2025-01-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zoo-hamiltonian-llm.pdf</loc><lastmod>2024-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-mobile-inference.pdf</loc><lastmod>2024-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zoo-user-owned-models.pdf</loc><lastmod>2024-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/federated-dso.pdf</loc><lastmod>2024-12-01</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zip-002-zen-reranker.pdf</loc><lastmod>2024-11-01</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zoo-dso.pdf</loc><lastmod>2024-10-28</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-tokenomics.pdf</loc><lastmod>2024-10-15</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-network-architecture.pdf</loc><lastmod>2024-10-01</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/embedding-7680.pdf</loc><lastmod>2024-10-01</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-experience-ledger.pdf</loc><lastmod>2024-09-20</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/experience-ledger-dso.pdf</loc><lastmod>2024-09-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-pq-crypto.pdf</loc><lastmod>2024-10-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zoo-omnichain-teleport.pdf</loc><lastmod>2024-09-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zoo-gym-protocol.pdf</loc><lastmod>2024-09-05</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/gym-training-platform.pdf</loc><lastmod>2024-09-01</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zoo-fhe-ai.pdf</loc><lastmod>2024-08-25</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-fhe.pdf</loc><lastmod>2024-08-20</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/experience-ledger.pdf</loc><lastmod>2024-08-15</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/hllm-training-free-grpo.pdf</loc><lastmod>2024-08-01</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-threshold-signatures.pdf</loc><lastmod>2024-07-20</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-consensus.pdf</loc><lastmod>2024-07-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/agent-nft.pdf</loc><lastmod>2024-07-15</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-agent-nft.pdf</loc><lastmod>2024-07-01</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/zoo-dex.pdf</loc><lastmod>2024-06-15</lastmod><priority>0.6</priority></url>
-  <url><loc>https://papers.zoo.ngo/pdfs/zoo-foundation-mission.pdf</loc><lastmod>2024-01-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://papers.zoo.ngo/pdfs/hanzo-dso.pdf</loc><lastmod>2023-12-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-desci-platform.pdf</loc><lastmod>2023-11-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-citizen-science.pdf</loc><lastmod>2023-09-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-data-commons.pdf</loc><lastmod>2023-07-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/gym-training-platform.pdf</loc><lastmod>2023-05-28</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-wildlife-tracking.pdf</loc><lastmod>2023-05-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-species-classification.pdf</loc><lastmod>2023-03-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-educational-ai.pdf</loc><lastmod>2023-01-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-conservation-ai.pdf</loc><lastmod>2022-11-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-dao-governance.pdf</loc><lastmod>2022-09-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-experience-ledger.pdf</loc><lastmod>2021-10-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-agent-nft.pdf</loc><lastmod>2021-10-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://papers.zoo.ngo/pdfs/zoo-foundation-mission.pdf</loc><lastmod>2021-10-15</lastmod><priority>0.6</priority></url>
 </urlset>
