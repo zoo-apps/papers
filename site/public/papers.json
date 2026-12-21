@@ -1,0 +1,3062 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-21",
+  "site": {
+    "name": "Zoo Labs Foundation Research Papers",
+    "url": "https://papers.zoo.ngo",
+    "repository": "https://github.com/zoo-apps/papers",
+    "organization": "Zoo Labs Foundation (501c3)",
+    "website": "https://zoo.ngo"
+  },
+  "ecosystem": {
+    "zips": "https://zips.zoo.ngo",
+    "proofs": "https://proofs.zoo.ngo",
+    "hanzoPapers": "https://papers.hanzo.ai",
+    "hanzoHips": "https://hips.hanzo.ai",
+    "luxPapers": "https://papers.lux.network",
+    "luxLps": "https://lps.lux.network"
+  },
+  "pillars": [
+    {
+      "id": "zen-models",
+      "label": "ZenLM & Foundation Models",
+      "count": 12
+    },
+    {
+      "id": "formal-proofs",
+      "label": "Formal Soundness Proofs",
+      "count": 5
+    },
+    {
+      "id": "poai-consensus",
+      "label": "Proof of AI & Consensus",
+      "count": 8
+    },
+    {
+      "id": "pq-infrastructure",
+      "label": "Post-Quantum & Infrastructure",
+      "count": 9
+    },
+    {
+      "id": "semantic-optimization",
+      "label": "DSO, ASO & Semantic Memory",
+      "count": 10
+    },
+    {
+      "id": "conservation-dao",
+      "label": "Conservation, DeSci & DAO",
+      "count": 23
+    }
+  ],
+  "count": 67,
+  "papers": [
+    {
+      "id": "zen8-neural-moe",
+      "title": "Zen 8: Neural Mixture of Experts",
+      "subtitle": "Infinite Context, Continuous Learning, and Adaptive Depth",
+      "abstract": "Static foundation models separate learning from deployment, leaving parameters frozen while sequences outgrow fixed attention windows. We introduce Zen 8 (Neural MoE), an adaptive-intelligence architecture upcycled from open-weight Zen 7 (35B-A3B), coupling a bounded Sliding Query-Sparse Attention (QSA) ring-eviction window to an O(1) nonlinear Titans / Jin 2 Test-Time Training (TTT-MLP) fast-weight state that consolidates compressible structure causally before KV pages are recycled. Organized across five capabilities—Neural Plasticity, Neural Editing, Neural Hacking, Infinite Context (measuring compressible retention and verbatim recall separately under Shannon limits), and Adaptive Depth—the paper specifies ring-eviction consolidation, spectral collapse guards, bit-exact transactional rollback, and falsifiable M0/M0b qualification criteria (Research Preview Alpha; no held-out gain claimed prior to verified runs).",
+      "pillar": "zen-models",
+      "zips": [
+        "ZIP-0413",
+        "ZIP-0414",
+        "ZIP-0426"
+      ],
+      "series": "Zen Family",
+      "pages": 11,
+      "pdfUrl": "/pdfs/zen8-neural-moe.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zen8-neural-moe/zen8-neural-moe_whitepaper.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2026-12-20",
+      "authors": [
+        "Zoo Labs Foundation",
+        "Hanzo AI Research"
+      ],
+      "tags": [
+        "Zen 8",
+        "Neural MoE",
+        "TTT-MLP",
+        "Infinite Context",
+        "Continuous Learning"
+      ],
+      "relatedLinks": [
+        {
+          "label": "Zen 7 Architecture",
+          "url": "/zen7/"
+        },
+        {
+          "label": "ZenLM on Hugging Face",
+          "url": "https://huggingface.co/zenlm"
+        },
+        {
+          "label": "Hanzo Papers Mirror",
+          "url": "https://papers.hanzo.ai"
+        }
+      ],
+      "url": "https://papers.zoo.ngo/zen8-neural-moe/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zen8-neural-moe.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0413",
+          "url": "https://zips.zoo.ngo/docs/zip-0413-foundation-language-model-architecture/"
+        },
+        {
+          "zip": "ZIP-0414",
+          "url": "https://zips.zoo.ngo/docs/zip-0414-mixture-of-distilled-experts/"
+        },
+        {
+          "zip": "ZIP-0426",
+          "url": "https://zips.zoo.ngo/docs/zip-0426-1m-token-context-extension/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2026_zen8_neural_moe,\n  title = {Zen 8: Neural Mixture of Experts: Infinite Context, Continuous Learning, and Adaptive Depth},\n  author = {Zoo Labs Foundation and Hanzo AI Research},\n  institution = {Zoo Labs Foundation},\n  year = {2026},\n  month = {December},\n  url = {https://papers.zoo.ngo/zen8-neural-moe/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0413, ZIP-0414, ZIP-0426)}\n}"
+    },
+    {
+      "id": "zen7",
+      "title": "Zen 7 (35B-A3B) and Learning During Use",
+      "subtitle": "Fast Weights, Sparse Attention, and Runtime Recurrence",
+      "abstract": "What survives a context reset? We trace the relationship between fast-weight memory, the Transformer, and test-time training, then examine which parts of Zen 7 change within a sequence, across tasks, and between releases. Built as an open-weight 35B-A3B Sparse Hybrid MoE combining Gated DeltaNet linear recurrence, Query-Sparse Attention, 1–9x runtime core recurrence, and null-space orthogonalized alignment. On a 1,214-question suite, the 8-bit configuration answered 56 more questions correctly than a BF16 reference while separating empirical comparison from open test-time adaptation hypotheses.",
+      "pillar": "zen-models",
+      "zips": [
+        "ZIP-0413",
+        "ZIP-0414",
+        "ZIP-0412"
+      ],
+      "series": "Zen Family",
+      "pages": 10,
+      "pdfUrl": "/pdfs/zen7.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen7_whitepaper.tex",
+      "githubUrl": "https://huggingface.co/zenlm",
+      "date": "2026-12-20",
+      "authors": [
+        "Zach Kelling",
+        "Hanzo AI Research",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Zen 7",
+        "Fast Weights",
+        "Test-Time Training",
+        "Neural Memory",
+        "Open Weights"
+      ],
+      "relatedLinks": [
+        {
+          "label": "Zen 8 Neural MoE",
+          "url": "/zen8-neural-moe/"
+        },
+        {
+          "label": "ZenLM Model Cards on Hugging Face",
+          "url": "https://huggingface.co/zenlm"
+        },
+        {
+          "label": "Hanzo Papers Canonical",
+          "url": "https://papers.hanzo.ai/zen7/"
+        }
+      ],
+      "url": "https://papers.zoo.ngo/zen7/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zen7.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0413",
+          "url": "https://zips.zoo.ngo/docs/zip-0413-foundation-language-model-architecture/"
+        },
+        {
+          "zip": "ZIP-0414",
+          "url": "https://zips.zoo.ngo/docs/zip-0414-mixture-of-distilled-experts/"
+        },
+        {
+          "zip": "ZIP-0412",
+          "url": "https://zips.zoo.ngo/docs/zip-0412-mcp-server-architecture/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2026_zen7,\n  title = {Zen 7 (35B-A3B) and Learning During Use: Fast Weights, Sparse Attention, and Runtime Recurrence},\n  author = {Zach Kelling and Hanzo AI Research and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2026},\n  month = {December},\n  url = {https://papers.zoo.ngo/zen7/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0413, ZIP-0414, ZIP-0412)}\n}"
+    },
+    {
+      "id": "zen6",
+      "title": "Zen 6: Hybrid Attention-State-Space Architecture, Nano Edge Inference, and Cyber Specialization",
+      "subtitle": "Hadamard-Rotated 1.58-Bit Ternary Checkpoints (2B/4B/9B/27B) and Deterministic Oracle-RL",
+      "abstract": "Synthesizes the sixth-generation Zen 6 open-weight family across its Apache-2.0 hybrid 3:1 Gated-DeltaNet + GQA ternary checkpoints (Zen 6 Nano 2B/4B/9B and Zen 6 27B across 21 Hugging Face repositories) and the Zen 6 Cyber enclave specialization track (1T-param MoE flagship, 27B Cyber-Edge, and Cyber-Coder trained against deterministic proof, patch, and scope oracles). Hybrid Muon + AdamW STE-QAT converges cross-entropy across 4B/9B/27B while mutating only 0.394%–1.022% of ternary trits, delivering fast grounded agent sessions on edge CUDA and Apple Silicon hardware.",
+      "pillar": "zen-models",
+      "zips": [
+        "ZIP-0413",
+        "ZIP-0427"
+      ],
+      "series": "Zen Family",
+      "pages": 5,
+      "pdfUrl": "/pdfs/zen6.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen6_whitepaper.tex",
+      "githubUrl": "https://huggingface.co/zenlm",
+      "date": "2026-11-20",
+      "authors": [
+        "Hanzo AI Research",
+        "Zoo Labs Foundation",
+        "Zen LM"
+      ],
+      "tags": [
+        "Zen 6",
+        "Ternary QAT",
+        "Hybrid Attention",
+        "Edge Inference",
+        "Open Weights"
+      ],
+      "relatedLinks": [
+        {
+          "label": "Zen 6 Ternary QAT Paper",
+          "url": "/zen6-ternary-qat/"
+        },
+        {
+          "label": "ZenLM Hugging Face Collection",
+          "url": "https://huggingface.co/zenlm"
+        },
+        {
+          "label": "Hanzo Papers Canonical",
+          "url": "https://papers.hanzo.ai/zen6/"
+        }
+      ],
+      "url": "https://papers.zoo.ngo/zen6/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zen6.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0413",
+          "url": "https://zips.zoo.ngo/docs/zip-0413-foundation-language-model-architecture/"
+        },
+        {
+          "zip": "ZIP-0427",
+          "url": "https://zips.zoo.ngo/docs/zip-0427-bitdelta-model-compression/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2026_zen6,\n  title = {Zen 6: Hybrid Attention-State-Space Architecture, Nano Edge Inference, and Cyber Specialization: Hadamard-Rotated 1.58-Bit Ternary Checkpoints (2B/4B/9B/27B) and Deterministic Oracle-RL},\n  author = {Hanzo AI Research and Zoo Labs Foundation and Zen LM},\n  institution = {Zoo Labs Foundation},\n  year = {2026},\n  month = {November},\n  url = {https://papers.zoo.ngo/zen6/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0413, ZIP-0427)}\n}"
+    },
+    {
+      "id": "zen6-ternary-qat",
+      "title": "Zen 6 Nano and Zen 6: Hadamard-Rotated 1.58-Bit Ternary Post-Training and Multi-Runtime Open Weights",
+      "subtitle": "Hybrid 3:1 Gated-DeltaNet and GQA Architecture Across 2B, 4B, 9B, and 27B Open-Weight Releases",
+      "abstract": "We introduce the Zen 6 Nano (2B, 4B, 9B) and Zen 6 (27B) Apache-2.0 open-weight ternary language and multimodal models published across 21 public repositories. Applying Straight-Through Estimator quantization-aware post-training with a hybrid Muon and AdamW optimizer directly in block Sylvester-Walsh-Hadamard ternary space converges the cross-entropy objective on 4B (3.5585 to 0.2411), 9B (3.5268 to 0.1026), and 27B (2.3220 to 0.9597) checkpoints while mutating only 0.394%–1.022% of discrete ternary trits. Models ship across PTQ1_0 (1.750 bpw), PQ2_0 (2.125 bpw), Q2_0 (2.250 bpw), and MLX-2bit codecs alongside vision projectors and MTP/DFlash2 speculative draft heads.",
+      "pillar": "zen-models",
+      "zips": [
+        "ZIP-0413",
+        "ZIP-0427"
+      ],
+      "series": "Zen Family",
+      "pages": 5,
+      "pdfUrl": "/pdfs/zen6-ternary-qat.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen6-ternary-qat/zen6-ternary-qat.tex",
+      "githubUrl": "https://huggingface.co/zenlm",
+      "date": "2026-11-15",
+      "authors": [
+        "Zach Kelling",
+        "Hanzo AI Research",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Zen 6",
+        "Ternary QAT",
+        "Hadamard Rotation",
+        "Open Weights",
+        "Speculative Decoding"
+      ],
+      "relatedLinks": [
+        {
+          "label": "Zen 6 Architecture",
+          "url": "/zen6/"
+        },
+        {
+          "label": "Hanzo Papers Canonical",
+          "url": "https://papers.hanzo.ai/zen6-ternary-qat/"
+        }
+      ],
+      "url": "https://papers.zoo.ngo/zen6-ternary-qat/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zen6-ternary-qat.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0413",
+          "url": "https://zips.zoo.ngo/docs/zip-0413-foundation-language-model-architecture/"
+        },
+        {
+          "zip": "ZIP-0427",
+          "url": "https://zips.zoo.ngo/docs/zip-0427-bitdelta-model-compression/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2026_zen6_ternary_qat,\n  title = {Zen 6 Nano and Zen 6: Hadamard-Rotated 1.58-Bit Ternary Post-Training and Multi-Runtime Open Weights: Hybrid 3:1 Gated-DeltaNet and GQA Architecture Across 2B, 4B, 9B, and 27B Open-Weight Releases},\n  author = {Zach Kelling and Hanzo AI Research and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2026},\n  month = {November},\n  url = {https://papers.zoo.ngo/zen6-ternary-qat/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0413, ZIP-0427)}\n}"
+    },
+    {
+      "id": "zen5",
+      "title": "Zen 5: Reasoning-Native Frontier MoE and Coding Specialists (zen5.8, zen5.8-coder)",
+      "subtitle": "Generational Architecture Record Bridging Zen 4 to Zen 6",
+      "abstract": "Documents the fifth-generation Zen 5 reasoning-native MoE and agentic coding line (zen5, zen5.8, zen5.8-coder) bridging Zen 4 to Zen 6 and Zen 7. Standardizes structured <think> deliberation, multi-turn MCP tool fluency, and long-context repository reasoning over sparse MoE backbones. Maintained strictly as an architectural and generational lineage record with zero fabricated retrospective benchmark scores.",
+      "pillar": "zen-models",
+      "zips": [
+        "ZIP-0413",
+        "ZIP-0415"
+      ],
+      "series": "Zen Family",
+      "pages": 4,
+      "pdfUrl": "/pdfs/zen5.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen5_whitepaper.tex",
+      "githubUrl": "https://huggingface.co/zenlm",
+      "date": "2026-06-30",
+      "authors": [
+        "Hanzo AI Research",
+        "Zoo Labs Foundation",
+        "Zen LM"
+      ],
+      "tags": [
+        "Zen 5",
+        "MoE",
+        "Coding",
+        "Reasoning",
+        "Open Weights"
+      ],
+      "relatedLinks": [
+        {
+          "label": "ZenLM on Hugging Face",
+          "url": "https://huggingface.co/zenlm"
+        },
+        {
+          "label": "Hanzo Papers Canonical",
+          "url": "https://papers.hanzo.ai/zen5/"
+        }
+      ],
+      "url": "https://papers.zoo.ngo/zen5/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zen5.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0413",
+          "url": "https://zips.zoo.ngo/docs/zip-0413-foundation-language-model-architecture/"
+        },
+        {
+          "zip": "ZIP-0415",
+          "url": "https://zips.zoo.ngo/docs/zip-0415-code-intelligence-at-scale/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2026_zen5,\n  title = {Zen 5: Reasoning-Native Frontier MoE and Coding Specialists (zen5.8, zen5.8-coder): Generational Architecture Record Bridging Zen 4 to Zen 6},\n  author = {Hanzo AI Research and Zoo Labs Foundation and Zen LM},\n  institution = {Zoo Labs Foundation},\n  year = {2026},\n  month = {June},\n  url = {https://papers.zoo.ngo/zen5/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0413, ZIP-0415)}\n}"
+    },
+    {
+      "id": "zen-family-overview",
+      "title": "Zen Model Family Overview",
+      "subtitle": "Open-Weight Frontier Language, Multimodal, Vision, Audio, and Specialist Models",
+      "abstract": "Comprehensive technical overview of the ZenLM open-weight model ecosystem co-developed by Zoo Labs Foundation and Hanzo AI, spanning compact edge checkpoints through frontier Mixture-of-Experts models across language, code, vision-language, audio, embeddings, reranking, and safety guardrails.",
+      "pillar": "zen-models",
+      "zips": [
+        "ZIP-0413",
+        "ZIP-0414",
+        "ZIP-0416",
+        "ZIP-0429"
+      ],
+      "series": "Zen Family",
+      "pages": 11,
+      "pdfUrl": "/pdfs/zen-family-overview.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen_family_overview.tex",
+      "githubUrl": "https://huggingface.co/zenlm",
+      "date": "2026-03-01",
+      "authors": [
+        "Zoo Labs Foundation",
+        "Hanzo AI Research",
+        "Zen LM"
+      ],
+      "tags": [
+        "ZenLM",
+        "Open Weights",
+        "Multimodal",
+        "MoE",
+        "Model Family"
+      ],
+      "relatedLinks": [
+        {
+          "label": "ZenLM on Hugging Face",
+          "url": "https://huggingface.co/zenlm"
+        },
+        {
+          "label": "Hanzo Research Papers",
+          "url": "https://papers.hanzo.ai"
+        }
+      ],
+      "url": "https://papers.zoo.ngo/zen-family-overview/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zen-family-overview.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0413",
+          "url": "https://zips.zoo.ngo/docs/zip-0413-foundation-language-model-architecture/"
+        },
+        {
+          "zip": "ZIP-0414",
+          "url": "https://zips.zoo.ngo/docs/zip-0414-mixture-of-distilled-experts/"
+        },
+        {
+          "zip": "ZIP-0416",
+          "url": "https://zips.zoo.ngo/docs/zip-0416-vision-language-models/"
+        },
+        {
+          "zip": "ZIP-0429",
+          "url": "https://zips.zoo.ngo/docs/zip-0429-multilingual-100-language-coverage/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2026_zen_family_overview,\n  title = {Zen Model Family Overview: Open-Weight Frontier Language, Multimodal, Vision, Audio, and Specialist Models},\n  author = {Zoo Labs Foundation and Hanzo AI Research and Zen LM},\n  institution = {Zoo Labs Foundation},\n  year = {2026},\n  month = {March},\n  url = {https://papers.zoo.ngo/zen-family-overview/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0413, ZIP-0414, ZIP-0416, ZIP-0429)}\n}"
+    },
+    {
+      "id": "zoo-poai-consensus",
+      "title": "Proof of AI",
+      "subtitle": "CPU-Verifiable Useful Work with PQ-Rooted Omnichain Settlement",
+      "abstract": "A demand-backed AI job is admitted before mining and executed under a versioned deterministic kernel profile. Its canonical integer transcript lets ordinary CPUs verify challenged matrix products in quadratic work via Freivalds rather than rerunning the cubic GPU workload. A-Chain is the sole PoAI authority; Z-Chain settles finalized receipts through P3Q; Zoo applications consume those receipts for open AI and reproducible decentralized science.",
+      "pillar": "poai-consensus",
+      "zips": [
+        "ZIP-0419",
+        "ZIP-0822",
+        "ZIP-0902"
+      ],
+      "series": "Proof of AI",
+      "pages": 52,
+      "pdfUrl": "/pdfs/zoo-poai-consensus.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-poai-consensus/zoo-poai-consensus.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2026-08-18",
+      "authors": [
+        "Antje Worring",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Proof of AI",
+        "A-Chain",
+        "P3Q",
+        "Verifiable Compute",
+        "Freivalds"
+      ],
+      "relatedLinks": [
+        {
+          "label": "Proof-of-Inference Soundness",
+          "url": "/proof-of-inference-soundness/"
+        },
+        {
+          "label": "Proof-of-Inference Emission",
+          "url": "/proof-of-inference-emission/"
+        },
+        {
+          "label": "Lux Research Papers",
+          "url": "https://papers.lux.network"
+        }
+      ],
+      "url": "https://papers.zoo.ngo/zoo-poai-consensus/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-poai-consensus.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0419",
+          "url": "https://zips.zoo.ngo/docs/zip-0419-proof-of-ai-consensus/"
+        },
+        {
+          "zip": "ZIP-0822",
+          "url": "https://zips.zoo.ngo/docs/zip-0822-tri-network-co-validation-poai-and-pq-public-goods/"
+        },
+        {
+          "zip": "ZIP-0902",
+          "url": "https://zips.zoo.ngo/docs/zip-0902-proof-of-thought-receipts-on-zoo/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2026_zoo_poai_consensus,\n  title = {Proof of AI: CPU-Verifiable Useful Work with PQ-Rooted Omnichain Settlement},\n  author = {Antje Worring and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2026},\n  month = {August},\n  url = {https://papers.zoo.ngo/zoo-poai-consensus/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0419, ZIP-0822, ZIP-0902)}\n}"
+    },
+    {
+      "id": "proof-of-inference-soundness",
+      "title": "Proof-of-Inference: Formal Soundness, Determinism Liveness, and Floating-Point No-Go",
+      "subtitle": "Companion Soundness Proofs for the Proof-of-AI Execution Verifier",
+      "abstract": "Formal soundness companion to the Proof-of-AI execution verifier recording four proven results: (1) Freivalds soundness of the matmul verifier over an exact integer accumulator modulo p = 2^61 - 1, where a fabricated product survives two beacon-derived challenges with probability at most 2^-122 and zero false rejection on honest re-derivation; (2) the determinism contract as a liveness precondition; (3) the floating-point non-associativity no-go theorem; and (4) routing and chaining extension obligations.",
+      "pillar": "formal-proofs",
+      "zips": [
+        "ZIP-0419",
+        "ZIP-0822"
+      ],
+      "series": "Zoo Formal Proofs",
+      "pages": 8,
+      "pdfUrl": "/pdfs/proof-of-inference-soundness.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/proofs/proof-of-inference-soundness.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2026-07-26",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Formal Proof",
+        "Soundness",
+        "Proof of Inference",
+        "Freivalds",
+        "Determinism"
+      ],
+      "relatedLinks": [
+        {
+          "label": "Companion: End-to-End Emission Proof",
+          "url": "/proof-of-inference-emission/"
+        },
+        {
+          "label": "Proof of AI Whitepaper",
+          "url": "/zoo-poai-consensus/"
+        },
+        {
+          "label": "Zoo Formal Proofs Portal",
+          "url": "https://proofs.zoo.ngo"
+        }
+      ],
+      "url": "https://papers.zoo.ngo/proof-of-inference-soundness/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/proof-of-inference-soundness.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0419",
+          "url": "https://zips.zoo.ngo/docs/zip-0419-proof-of-ai-consensus/"
+        },
+        {
+          "zip": "ZIP-0822",
+          "url": "https://zips.zoo.ngo/docs/zip-0822-tri-network-co-validation-poai-and-pq-public-goods/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2026_proof_of_inference_soundness,\n  title = {Proof-of-Inference: Formal Soundness, Determinism Liveness, and Floating-Point No-Go: Companion Soundness Proofs for the Proof-of-AI Execution Verifier},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2026},\n  month = {July},\n  url = {https://papers.zoo.ngo/proof-of-inference-soundness/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0419, ZIP-0822)}\n}"
+    },
+    {
+      "id": "proof-of-inference-emission",
+      "title": "Proof-of-Inference: End-to-End Emission and On-Chain Enforcement",
+      "subtitle": "Activation-Trace Commitments Making \"No Real Compute, No Mint\" a Theorem",
+      "abstract": "Closes the wiring gap between Freivalds matmul verification and real forward-pass execution. Defines an activation-trace transcript—a keccak Merkle commitment over exact-integer operands across every transformer layer—bound to beacon-derived challenges and on-chain emission contracts so that an adversary cannot mint rewards without executing authentic compute.",
+      "pillar": "formal-proofs",
+      "zips": [
+        "ZIP-0419",
+        "ZIP-0822",
+        "ZIP-0902"
+      ],
+      "series": "Zoo Formal Proofs",
+      "pages": 8,
+      "pdfUrl": "/pdfs/proof-of-inference-emission.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/proofs/proof-of-inference-emission.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2026-07-26",
+      "authors": [
+        "Zoo Labs Foundation",
+        "Hanzo AI",
+        "Lux Network"
+      ],
+      "tags": [
+        "Formal Proof",
+        "Emission",
+        "Activation Trace",
+        "Proof of Inference",
+        "On-Chain"
+      ],
+      "relatedLinks": [
+        {
+          "label": "Companion: Proof-of-Inference Soundness",
+          "url": "/proof-of-inference-soundness/"
+        },
+        {
+          "label": "Hanzo Proof of AI Paper",
+          "url": "/hanzo-proof-of-ai/"
+        },
+        {
+          "label": "Zoo Formal Proofs Portal",
+          "url": "https://proofs.zoo.ngo"
+        }
+      ],
+      "url": "https://papers.zoo.ngo/proof-of-inference-emission/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/proof-of-inference-emission.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0419",
+          "url": "https://zips.zoo.ngo/docs/zip-0419-proof-of-ai-consensus/"
+        },
+        {
+          "zip": "ZIP-0822",
+          "url": "https://zips.zoo.ngo/docs/zip-0822-tri-network-co-validation-poai-and-pq-public-goods/"
+        },
+        {
+          "zip": "ZIP-0902",
+          "url": "https://zips.zoo.ngo/docs/zip-0902-proof-of-thought-receipts-on-zoo/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2026_proof_of_inference_emission,\n  title = {Proof-of-Inference: End-to-End Emission and On-Chain Enforcement: Activation-Trace Commitments Making \"No Real Compute, No Mint\" a Theorem},\n  author = {Zoo Labs Foundation and Hanzo AI and Lux Network},\n  institution = {Zoo Labs Foundation},\n  year = {2026},\n  month = {July},\n  url = {https://papers.zoo.ngo/proof-of-inference-emission/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0419, ZIP-0822, ZIP-0902)}\n}"
+    },
+    {
+      "id": "thinking-chains-soundness",
+      "title": "Thinking Chains (Proof of AI): Adversarial Soundness Review",
+      "subtitle": "Red-Team Audit of Tier-0 Governance Contracts, Visibility Surface, and Issuance Claims",
+      "abstract": "Records a comprehensive adversarial review of the Thinking Chains (Proof of AI) stack: on-chain Tier-0 governance contracts (ThinkingGovernor, ProofOfThoughtRegistry, ThinkingChainObservatory, GovernancePoTBridge, ThinkingReputation, L3Registry, AICoin), the off-chain Go operator signing verdicts in parity with Solidity, the DAO visibility surface, and economic-security invariants.",
+      "pillar": "formal-proofs",
+      "zips": [
+        "ZIP-0901",
+        "ZIP-0902",
+        "ZIP-0419"
+      ],
+      "series": "Zoo Formal Proofs",
+      "pages": 7,
+      "pdfUrl": "/pdfs/thinking-chains-soundness.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/proofs/thinking-chains-soundness.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2026-06-22",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Formal Proof",
+        "Adversarial Review",
+        "Thinking Chains",
+        "Governance",
+        "Audit"
+      ],
+      "relatedLinks": [
+        {
+          "label": "Thinking Chains Whitepaper",
+          "url": "/thinking-chains/"
+        },
+        {
+          "label": "Zoo Formal Proofs Portal",
+          "url": "https://proofs.zoo.ngo"
+        }
+      ],
+      "url": "https://papers.zoo.ngo/thinking-chains-soundness/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/thinking-chains-soundness.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0901",
+          "url": "https://zips.zoo.ngo/docs/zip-0901-beluga-l3-thinking-chain-architecture/"
+        },
+        {
+          "zip": "ZIP-0902",
+          "url": "https://zips.zoo.ngo/docs/zip-0902-proof-of-thought-receipts-on-zoo/"
+        },
+        {
+          "zip": "ZIP-0419",
+          "url": "https://zips.zoo.ngo/docs/zip-0419-proof-of-ai-consensus/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2026_thinking_chains_soundness,\n  title = {Thinking Chains (Proof of AI): Adversarial Soundness Review: Red-Team Audit of Tier-0 Governance Contracts, Visibility Surface, and Issuance Claims},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2026},\n  month = {June},\n  url = {https://papers.zoo.ngo/thinking-chains-soundness/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0901, ZIP-0902, ZIP-0419)}\n}"
+    },
+    {
+      "id": "zoo-per-llm-chain-soundness",
+      "title": "Zoo Per-LLM Chain Soundness",
+      "subtitle": "Deterministic Gradient Ordering, Attribution-Graph Correctness, and Byte-Identical Reproducibility",
+      "abstract": "Formal soundness proofs for Zoo's per-LLM sovereign Quasar training chains recording every gradient update on-chain. Proves three theorems: (i) deterministic gradient ordering via Block-STM consensus; (ii) correctness of the on-chain attribution graph mapping training contributions to contributors; and (iii) byte-identical reproducibility for any party replaying identical training data and deterministic kernels.",
+      "pillar": "formal-proofs",
+      "zips": [
+        "ZIP-0434",
+        "ZIP-0811",
+        "ZIP-0822"
+      ],
+      "series": "Zoo Formal Proofs",
+      "pages": 5,
+      "pdfUrl": "/pdfs/zoo-per-llm-chain-soundness.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/proofs/zoo-per-llm-chain-soundness.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2026-06-11",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Formal Proof",
+        "Per-LLM Chains",
+        "Block-STM",
+        "Reproducibility",
+        "Attribution"
+      ],
+      "relatedLinks": [
+        {
+          "label": "Per-LLM Chains Whitepaper",
+          "url": "/zoo-per-llm-chains/"
+        },
+        {
+          "label": "Zoo Formal Proofs Portal",
+          "url": "https://proofs.zoo.ngo"
+        }
+      ],
+      "url": "https://papers.zoo.ngo/zoo-per-llm-chain-soundness/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-per-llm-chain-soundness.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0434",
+          "url": "https://zips.zoo.ngo/docs/zip-0434-decentralized-training-infrastructure/"
+        },
+        {
+          "zip": "ZIP-0811",
+          "url": "https://zips.zoo.ngo/docs/zip-0811-q-chain-finality-blocks/"
+        },
+        {
+          "zip": "ZIP-0822",
+          "url": "https://zips.zoo.ngo/docs/zip-0822-tri-network-co-validation-poai-and-pq-public-goods/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2026_zoo_per_llm_chain_soundness,\n  title = {Zoo Per-LLM Chain Soundness: Deterministic Gradient Ordering, Attribution-Graph Correctness, and Byte-Identical Reproducibility},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2026},\n  month = {June},\n  url = {https://papers.zoo.ngo/zoo-per-llm-chain-soundness/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0434, ZIP-0811, ZIP-0822)}\n}"
+    },
+    {
+      "id": "zoo-dao-governance-soundness",
+      "title": "Zoo DAO Governance Soundness",
+      "subtitle": "Homomorphic / Holographic-Consensus Voting with FHE-Tallied Secrecy and Sybil Bounds",
+      "abstract": "Formal soundness analysis of Zoo DAO's holographic-consensus governance scheme with advocacy/contribution-weighted voting and Fully Homomorphic Encryption (TFHE / CKKS) vote tallying. Proves individual ballot secrecy, public tally verifiability, and bounded Sybil influence under quadratic and reputation-weighted governance constraints.",
+      "pillar": "formal-proofs",
+      "zips": [
+        "ZIP-0017",
+        "ZIP-0603"
+      ],
+      "series": "Zoo Formal Proofs",
+      "pages": 5,
+      "pdfUrl": "/pdfs/zoo-dao-governance-soundness.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/proofs/zoo-dao-governance-soundness.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2026-05-25",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Formal Proof",
+        "DAO Governance",
+        "FHE Voting",
+        "Sybil Bounds",
+        "Secrecy"
+      ],
+      "relatedLinks": [
+        {
+          "label": "The Zoo DAO Whitepaper",
+          "url": "/zoo-dao/"
+        },
+        {
+          "label": "Zoo DAO Governance Paper",
+          "url": "/dao-governance/"
+        },
+        {
+          "label": "Zoo Formal Proofs Portal",
+          "url": "https://proofs.zoo.ngo"
+        }
+      ],
+      "url": "https://papers.zoo.ngo/zoo-dao-governance-soundness/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-dao-governance-soundness.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0017",
+          "url": "https://zips.zoo.ngo/docs/zip-0017-dao-governance-framework/"
+        },
+        {
+          "zip": "ZIP-0603",
+          "url": "https://zips.zoo.ngo/docs/zip-0603-research-dao-governance/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2026_zoo_dao_governance_soundness,\n  title = {Zoo DAO Governance Soundness: Homomorphic / Holographic-Consensus Voting with FHE-Tallied Secrecy and Sybil Bounds},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2026},\n  month = {May},\n  url = {https://papers.zoo.ngo/zoo-dao-governance-soundness/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0017, ZIP-0603)}\n}"
+    },
+    {
+      "id": "hanzo-proof-of-ai",
+      "title": "Proof of AI: Native Execution Proofs and the Hamiltonian Market Maker",
+      "subtitle": "Freivalds Integer Verification and Symplectic Pricing for Verified Compute",
+      "abstract": "Unifies verifiable AI execution and decentralized compute pricing at a single seam: the proven-compute unit (PCU). Part I presents Proof of AI (PoAI), emitting Freivalds O(n^2) verification proofs over prime field F_p (p = 2^61 - 1) directly from exact int8 integer matrix-multiply accumulators—achieving bit-exact cross-backend zero false-reject and information-theoretic post-quantum soundness. Part II develops the Hamiltonian Market Maker (HMM) on a conserved Hamiltonian level set with path-independence and bounded subsidy.",
+      "pillar": "poai-consensus",
+      "zips": [
+        "ZIP-0419",
+        "ZIP-0801",
+        "ZIP-0822"
+      ],
+      "series": "Proof of AI",
+      "pages": 22,
+      "pdfUrl": "/pdfs/hanzo-proof-of-ai.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-proof-of-ai/hanzo-proof-of-ai.tex",
+      "githubUrl": "https://github.com/hanzoai/papers",
+      "date": "2026-06-24",
+      "authors": [
+        "Hanzo AI Research",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Proof of AI",
+        "Freivalds",
+        "HMM",
+        "Post-Quantum",
+        "Verifiable Compute"
+      ],
+      "relatedLinks": [
+        {
+          "label": "Hanzo Papers Canonical",
+          "url": "https://papers.hanzo.ai/hanzo-proof-of-ai/"
+        },
+        {
+          "label": "Zoo Proof of AI",
+          "url": "/zoo-poai-consensus/"
+        }
+      ],
+      "url": "https://papers.zoo.ngo/hanzo-proof-of-ai/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/hanzo-proof-of-ai.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0419",
+          "url": "https://zips.zoo.ngo/docs/zip-0419-proof-of-ai-consensus/"
+        },
+        {
+          "zip": "ZIP-0801",
+          "url": "https://zips.zoo.ngo/docs/zip-0801-zoo-hanzo-settlement-integration/"
+        },
+        {
+          "zip": "ZIP-0822",
+          "url": "https://zips.zoo.ngo/docs/zip-0822-tri-network-co-validation-poai-and-pq-public-goods/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2026_hanzo_proof_of_ai,\n  title = {Proof of AI: Native Execution Proofs and the Hamiltonian Market Maker: Freivalds Integer Verification and Symplectic Pricing for Verified Compute},\n  author = {Hanzo AI Research and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2026},\n  month = {June},\n  url = {https://papers.zoo.ngo/hanzo-proof-of-ai/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0419, ZIP-0801, ZIP-0822)}\n}"
+    },
+    {
+      "id": "thinking-chains",
+      "title": "Thinking Chains",
+      "subtitle": "Proof of AI: Trustless Money from Useful Intelligence",
+      "abstract": "A Thinking Chain pays for useful intelligence rather than synthetic accelerator work. In the canonical settlement model, Zoo applications fund and consume AI jobs while A-Chain alone validates the deterministic execution transcript and authorizes mining; Z-Chain P3Q compresses finalized receipts and Lux Quasar supplies post-quantum finality. The chain consumes accountable artifacts of heterogeneous thought, never an unreplayable generation treated as consensus truth.",
+      "pillar": "poai-consensus",
+      "zips": [
+        "ZIP-0901",
+        "ZIP-0902",
+        "ZIP-0419"
+      ],
+      "series": "Proof of AI",
+      "pages": 14,
+      "pdfUrl": "/pdfs/thinking-chains.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/thinking-chains/thinking-chains.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2026-06-22",
+      "authors": [
+        "Antje Worring",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Proof of AI",
+        "Thinking Chains",
+        "Proof-of-Thought",
+        "AI Mining"
+      ],
+      "relatedLinks": [
+        {
+          "label": "Thinking Chains Soundness Audit",
+          "url": "/thinking-chains-soundness/"
+        }
+      ],
+      "url": "https://papers.zoo.ngo/thinking-chains/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/thinking-chains.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0901",
+          "url": "https://zips.zoo.ngo/docs/zip-0901-beluga-l3-thinking-chain-architecture/"
+        },
+        {
+          "zip": "ZIP-0902",
+          "url": "https://zips.zoo.ngo/docs/zip-0902-proof-of-thought-receipts-on-zoo/"
+        },
+        {
+          "zip": "ZIP-0419",
+          "url": "https://zips.zoo.ngo/docs/zip-0419-proof-of-ai-consensus/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2026_thinking_chains,\n  title = {Thinking Chains: Proof of AI: Trustless Money from Useful Intelligence},\n  author = {Antje Worring and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2026},\n  month = {June},\n  url = {https://papers.zoo.ngo/thinking-chains/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0901, ZIP-0902, ZIP-0419)}\n}"
+    },
+    {
+      "id": "zoo-dao",
+      "title": "The Zoo DAO",
+      "subtitle": "How a Model Zoo Builds a Community, Rewards Its Builders, and Forks Itself",
+      "abstract": "The application-economics companion to Proof of AI. A model zoo is a community-owned library of AI models that can fund jobs, reward data and model contributors, curate results, and fork competing model lineages. Its governance and reputation mechanisms decide what Zoo values; they do not replace the Lux A-Chain proof and finality required to mine AI.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0017",
+        "ZIP-0104",
+        "ZIP-0603"
+      ],
+      "series": "Zoo DAO",
+      "pages": 6,
+      "pdfUrl": "/pdfs/zoo-dao.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-dao/zoo-dao.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2026-06-22",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Zoo DAO",
+        "Tokenomics",
+        "Model Zoo",
+        "Reputation",
+        "Self-Forking"
+      ],
+      "relatedLinks": [
+        {
+          "label": "Zoo DAO Governance Soundness",
+          "url": "/zoo-dao-governance-soundness/"
+        }
+      ],
+      "url": "https://papers.zoo.ngo/zoo-dao/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-dao.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0017",
+          "url": "https://zips.zoo.ngo/docs/zip-0017-dao-governance-framework/"
+        },
+        {
+          "zip": "ZIP-0104",
+          "url": "https://zips.zoo.ngo/docs/zip-0104-research-funding-dao-treasury/"
+        },
+        {
+          "zip": "ZIP-0603",
+          "url": "https://zips.zoo.ngo/docs/zip-0603-research-dao-governance/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2026_zoo_dao,\n  title = {The Zoo DAO: How a Model Zoo Builds a Community, Rewards Its Builders, and Forks Itself},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2026},\n  month = {June},\n  url = {https://papers.zoo.ngo/zoo-dao/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0017, ZIP-0104, ZIP-0603)}\n}"
+    },
+    {
+      "id": "beluga-l3",
+      "title": "Beluga Application Chain",
+      "subtitle": "AI Model Economics and Ocean Conservation",
+      "abstract": "A Zoo application-chain design for community model economics and a constitutional conservation tithe. Beluga may run deterministic local models and consume finalized Proof-of-AI receipts, but useful-work admission and AI issuance remain exclusively on Lux A-Chain.",
+      "pillar": "poai-consensus",
+      "zips": [
+        "ZIP-0901",
+        "ZIP-0500"
+      ],
+      "series": "Proof of AI",
+      "pages": 18,
+      "pdfUrl": "/pdfs/beluga-l3-whitepaper.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/beluga-l3-whitepaper/beluga-l3-whitepaper.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2026-04-26",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Beluga",
+        "L3",
+        "Conservation",
+        "AI Economics",
+        "Thinking Chains"
+      ],
+      "url": "https://papers.zoo.ngo/beluga-l3/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/beluga-l3-whitepaper.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0901",
+          "url": "https://zips.zoo.ngo/docs/zip-0901-beluga-l3-thinking-chain-architecture/"
+        },
+        {
+          "zip": "ZIP-0500",
+          "url": "https://zips.zoo.ngo/docs/zip-0500-esg-principles-conservation-impact/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2026_beluga_l3,\n  title = {Beluga Application Chain: AI Model Economics and Ocean Conservation},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2026},\n  month = {April},\n  url = {https://papers.zoo.ngo/beluga-l3/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0901, ZIP-0500)}\n}"
+    },
+    {
+      "id": "zip-0803-encrypted-sqlite-replication",
+      "title": "ZIP-0803: Encrypted Streaming Replication for Zoo Services",
+      "subtitle": "Pure Post-Quantum ZAP Binary Frame Replication and S3 Backup Protocol",
+      "abstract": "Specifies encrypted streaming SQLite and ZapDB replication for Zoo services over the binary ZAP wire protocol (0x5A415001) and Pure-PQ TLS 1.3 (ML-KEM-1024 + ML-DSA-65), providing zero-trust encrypted snapshots, monotonic Quasar fencing, and instant point-in-time recovery.",
+      "pillar": "pq-infrastructure",
+      "zips": [
+        "ZIP-0803",
+        "ZIP-0823"
+      ],
+      "series": "Post-Quantum Infrastructure",
+      "pages": 6,
+      "pdfUrl": "/pdfs/zip-0803-encrypted-sqlite-replication.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zip-0803-encrypted-sqlite-replication/zip-0803-encrypted-sqlite-replication.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2026-01-15",
+      "authors": [
+        "Antje Worring",
+        "Zach Kelling",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "ZIP-0803",
+        "Post-Quantum",
+        "Replication",
+        "ZapDB",
+        "ZAP"
+      ],
+      "url": "https://papers.zoo.ngo/zip-0803-encrypted-sqlite-replication/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zip-0803-encrypted-sqlite-replication.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0803",
+          "url": "https://zips.zoo.ngo/docs/zip-0803-encrypted-streaming-replication/"
+        },
+        {
+          "zip": "ZIP-0823",
+          "url": "https://zips.zoo.ngo/docs/zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2026_zip_0803_encrypted_sqlite_replication,\n  title = {ZIP-0803: Encrypted Streaming Replication for Zoo Services: Pure Post-Quantum ZAP Binary Frame Replication and S3 Backup Protocol},\n  author = {Antje Worring and Zach Kelling and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2026},\n  month = {January},\n  url = {https://papers.zoo.ngo/zip-0803-encrypted-sqlite-replication/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0803, ZIP-0823)}\n}"
+    },
+    {
+      "id": "zoo-per-llm-chains",
+      "title": "Zoo Per-LLM Chains",
+      "subtitle": "One Sovereign Chain per Model: Unified Training, Research, and Pooled GPU Hosting on Quasar",
+      "abstract": "Introduces one sovereign Quasar application chain per frontier model lineage, unifying decentralized gradient ordering, on-chain training attribution, pooled GPU inference hosting, and verifiable model governance across the Zen model family.",
+      "pillar": "poai-consensus",
+      "zips": [
+        "ZIP-0434",
+        "ZIP-0811",
+        "ZIP-0822"
+      ],
+      "series": "Zoo Architecture",
+      "pages": 20,
+      "pdfUrl": "/pdfs/zoo-per-llm-chains.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-per-llm-chains/zoo-per-llm-chains.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-12-15",
+      "authors": [
+        "Antje Worring",
+        "Zach Kelling",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Per-LLM Chains",
+        "Quasar",
+        "Sovereign Chains",
+        "Distributed Training"
+      ],
+      "relatedLinks": [
+        {
+          "label": "Per-LLM Chain Soundness Proof",
+          "url": "/zoo-per-llm-chain-soundness/"
+        }
+      ],
+      "url": "https://papers.zoo.ngo/zoo-per-llm-chains/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-per-llm-chains.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0434",
+          "url": "https://zips.zoo.ngo/docs/zip-0434-decentralized-training-infrastructure/"
+        },
+        {
+          "zip": "ZIP-0811",
+          "url": "https://zips.zoo.ngo/docs/zip-0811-q-chain-finality-blocks/"
+        },
+        {
+          "zip": "ZIP-0822",
+          "url": "https://zips.zoo.ngo/docs/zip-0822-tri-network-co-validation-poai-and-pq-public-goods/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_zoo_per_llm_chains,\n  title = {Zoo Per-LLM Chains: One Sovereign Chain per Model: Unified Training, Research, and Pooled GPU Hosting on Quasar},\n  author = {Antje Worring and Zach Kelling and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {December},\n  url = {https://papers.zoo.ngo/zoo-per-llm-chains/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0434, ZIP-0811, ZIP-0822)}\n}"
+    },
+    {
+      "id": "zoo-pq-crypto",
+      "title": "Post-Quantum Cryptography Suite for Zoo Network",
+      "subtitle": "NIST FIPS 203 ML-KEM-1024, FIPS 204 ML-DSA-65/87, FIPS 205 SLH-DSA, and Lattice Threshold Security",
+      "abstract": "Defines Zoo Network's Pure Post-Quantum cryptographic suite covering NIST FIPS 203 (ML-KEM-1024), FIPS 204 (ML-DSA-65/87), FIPS 205 (SLH-DSA), and lattice-based threshold signatures across consensus, wallets, bridges, and ZAP transport under strict default PQ with explicit legacy opt-out.",
+      "pillar": "pq-infrastructure",
+      "zips": [
+        "ZIP-0005",
+        "ZIP-0816",
+        "ZIP-0818",
+        "ZIP-0823",
+        "ZIP-0824"
+      ],
+      "series": "Post-Quantum Infrastructure",
+      "pages": 9,
+      "pdfUrl": "/pdfs/zoo-pq-crypto.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-pq-crypto/zoo-pq-crypto.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-11-15",
+      "authors": [
+        "Antje Worring",
+        "Zach Kelling",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Post-Quantum",
+        "ML-KEM-1024",
+        "ML-DSA-65",
+        "FIPS 203",
+        "FIPS 204"
+      ],
+      "url": "https://papers.zoo.ngo/zoo-pq-crypto/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-pq-crypto.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0005",
+          "url": "https://zips.zoo.ngo/docs/zip-0005-post-quantum-security-for-defi-nfts/"
+        },
+        {
+          "zip": "ZIP-0816",
+          "url": "https://zips.zoo.ngo/docs/zip-0816-session-kem/"
+        },
+        {
+          "zip": "ZIP-0818",
+          "url": "https://zips.zoo.ngo/docs/zip-0818-bridge-pq-only-profile/"
+        },
+        {
+          "zip": "ZIP-0823",
+          "url": "https://zips.zoo.ngo/docs/zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard/"
+        },
+        {
+          "zip": "ZIP-0824",
+          "url": "https://zips.zoo.ngo/docs/zip-0824-post-quantum-native-bitcoin-zbtc-p2qrh/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_zoo_pq_crypto,\n  title = {Post-Quantum Cryptography Suite for Zoo Network: NIST FIPS 203 ML-KEM-1024, FIPS 204 ML-DSA-65/87, FIPS 205 SLH-DSA, and Lattice Threshold Security},\n  author = {Antje Worring and Zach Kelling and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {November},\n  url = {https://papers.zoo.ngo/zoo-pq-crypto/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0005, ZIP-0816, ZIP-0818, ZIP-0823, ZIP-0824)}\n}"
+    },
+    {
+      "id": "zoo-quasar-benchmarks",
+      "title": "Zoo Network Consensus: Quasar + PoAI Dual-Layer Verification",
+      "subtitle": "Benchmarks and Latency Analysis for Post-Quantum Finality and Useful-Work Proofs",
+      "abstract": "Evaluates Zoo Network's dual-layer consensus pairing Quasar post-quantum finality blocks with Proof-of-AI verification receipts, measuring finality latency, throughput, and committee scaling.",
+      "pillar": "poai-consensus",
+      "zips": [
+        "ZIP-0811",
+        "ZIP-0822",
+        "ZIP-0823"
+      ],
+      "series": "Zoo Architecture",
+      "pages": 10,
+      "pdfUrl": "/pdfs/zoo-quasar-benchmarks.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-quasar-benchmarks/zoo-quasar-benchmarks.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-11-01",
+      "authors": [
+        "Antje Worring",
+        "Zach Kelling",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Quasar",
+        "Benchmarks",
+        "Consensus",
+        "PoAI",
+        "Finality"
+      ],
+      "url": "https://papers.zoo.ngo/zoo-quasar-benchmarks/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-quasar-benchmarks.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0811",
+          "url": "https://zips.zoo.ngo/docs/zip-0811-q-chain-finality-blocks/"
+        },
+        {
+          "zip": "ZIP-0822",
+          "url": "https://zips.zoo.ngo/docs/zip-0822-tri-network-co-validation-poai-and-pq-public-goods/"
+        },
+        {
+          "zip": "ZIP-0823",
+          "url": "https://zips.zoo.ngo/docs/zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_zoo_quasar_benchmarks,\n  title = {Zoo Network Consensus: Quasar + PoAI Dual-Layer Verification: Benchmarks and Latency Analysis for Post-Quantum Finality and Useful-Work Proofs},\n  author = {Antje Worring and Zach Kelling and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {November},\n  url = {https://papers.zoo.ngo/zoo-quasar-benchmarks/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0811, ZIP-0822, ZIP-0823)}\n}"
+    },
+    {
+      "id": "zoo-consensus",
+      "title": "Quasar Consensus on Zoo Network",
+      "subtitle": "Post-Quantum Threshold Finality and Dual-Path Lattice Verification",
+      "abstract": "Presents the Quasar consensus architecture for Zoo Network, combining O(1)-size finality blocks anchored to Z-Chain validator commitments with threshold lattice signatures for sub-second quantum-safe finality.",
+      "pillar": "poai-consensus",
+      "zips": [
+        "ZIP-0811",
+        "ZIP-0812",
+        "ZIP-0823"
+      ],
+      "series": "Zoo Architecture",
+      "pages": 11,
+      "pdfUrl": "/pdfs/zoo-consensus.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-consensus/zoo-consensus.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-10-15",
+      "authors": [
+        "Antje Worring",
+        "Zach Kelling",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Quasar",
+        "Consensus",
+        "Post-Quantum",
+        "Threshold Finality"
+      ],
+      "url": "https://papers.zoo.ngo/zoo-consensus/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-consensus.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0811",
+          "url": "https://zips.zoo.ngo/docs/zip-0811-q-chain-finality-blocks/"
+        },
+        {
+          "zip": "ZIP-0812",
+          "url": "https://zips.zoo.ngo/docs/zip-0812-pulsar-m-dkg/"
+        },
+        {
+          "zip": "ZIP-0823",
+          "url": "https://zips.zoo.ngo/docs/zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_zoo_consensus,\n  title = {Quasar Consensus on Zoo Network: Post-Quantum Threshold Finality and Dual-Path Lattice Verification},\n  author = {Antje Worring and Zach Kelling and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {October},\n  url = {https://papers.zoo.ngo/zoo-consensus/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0811, ZIP-0812, ZIP-0823)}\n}"
+    },
+    {
+      "id": "zoo-zchain-zkp",
+      "title": "Z-Chain: Universal Zero-Knowledge Proof and PQ Identity Rollup",
+      "subtitle": "Transparent Post-Quantum Proofs and Validator Commitments on Zoo Network",
+      "abstract": "Specifies Z-Chain on Zoo Network: a universal zero-knowledge proof and post-quantum identity rollup supporting ML-DSA-65 validator registries, transparent STARK/FRI commitments over SHA-3, and private conservation/AI verification.",
+      "pillar": "pq-infrastructure",
+      "zips": [
+        "ZIP-0810",
+        "ZIP-0811"
+      ],
+      "series": "Post-Quantum Infrastructure",
+      "pages": 7,
+      "pdfUrl": "/pdfs/zoo-zchain-zkp.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-zchain-zkp/zoo-zchain-zkp.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-10-01",
+      "authors": [
+        "Antje Worring",
+        "Zach Kelling",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Z-Chain",
+        "Zero-Knowledge",
+        "STARK",
+        "Post-Quantum",
+        "Identity Rollup"
+      ],
+      "url": "https://papers.zoo.ngo/zoo-zchain-zkp/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-zchain-zkp.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0810",
+          "url": "https://zips.zoo.ngo/docs/zip-0810-z-chain-pq-identity-rollup/"
+        },
+        {
+          "zip": "ZIP-0811",
+          "url": "https://zips.zoo.ngo/docs/zip-0811-q-chain-finality-blocks/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_zoo_zchain_zkp,\n  title = {Z-Chain: Universal Zero-Knowledge Proof and PQ Identity Rollup: Transparent Post-Quantum Proofs and Validator Commitments on Zoo Network},\n  author = {Antje Worring and Zach Kelling and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {October},\n  url = {https://papers.zoo.ngo/zoo-zchain-zkp/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0810, ZIP-0811)}\n}"
+    },
+    {
+      "id": "hanzo-aso",
+      "title": "Active Semantic Optimization (ASO)",
+      "subtitle": "Training-Free Adaptation via Bayesian Product-of-Experts Decoding",
+      "abstract": "Presents Active Semantic Optimization (ASO), a training-free adaptation framework combining Training-Free Group-Relative Policy Optimization (TF-GRPO) with decode-time Bayesian Product-of-Experts (PoE) composition. Semantic advantages extracted from grouped rollouts enter decoding as multiplicative token-level prior factors with closed-form reliability weights and 1-bit BitDelta compression, adapting frozen models at ~$18 versus $10,000+ for fine-tuning.",
+      "pillar": "semantic-optimization",
+      "zips": [
+        "ZIP-0409",
+        "ZIP-0421"
+      ],
+      "series": "Semantic Optimization",
+      "pages": 19,
+      "pdfUrl": "/pdfs/hanzo-aso.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-aso/hanzo-aso.tex",
+      "githubUrl": "https://github.com/hanzoai/papers",
+      "date": "2025-09-15",
+      "authors": [
+        "Antje Worring",
+        "Hanzo AI Research"
+      ],
+      "tags": [
+        "ASO",
+        "Product-of-Experts",
+        "TF-GRPO",
+        "Training-Free Adaptation"
+      ],
+      "relatedLinks": [
+        {
+          "label": "Companion: Hanzo DSO",
+          "url": "/hanzo-dso/"
+        },
+        {
+          "label": "Companion: Zoo DSO",
+          "url": "/zoo-dso/"
+        },
+        {
+          "label": "Hanzo Papers Canonical",
+          "url": "https://papers.hanzo.ai/hanzo-aso/"
+        }
+      ],
+      "url": "https://papers.zoo.ngo/hanzo-aso/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/hanzo-aso.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0409",
+          "url": "https://zips.zoo.ngo/docs/zip-0409-active-semantic-optimization/"
+        },
+        {
+          "zip": "ZIP-0421",
+          "url": "https://zips.zoo.ngo/docs/zip-0421-training-free-preference-optimization/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_hanzo_aso,\n  title = {Active Semantic Optimization (ASO): Training-Free Adaptation via Bayesian Product-of-Experts Decoding},\n  author = {Antje Worring and Hanzo AI Research},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {September},\n  url = {https://papers.zoo.ngo/hanzo-aso/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0409, ZIP-0421)}\n}"
+    },
+    {
+      "id": "hanzo-hmm",
+      "title": "Hamiltonian Market Maker (HMM)",
+      "subtitle": "Physics-Inspired Automated Market Making for AI Compute",
+      "abstract": "Presents the Hamiltonian Market Maker (HMM), applying Hamiltonian mechanics in symplectic phase space (q, p) to price heterogeneous AI compute resources without external oracles. Derives equations of motion, proves conservation laws, constructs symplectic integrators, generalizes to weighted multi-asset pools with MEV resistance, and evaluates over 180-day simulations and a 50-worker testnet.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0801",
+        "ZIP-0805"
+      ],
+      "series": "Compute Markets",
+      "pages": 15,
+      "pdfUrl": "/pdfs/hanzo-hmm.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-hmm/hanzo-hmm.tex",
+      "githubUrl": "https://github.com/hanzoai/papers",
+      "date": "2025-09-15",
+      "authors": [
+        "Antje Worring",
+        "David Wei",
+        "Marcus Chen",
+        "Hanzo AI Research"
+      ],
+      "tags": [
+        "Compute Markets",
+        "Economics",
+        "HMM",
+        "AMM",
+        "Symplectic Mechanics"
+      ],
+      "relatedLinks": [
+        {
+          "label": "Hanzo Papers Canonical",
+          "url": "https://papers.hanzo.ai/hanzo-hmm/"
+        },
+        {
+          "label": "Zoo DEX",
+          "url": "/zoo-dex/"
+        }
+      ],
+      "url": "https://papers.zoo.ngo/hanzo-hmm/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/hanzo-hmm.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0801",
+          "url": "https://zips.zoo.ngo/docs/zip-0801-zoo-hanzo-settlement-integration/"
+        },
+        {
+          "zip": "ZIP-0805",
+          "url": "https://zips.zoo.ngo/docs/zip-0805-zoo-dex/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_hanzo_hmm,\n  title = {Hamiltonian Market Maker (HMM): Physics-Inspired Automated Market Making for AI Compute},\n  author = {Antje Worring and David Wei and Marcus Chen and Hanzo AI Research},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {September},\n  url = {https://papers.zoo.ngo/hanzo-hmm/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0801, ZIP-0805)}\n}"
+    },
+    {
+      "id": "zoo-dao-research-governance",
+      "title": "Research DAO Governance",
+      "subtitle": "On-Chain Peer Review and Funding for Open Science",
+      "abstract": "Designs an on-chain peer review, reproducibility attestation, and milestone-based grant funding protocol for decentralized scientific research DAOs.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0603",
+        "ZIP-0104"
+      ],
+      "series": "Zoo DAO",
+      "pages": 19,
+      "pdfUrl": "/pdfs/zoo-dao-research-governance.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-dao-research-governance/zoo-dao-research-governance.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-07-15",
+      "authors": [
+        "Antje Worring",
+        "Zach Kelling",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "DeSci",
+        "Peer Review",
+        "Research DAO",
+        "Grants",
+        "Governance"
+      ],
+      "url": "https://papers.zoo.ngo/zoo-dao-research-governance/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-dao-research-governance.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0603",
+          "url": "https://zips.zoo.ngo/docs/zip-0603-research-dao-governance/"
+        },
+        {
+          "zip": "ZIP-0104",
+          "url": "https://zips.zoo.ngo/docs/zip-0104-research-funding-dao-treasury/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_zoo_dao_research_governance,\n  title = {Research DAO Governance: On-Chain Peer Review and Funding for Open Science},\n  author = {Antje Worring and Zach Kelling and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {July},\n  url = {https://papers.zoo.ngo/zoo-dao-research-governance/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0603, ZIP-0104)}\n}"
+    },
+    {
+      "id": "zoo-desci-platform",
+      "title": "Decentralized Science on Zoo Network",
+      "subtitle": "Open Research Coordination with Verifiable Provenance",
+      "abstract": "Infrastructure for reproducible, incentivized, and open-access decentralized science (DeSci), combining content-addressed datasets, peer-review attestations, and transparent impact funding.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0600",
+        "ZIP-0601",
+        "ZIP-0602"
+      ],
+      "series": "DeSci",
+      "pages": 14,
+      "pdfUrl": "/pdfs/zoo-desci-platform.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-desci-platform/zoo-desci-platform.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-06-01",
+      "authors": [
+        "Antje Worring",
+        "Zach Kelling",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "DeSci",
+        "Open Science",
+        "Provenance",
+        "Reproducibility"
+      ],
+      "url": "https://papers.zoo.ngo/zoo-desci-platform/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-desci-platform.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0600",
+          "url": "https://zips.zoo.ngo/docs/zip-0600-desci-protocol-framework/"
+        },
+        {
+          "zip": "ZIP-0601",
+          "url": "https://zips.zoo.ngo/docs/zip-0601-open-biodiversity-database-standard/"
+        },
+        {
+          "zip": "ZIP-0602",
+          "url": "https://zips.zoo.ngo/docs/zip-0602-citizen-science-contribution-protocol/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_zoo_desci_platform,\n  title = {Decentralized Science on Zoo Network: Open Research Coordination with Verifiable Provenance},\n  author = {Antje Worring and Zach Kelling and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {June},\n  url = {https://papers.zoo.ngo/zoo-desci-platform/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0600, ZIP-0601, ZIP-0602)}\n}"
+    },
+    {
+      "id": "zoo-hanzo-settlement",
+      "title": "Zoo–Hanzo Settlement Integration",
+      "subtitle": "AI Compute Payments and Cross-Network Receipt Finality",
+      "abstract": "Defines settlement integration between Zoo applications and Hanzo AI compute infrastructure, enabling verified PoAI compute billing, fee splits, and deterministic cross-network receipt settlement.",
+      "pillar": "pq-infrastructure",
+      "zips": [
+        "ZIP-0801",
+        "ZIP-0822"
+      ],
+      "series": "Post-Quantum Infrastructure",
+      "pages": 10,
+      "pdfUrl": "/pdfs/zoo-hanzo-settlement.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-hanzo-settlement/zoo-hanzo-settlement.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-03-15",
+      "authors": [
+        "Antje Worring",
+        "Zach Kelling",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Settlement",
+        "Hanzo",
+        "Cross-Chain",
+        "AI Compute"
+      ],
+      "url": "https://papers.zoo.ngo/zoo-hanzo-settlement/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-hanzo-settlement.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0801",
+          "url": "https://zips.zoo.ngo/docs/zip-0801-zoo-hanzo-settlement-integration/"
+        },
+        {
+          "zip": "ZIP-0822",
+          "url": "https://zips.zoo.ngo/docs/zip-0822-tri-network-co-validation-poai-and-pq-public-goods/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_zoo_hanzo_settlement,\n  title = {Zoo–Hanzo Settlement Integration: AI Compute Payments and Cross-Network Receipt Finality},\n  author = {Antje Worring and Zach Kelling and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {March},\n  url = {https://papers.zoo.ngo/zoo-hanzo-settlement/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0801, ZIP-0822)}\n}"
+    },
+    {
+      "id": "zoo-lux-bridge-protocol",
+      "title": "Zoo–Lux Bridge Protocol",
+      "subtitle": "Multi-Chain Asset Transfer via Post-Quantum Warp Messaging",
+      "abstract": "Specifies the Zoo–Lux cross-chain bridge leveraging Lux Warp Messaging and post-quantum threshold attestations for secure asset transfers, governance state sync, and conservation treasury routing.",
+      "pillar": "pq-infrastructure",
+      "zips": [
+        "ZIP-0800",
+        "ZIP-0818"
+      ],
+      "series": "Post-Quantum Infrastructure",
+      "pages": 10,
+      "pdfUrl": "/pdfs/zoo-lux-bridge-protocol.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-lux-bridge-protocol/zoo-lux-bridge-protocol.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-02-25",
+      "authors": [
+        "Antje Worring",
+        "Zach Kelling",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Bridge",
+        "Lux Warp",
+        "Post-Quantum",
+        "Interoperability"
+      ],
+      "url": "https://papers.zoo.ngo/zoo-lux-bridge-protocol/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-lux-bridge-protocol.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0800",
+          "url": "https://zips.zoo.ngo/docs/zip-0800-zoo-lux-bridge-protocol/"
+        },
+        {
+          "zip": "ZIP-0818",
+          "url": "https://zips.zoo.ngo/docs/zip-0818-bridge-pq-only-profile/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_zoo_lux_bridge_protocol,\n  title = {Zoo–Lux Bridge Protocol: Multi-Chain Asset Transfer via Post-Quantum Warp Messaging},\n  author = {Antje Worring and Zach Kelling and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {February},\n  url = {https://papers.zoo.ngo/zoo-lux-bridge-protocol/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0800, ZIP-0818)}\n}"
+    },
+    {
+      "id": "conservation-ai",
+      "title": "Conservation AI: Species Protection Systems",
+      "subtitle": "AI for Wildlife Conservation",
+      "abstract": "AI systems for wildlife conservation, anti-poaching coordination, and endangered species protection at global scale.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0500",
+        "ZIP-0501"
+      ],
+      "series": "Conservation AI",
+      "pages": 15,
+      "pdfUrl": "/pdfs/zoo-conservation-ai.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-conservation-ai/zoo-conservation-ai.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-02-20",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Conservation",
+        "Wildlife",
+        "AI",
+        "Species Protection"
+      ],
+      "url": "https://papers.zoo.ngo/conservation-ai/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-conservation-ai.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0500",
+          "url": "https://zips.zoo.ngo/docs/zip-0500-esg-principles-conservation-impact/"
+        },
+        {
+          "zip": "ZIP-0501",
+          "url": "https://zips.zoo.ngo/docs/zip-0501-conservation-impact-measurement/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_conservation_ai,\n  title = {Conservation AI: Species Protection Systems: AI for Wildlife Conservation},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {February},\n  url = {https://papers.zoo.ngo/conservation-ai/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0500, ZIP-0501)}\n}"
+    },
+    {
+      "id": "wildlife-tracking",
+      "title": "Wildlife Tracking with Computer Vision",
+      "subtitle": "Real-Time Animal Detection and Monitoring",
+      "abstract": "Computer vision systems for real-time wildlife tracking, camera-trap animal detection, and population monitoring across protected ecosystems.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0501",
+        "ZIP-0424"
+      ],
+      "series": "Conservation AI",
+      "pages": 14,
+      "pdfUrl": "/pdfs/zoo-wildlife-tracking.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-wildlife-tracking/zoo-wildlife-tracking.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-02-20",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Wildlife",
+        "Tracking",
+        "Computer Vision",
+        "Monitoring"
+      ],
+      "url": "https://papers.zoo.ngo/wildlife-tracking/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-wildlife-tracking.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0501",
+          "url": "https://zips.zoo.ngo/docs/zip-0501-conservation-impact-measurement/"
+        },
+        {
+          "zip": "ZIP-0424",
+          "url": "https://zips.zoo.ngo/docs/zip-0424-federated-wildlife-monitoring/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_wildlife_tracking,\n  title = {Wildlife Tracking with Computer Vision: Real-Time Animal Detection and Monitoring},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {February},\n  url = {https://papers.zoo.ngo/wildlife-tracking/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0501, ZIP-0424)}\n}"
+    },
+    {
+      "id": "habitat-modeling",
+      "title": "AI Habitat Modeling",
+      "subtitle": "Predictive Habitat Analysis and Restoration",
+      "abstract": "AI-driven predictive habitat analysis, biodiversity corridor mapping, and ecological restoration planning for conservation efforts.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0500",
+        "ZIP-0425"
+      ],
+      "series": "Conservation AI",
+      "pages": 19,
+      "pdfUrl": "/pdfs/zoo-habitat-modeling.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-habitat-modeling/zoo-habitat-modeling.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-02-20",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Habitat",
+        "Modeling",
+        "Prediction",
+        "Restoration"
+      ],
+      "url": "https://papers.zoo.ngo/habitat-modeling/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-habitat-modeling.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0500",
+          "url": "https://zips.zoo.ngo/docs/zip-0500-esg-principles-conservation-impact/"
+        },
+        {
+          "zip": "ZIP-0425",
+          "url": "https://zips.zoo.ngo/docs/zip-0425-satellite-ecological-monitoring/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_habitat_modeling,\n  title = {AI Habitat Modeling: Predictive Habitat Analysis and Restoration},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {February},\n  url = {https://papers.zoo.ngo/habitat-modeling/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0500, ZIP-0425)}\n}"
+    },
+    {
+      "id": "species-classification",
+      "title": "Deep Learning for Species Classification",
+      "subtitle": "Multi-Modal Species Identification",
+      "abstract": "Deep learning approaches for multi-modal bioacoustic and visual species identification and taxonomic classification.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0416",
+        "ZIP-0501"
+      ],
+      "series": "Conservation AI",
+      "pages": 17,
+      "pdfUrl": "/pdfs/zoo-species-classification.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-species-classification/zoo-species-classification.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-02-20",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Classification",
+        "Deep Learning",
+        "Species",
+        "Multi-Modal"
+      ],
+      "url": "https://papers.zoo.ngo/species-classification/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-species-classification.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0416",
+          "url": "https://zips.zoo.ngo/docs/zip-0416-vision-language-models/"
+        },
+        {
+          "zip": "ZIP-0501",
+          "url": "https://zips.zoo.ngo/docs/zip-0501-conservation-impact-measurement/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_species_classification,\n  title = {Deep Learning for Species Classification: Multi-Modal Species Identification},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {February},\n  url = {https://papers.zoo.ngo/species-classification/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0416, ZIP-0501)}\n}"
+    },
+    {
+      "id": "impact-bonds",
+      "title": "Conservation Impact Bonds",
+      "subtitle": "Tokenized Environmental Impact Finance",
+      "abstract": "Tokenized environmental impact bonds for verifiable conservation finance and DeFi composability.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0500",
+        "ZIP-0501"
+      ],
+      "series": "Conservation AI",
+      "pages": 15,
+      "pdfUrl": "/pdfs/zoo-impact-bonds.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-impact-bonds/zoo-impact-bonds.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-02-20",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Impact Bonds",
+        "Conservation",
+        "DeFi",
+        "Environment"
+      ],
+      "url": "https://papers.zoo.ngo/impact-bonds/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-impact-bonds.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0500",
+          "url": "https://zips.zoo.ngo/docs/zip-0500-esg-principles-conservation-impact/"
+        },
+        {
+          "zip": "ZIP-0501",
+          "url": "https://zips.zoo.ngo/docs/zip-0501-conservation-impact-measurement/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_impact_bonds,\n  title = {Conservation Impact Bonds: Tokenized Environmental Impact Finance},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {February},\n  url = {https://papers.zoo.ngo/impact-bonds/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0500, ZIP-0501)}\n}"
+    },
+    {
+      "id": "carbon-credits",
+      "title": "AI-Verified Carbon Credits",
+      "subtitle": "Satellite-Validated Carbon Offset Protocol",
+      "abstract": "AI-verified carbon credit protocol with satellite remote-sensing validation for transparent, auditable carbon offset markets.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0425",
+        "ZIP-0500"
+      ],
+      "series": "Conservation AI",
+      "pages": 14,
+      "pdfUrl": "/pdfs/zoo-carbon-credits.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-carbon-credits/zoo-carbon-credits.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-02-20",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Carbon Credits",
+        "Verification",
+        "Climate",
+        "Satellite"
+      ],
+      "url": "https://papers.zoo.ngo/carbon-credits/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-carbon-credits.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0425",
+          "url": "https://zips.zoo.ngo/docs/zip-0425-satellite-ecological-monitoring/"
+        },
+        {
+          "zip": "ZIP-0500",
+          "url": "https://zips.zoo.ngo/docs/zip-0500-esg-principles-conservation-impact/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_carbon_credits,\n  title = {AI-Verified Carbon Credits: Satellite-Validated Carbon Offset Protocol},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {February},\n  url = {https://papers.zoo.ngo/carbon-credits/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0425, ZIP-0500)}\n}"
+    },
+    {
+      "id": "dao-governance",
+      "title": "Zoo DAO Governance",
+      "subtitle": "Quadratic Voting and Scientific Governance",
+      "abstract": "DAO governance framework with quadratic voting, treasury guardrails, and scientific peer-review coordination.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0017",
+        "ZIP-0603"
+      ],
+      "series": "Zoo DAO",
+      "pages": 12,
+      "pdfUrl": "/pdfs/zoo-dao-governance.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-dao-governance/zoo-dao-governance.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-02-20",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "DAO",
+        "Governance",
+        "Quadratic Voting",
+        "Science"
+      ],
+      "relatedLinks": [
+        {
+          "label": "Zoo DAO Governance Soundness Proof",
+          "url": "/zoo-dao-governance-soundness/"
+        }
+      ],
+      "url": "https://papers.zoo.ngo/dao-governance/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-dao-governance.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0017",
+          "url": "https://zips.zoo.ngo/docs/zip-0017-dao-governance-framework/"
+        },
+        {
+          "zip": "ZIP-0603",
+          "url": "https://zips.zoo.ngo/docs/zip-0603-research-dao-governance/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_dao_governance,\n  title = {Zoo DAO Governance: Quadratic Voting and Scientific Governance},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {February},\n  url = {https://papers.zoo.ngo/dao-governance/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0017, ZIP-0603)}\n}"
+    },
+    {
+      "id": "citizen-science",
+      "title": "Citizen Science Platform",
+      "subtitle": "Crowdsourced Data Collection for Conservation",
+      "abstract": "Platform for crowdsourced, verifiable scientific data collection supporting global biodiversity conservation research.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0602",
+        "ZIP-0601"
+      ],
+      "series": "DeSci",
+      "pages": 16,
+      "pdfUrl": "/pdfs/zoo-citizen-science.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-citizen-science/zoo-citizen-science.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-02-20",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Citizen Science",
+        "Crowdsourcing",
+        "Data Collection",
+        "DeSci"
+      ],
+      "url": "https://papers.zoo.ngo/citizen-science/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-citizen-science.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0602",
+          "url": "https://zips.zoo.ngo/docs/zip-0602-citizen-science-contribution-protocol/"
+        },
+        {
+          "zip": "ZIP-0601",
+          "url": "https://zips.zoo.ngo/docs/zip-0601-open-biodiversity-database-standard/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_citizen_science,\n  title = {Citizen Science Platform: Crowdsourced Data Collection for Conservation},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {February},\n  url = {https://papers.zoo.ngo/citizen-science/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0602, ZIP-0601)}\n}"
+    },
+    {
+      "id": "educational-ai",
+      "title": "Educational AI for Conservation",
+      "subtitle": "Adaptive Learning for Environmental Education",
+      "abstract": "Adaptive open-weight AI tutoring systems for environmental education, ecology literacy, and conservation awareness.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0600"
+      ],
+      "series": "Conservation AI",
+      "pages": 14,
+      "pdfUrl": "/pdfs/zoo-educational-ai.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-educational-ai/zoo-educational-ai.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-02-20",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Education",
+        "AI",
+        "Conservation",
+        "Learning"
+      ],
+      "url": "https://papers.zoo.ngo/educational-ai/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-educational-ai.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0600",
+          "url": "https://zips.zoo.ngo/docs/zip-0600-desci-protocol-framework/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_educational_ai,\n  title = {Educational AI for Conservation: Adaptive Learning for Environmental Education},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {February},\n  url = {https://papers.zoo.ngo/educational-ai/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0600)}\n}"
+    },
+    {
+      "id": "research-coordination",
+      "title": "Decentralized Research Coordination",
+      "subtitle": "Multi-Institution Scientific Collaboration",
+      "abstract": "Decentralized coordination framework for multi-institution scientific collaboration, dataset provenance, and shared compute.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0600",
+        "ZIP-0603"
+      ],
+      "series": "DeSci",
+      "pages": 14,
+      "pdfUrl": "/pdfs/zoo-research-coordination.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-research-coordination/zoo-research-coordination.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-02-20",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Research",
+        "Coordination",
+        "Decentralized",
+        "Collaboration"
+      ],
+      "url": "https://papers.zoo.ngo/research-coordination/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-research-coordination.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0600",
+          "url": "https://zips.zoo.ngo/docs/zip-0600-desci-protocol-framework/"
+        },
+        {
+          "zip": "ZIP-0603",
+          "url": "https://zips.zoo.ngo/docs/zip-0603-research-dao-governance/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_research_coordination,\n  title = {Decentralized Research Coordination: Multi-Institution Scientific Collaboration},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {February},\n  url = {https://papers.zoo.ngo/research-coordination/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0600, ZIP-0603)}\n}"
+    },
+    {
+      "id": "data-commons",
+      "title": "Open Data Commons for Conservation",
+      "subtitle": "Shared Scientific Data Infrastructure",
+      "abstract": "Open data commons infrastructure for shared, provenance-tracked scientific datasets supporting global conservation research.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0601",
+        "ZIP-0600"
+      ],
+      "series": "DeSci",
+      "pages": 13,
+      "pdfUrl": "/pdfs/zoo-data-commons.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-data-commons/zoo-data-commons.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-02-20",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Data Commons",
+        "Open Data",
+        "Infrastructure",
+        "Science"
+      ],
+      "url": "https://papers.zoo.ngo/data-commons/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-data-commons.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0601",
+          "url": "https://zips.zoo.ngo/docs/zip-0601-open-biodiversity-database-standard/"
+        },
+        {
+          "zip": "ZIP-0600",
+          "url": "https://zips.zoo.ngo/docs/zip-0600-desci-protocol-framework/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_data_commons,\n  title = {Open Data Commons for Conservation: Shared Scientific Data Infrastructure},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {February},\n  url = {https://papers.zoo.ngo/data-commons/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0601, ZIP-0600)}\n}"
+    },
+    {
+      "id": "mobile-inference",
+      "title": "Mobile AI Inference for Field Research",
+      "subtitle": "Edge AI for Wildlife Monitoring",
+      "abstract": "Quantized on-device mobile AI inference for offline field research and edge deployment in remote wildlife habitats.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0424",
+        "ZIP-0427"
+      ],
+      "series": "Conservation AI",
+      "pages": 13,
+      "pdfUrl": "/pdfs/zoo-mobile-inference.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-mobile-inference/zoo-mobile-inference.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-02-20",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Mobile",
+        "Inference",
+        "Edge AI",
+        "Field Research"
+      ],
+      "url": "https://papers.zoo.ngo/mobile-inference/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-mobile-inference.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0424",
+          "url": "https://zips.zoo.ngo/docs/zip-0424-federated-wildlife-monitoring/"
+        },
+        {
+          "zip": "ZIP-0427",
+          "url": "https://zips.zoo.ngo/docs/zip-0427-bitdelta-model-compression/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_mobile_inference,\n  title = {Mobile AI Inference for Field Research: Edge AI for Wildlife Monitoring},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {February},\n  url = {https://papers.zoo.ngo/mobile-inference/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0424, ZIP-0427)}\n}"
+    },
+    {
+      "id": "federated-wildlife",
+      "title": "Federated Learning for Wildlife Data",
+      "subtitle": "Privacy-Preserving Cross-Organization Learning",
+      "abstract": "Federated learning protocols for privacy-preserving wildlife monitoring without exposing GPS coordinates of endangered species.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0423",
+        "ZIP-0424"
+      ],
+      "series": "Conservation AI",
+      "pages": 14,
+      "pdfUrl": "/pdfs/zoo-federated-wildlife.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-federated-wildlife/zoo-federated-wildlife.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-02-20",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Federated Learning",
+        "Privacy",
+        "Wildlife",
+        "Conservation"
+      ],
+      "url": "https://papers.zoo.ngo/federated-wildlife/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-federated-wildlife.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0423",
+          "url": "https://zips.zoo.ngo/docs/zip-0423-privacy-preserving-ai-training/"
+        },
+        {
+          "zip": "ZIP-0424",
+          "url": "https://zips.zoo.ngo/docs/zip-0424-federated-wildlife-monitoring/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_federated_wildlife,\n  title = {Federated Learning for Wildlife Data: Privacy-Preserving Cross-Organization Learning},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {February},\n  url = {https://papers.zoo.ngo/federated-wildlife/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0423, ZIP-0424)}\n}"
+    },
+    {
+      "id": "satellite-ecology",
+      "title": "Satellite Ecology with Deep Learning",
+      "subtitle": "Remote Sensing for Ecosystem Monitoring",
+      "abstract": "Deep learning applied to multi-spectral satellite remote sensing for deforestation alerts, habitat health, and ecological analysis.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0425",
+        "ZIP-0501"
+      ],
+      "series": "Conservation AI",
+      "pages": 14,
+      "pdfUrl": "/pdfs/zoo-satellite-ecology.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-satellite-ecology/zoo-satellite-ecology.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-02-20",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Satellite",
+        "Ecology",
+        "Remote Sensing",
+        "Deep Learning"
+      ],
+      "url": "https://papers.zoo.ngo/satellite-ecology/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-satellite-ecology.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0425",
+          "url": "https://zips.zoo.ngo/docs/zip-0425-satellite-ecological-monitoring/"
+        },
+        {
+          "zip": "ZIP-0501",
+          "url": "https://zips.zoo.ngo/docs/zip-0501-conservation-impact-measurement/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_satellite_ecology,\n  title = {Satellite Ecology with Deep Learning: Remote Sensing for Ecosystem Monitoring},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {February},\n  url = {https://papers.zoo.ngo/satellite-ecology/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0425, ZIP-0501)}\n}"
+    },
+    {
+      "id": "zoo-eco1-zjepa",
+      "title": "Eco-1: A Z-JEPA Hyper-Modal MoE Architecture",
+      "subtitle": "Joint-Embedding Predictive Architectures with Active Inference Alignment",
+      "abstract": "Presents Eco-1, a Z-JEPA hyper-modal Mixture-of-Experts architecture unifying text, vision, bioacoustics, and satellite telemetry with active-inference alignment for ecological intelligence.",
+      "pillar": "zen-models",
+      "zips": [
+        "ZIP-0413",
+        "ZIP-0414",
+        "ZIP-0416"
+      ],
+      "series": "Zoo Foundation Models",
+      "pages": 10,
+      "pdfUrl": "/pdfs/zoo-eco1-zjepa.pdf",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-01-20",
+      "authors": [
+        "Antje Worring",
+        "Zach Kelling",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Eco-1",
+        "Z-JEPA",
+        "Hyper-Modal",
+        "MoE",
+        "Active Inference"
+      ],
+      "url": "https://papers.zoo.ngo/zoo-eco1-zjepa/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-eco1-zjepa.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0413",
+          "url": "https://zips.zoo.ngo/docs/zip-0413-foundation-language-model-architecture/"
+        },
+        {
+          "zip": "ZIP-0414",
+          "url": "https://zips.zoo.ngo/docs/zip-0414-mixture-of-distilled-experts/"
+        },
+        {
+          "zip": "ZIP-0416",
+          "url": "https://zips.zoo.ngo/docs/zip-0416-vision-language-models/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_zoo_eco1_zjepa,\n  title = {Eco-1: A Z-JEPA Hyper-Modal MoE Architecture: Joint-Embedding Predictive Architectures with Active Inference Alignment},\n  author = {Antje Worring and Zach Kelling and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {January},\n  url = {https://papers.zoo.ngo/zoo-eco1-zjepa/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0413, ZIP-0414, ZIP-0416)}\n}"
+    },
+    {
+      "id": "zoo-bitdelta-deltasoup",
+      "title": "BitDelta and DeltaSoup",
+      "subtitle": "Personalized and Community AI through 1-Bit Compact Model Updates",
+      "abstract": "Combines 1-bit BitDelta weight-delta compression with DeltaSoup community model merging to enable low-bandwidth personalized and collaboratively improved open-weight models.",
+      "pillar": "zen-models",
+      "zips": [
+        "ZIP-0427",
+        "ZIP-0410"
+      ],
+      "series": "Zoo Foundation Models",
+      "pages": 10,
+      "pdfUrl": "/pdfs/zoo-bitdelta-deltasoup.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-bitdelta-deltasoup/zoo-bitdelta-deltasoup.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2025-01-15",
+      "authors": [
+        "Antje Worring",
+        "Zach Kelling",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "BitDelta",
+        "DeltaSoup",
+        "1-Bit Compression",
+        "Model Merging"
+      ],
+      "url": "https://papers.zoo.ngo/zoo-bitdelta-deltasoup/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-bitdelta-deltasoup.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0427",
+          "url": "https://zips.zoo.ngo/docs/zip-0427-bitdelta-model-compression/"
+        },
+        {
+          "zip": "ZIP-0410",
+          "url": "https://zips.zoo.ngo/docs/zip-0410-decentralized-semantic-optimization/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2025_zoo_bitdelta_deltasoup,\n  title = {BitDelta and DeltaSoup: Personalized and Community AI through 1-Bit Compact Model Updates},\n  author = {Antje Worring and Zach Kelling and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2025},\n  month = {January},\n  url = {https://papers.zoo.ngo/zoo-bitdelta-deltasoup/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0427, ZIP-0410)}\n}"
+    },
+    {
+      "id": "zoo-hamiltonian-llm",
+      "title": "Hamiltonian Large Language Models",
+      "subtitle": "Energy-Based Inference and Symplectic Dynamics for Zoo AI",
+      "abstract": "Formulates large language model inference and preference alignment as energy-conserving Hamiltonian dynamics, enabling bounded semantic optimization and stable multi-step reasoning.",
+      "pillar": "zen-models",
+      "zips": [
+        "ZIP-0418",
+        "ZIP-0421"
+      ],
+      "series": "Zoo Foundation Models",
+      "pages": 11,
+      "pdfUrl": "/pdfs/zoo-hamiltonian-llm.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-hamiltonian-llm/zoo-hamiltonian-llm.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2024-12-15",
+      "authors": [
+        "Antje Worring",
+        "Zach Kelling",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "HLLM",
+        "Energy-Based Models",
+        "Symplectic Dynamics",
+        "Inference"
+      ],
+      "url": "https://papers.zoo.ngo/zoo-hamiltonian-llm/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-hamiltonian-llm.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0418",
+          "url": "https://zips.zoo.ngo/docs/zip-0418-hamiltonian-large-language-models/"
+        },
+        {
+          "zip": "ZIP-0421",
+          "url": "https://zips.zoo.ngo/docs/zip-0421-training-free-preference-optimization/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2024_zoo_hamiltonian_llm,\n  title = {Hamiltonian Large Language Models: Energy-Based Inference and Symplectic Dynamics for Zoo AI},\n  author = {Antje Worring and Zach Kelling and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2024},\n  month = {December},\n  url = {https://papers.zoo.ngo/zoo-hamiltonian-llm/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0418, ZIP-0421)}\n}"
+    },
+    {
+      "id": "zoo-user-owned-models",
+      "title": "User-Owned AI Models on Zoo",
+      "subtitle": "NFT-Based Model Ownership, Provenance, and Sovereign Fine-Tuning",
+      "abstract": "Establishes cryptographic ownership, lineage tracking, and revenue sharing for community-trained and user-owned AI models represented as programmable on-chain assets.",
+      "pillar": "zen-models",
+      "zips": [
+        "ZIP-0402",
+        "ZIP-0701"
+      ],
+      "series": "Zoo Foundation Models",
+      "pages": 10,
+      "pdfUrl": "/pdfs/zoo-user-owned-models.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-user-owned-models/zoo-user-owned-models.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2024-12-10",
+      "authors": [
+        "Antje Worring",
+        "Zach Kelling",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "User-Owned AI",
+        "Model Provenance",
+        "NFT",
+        "Open Weights"
+      ],
+      "url": "https://papers.zoo.ngo/zoo-user-owned-models/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-user-owned-models.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0402",
+          "url": "https://zips.zoo.ngo/docs/zip-0402-ai-augmented-nfts/"
+        },
+        {
+          "zip": "ZIP-0701",
+          "url": "https://zips.zoo.ngo/docs/zip-0701-zrc-721-nft-standard/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2024_zoo_user_owned_models,\n  title = {User-Owned AI Models on Zoo: NFT-Based Model Ownership, Provenance, and Sovereign Fine-Tuning},\n  author = {Antje Worring and Zach Kelling and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2024},\n  month = {December},\n  url = {https://papers.zoo.ngo/zoo-user-owned-models/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0402, ZIP-0701)}\n}"
+    },
+    {
+      "id": "federated-dso",
+      "title": "Federated DSO: Privacy-Preserving Distributed Learning",
+      "subtitle": "Privacy-Preserving LLM Learning Across Decentralized Networks",
+      "abstract": "Privacy-preserving distributed learning using federated Decentralized Semantic Optimization for LLMs across decentralized networks without centralizing raw training data.",
+      "pillar": "semantic-optimization",
+      "zips": [
+        "ZIP-0410",
+        "ZIP-0423"
+      ],
+      "series": "Semantic Optimization",
+      "pages": 9,
+      "pdfUrl": "/pdfs/federated-dso.pdf",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2024-12-01",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Federated",
+        "Privacy",
+        "DSO",
+        "Distributed Learning"
+      ],
+      "url": "https://papers.zoo.ngo/federated-dso/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/federated-dso.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0410",
+          "url": "https://zips.zoo.ngo/docs/zip-0410-decentralized-semantic-optimization/"
+        },
+        {
+          "zip": "ZIP-0423",
+          "url": "https://zips.zoo.ngo/docs/zip-0423-privacy-preserving-ai-training/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2024_federated_dso,\n  title = {Federated DSO: Privacy-Preserving Distributed Learning: Privacy-Preserving LLM Learning Across Decentralized Networks},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2024},\n  month = {December},\n  url = {https://papers.zoo.ngo/federated-dso/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0410, ZIP-0423)}\n}"
+    },
+    {
+      "id": "zip-002-zen-reranker",
+      "title": "ZIP-002: Zen-Reranker Integration",
+      "subtitle": "Native 7680-Dimensional Embeddings with BitDelta Compression",
+      "abstract": "Native 7680-dimensional embeddings with BitDelta compression (31.87x ratio) and Zen-Reranker scoring for decentralized semantic optimization and high-recall retrieval.",
+      "pillar": "semantic-optimization",
+      "zips": [
+        "ZIP-0420",
+        "ZIP-0427",
+        "ZIP-0410"
+      ],
+      "series": "Semantic Optimization",
+      "pages": 23,
+      "pdfUrl": "/pdfs/zip-002-zen-reranker.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zip-002-zen-reranker/zip-002-zen-reranker.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2024-11-01",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Zen-Reranker",
+        "Embeddings",
+        "7680-Dim",
+        "BitDelta"
+      ],
+      "url": "https://papers.zoo.ngo/zip-002-zen-reranker/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zip-002-zen-reranker.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0420",
+          "url": "https://zips.zoo.ngo/docs/zip-0420-7680-dimensional-embeddings/"
+        },
+        {
+          "zip": "ZIP-0427",
+          "url": "https://zips.zoo.ngo/docs/zip-0427-bitdelta-model-compression/"
+        },
+        {
+          "zip": "ZIP-0410",
+          "url": "https://zips.zoo.ngo/docs/zip-0410-decentralized-semantic-optimization/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2024_zip_002_zen_reranker,\n  title = {ZIP-002: Zen-Reranker Integration: Native 7680-Dimensional Embeddings with BitDelta Compression},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2024},\n  month = {November},\n  url = {https://papers.zoo.ngo/zip-002-zen-reranker/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0420, ZIP-0427, ZIP-0410)}\n}"
+    },
+    {
+      "id": "zoo-dso",
+      "title": "Zoo DSO: Decentralized Semantic Optimization",
+      "subtitle": "Byzantine-Robust Prior Aggregation for Collective Intelligence",
+      "abstract": "A decentralized protocol for aggregating AI model priors with Byzantine fault tolerance, enabling collective intelligence and training-free improvement at network scale.",
+      "pillar": "semantic-optimization",
+      "zips": [
+        "ZIP-0410",
+        "ZIP-0409"
+      ],
+      "series": "Semantic Optimization",
+      "pages": 6,
+      "pdfUrl": "/pdfs/zoo-dso.pdf",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2024-10-28",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "DSO",
+        "Byzantine Robust",
+        "Decentralized",
+        "Collective Intelligence"
+      ],
+      "relatedLinks": [
+        {
+          "label": "Hanzo ASO Foundation",
+          "url": "/hanzo-aso/"
+        },
+        {
+          "label": "Hanzo DSO Companion",
+          "url": "/hanzo-dso/"
+        }
+      ],
+      "url": "https://papers.zoo.ngo/zoo-dso/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-dso.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0410",
+          "url": "https://zips.zoo.ngo/docs/zip-0410-decentralized-semantic-optimization/"
+        },
+        {
+          "zip": "ZIP-0409",
+          "url": "https://zips.zoo.ngo/docs/zip-0409-active-semantic-optimization/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2024_zoo_dso,\n  title = {Zoo DSO: Decentralized Semantic Optimization: Byzantine-Robust Prior Aggregation for Collective Intelligence},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2024},\n  month = {October},\n  url = {https://papers.zoo.ngo/zoo-dso/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0410, ZIP-0409)}\n}"
+    },
+    {
+      "id": "tokenomics",
+      "title": "Zoo Tokenomics",
+      "subtitle": "100% Airdrop Community-Owned AI Infrastructure",
+      "abstract": "100% airdrop tokenomics with zero VC or private sales, constitutional conservation allocation, and democratic validator participation for community-owned AI.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0016",
+        "ZIP-0002"
+      ],
+      "series": "Zoo DAO",
+      "pages": 42,
+      "pdfUrl": "/pdfs/zoo-tokenomics.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-tokenomics/zoo-tokenomics.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2024-10-15",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Tokenomics",
+        "Airdrop",
+        "DAO Governance",
+        "Economics"
+      ],
+      "url": "https://papers.zoo.ngo/tokenomics/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-tokenomics.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0016",
+          "url": "https://zips.zoo.ngo/docs/zip-0016-zoo-token-economics/"
+        },
+        {
+          "zip": "ZIP-0002",
+          "url": "https://zips.zoo.ngo/docs/zip-0002-genesis-airdrop-to-original-zoo-token-victims/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2024_tokenomics,\n  title = {Zoo Tokenomics: 100% Airdrop Community-Owned AI Infrastructure},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2024},\n  month = {October},\n  url = {https://papers.zoo.ngo/tokenomics/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0016, ZIP-0002)}\n}"
+    },
+    {
+      "id": "network-architecture",
+      "title": "Zoo Network Architecture",
+      "subtitle": "Decentralized AI Applications and Research Infrastructure",
+      "abstract": "Architecture for Zoo's application and research layer integrating HLLM inference, federated training, and cross-network settlement with Lux A-Chain PoAI and Z-Chain P3Q.",
+      "pillar": "poai-consensus",
+      "zips": [
+        "ZIP-0000",
+        "ZIP-0015"
+      ],
+      "series": "Zoo Architecture",
+      "pages": 23,
+      "pdfUrl": "/pdfs/zoo-network-architecture.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-network-architecture/zoo-network-architecture.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2024-10-01",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Architecture",
+        "L2",
+        "Federated Learning",
+        "Zoo Network"
+      ],
+      "url": "https://papers.zoo.ngo/network-architecture/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-network-architecture.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0000",
+          "url": "https://zips.zoo.ngo/docs/zip-0000-zoo-ecosystem-architecture-framework/"
+        },
+        {
+          "zip": "ZIP-0015",
+          "url": "https://zips.zoo.ngo/docs/zip-0015-zoo-l2-chain-architecture/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2024_network_architecture,\n  title = {Zoo Network Architecture: Decentralized AI Applications and Research Infrastructure},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2024},\n  month = {October},\n  url = {https://papers.zoo.ngo/network-architecture/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0000, ZIP-0015)}\n}"
+    },
+    {
+      "id": "embedding-7680",
+      "title": "High-Dimensional Embedding Spaces for Semantic Search",
+      "subtitle": "The Case for 7680 Dimensions",
+      "abstract": "Analyzes isotropy, angular separation, and retrieval recall in 7680-dimensional embedding spaces for multi-domain scientific and agentic semantic search.",
+      "pillar": "zen-models",
+      "zips": [
+        "ZIP-0420"
+      ],
+      "series": "Zoo Foundation Models",
+      "pages": 10,
+      "pdfUrl": "/pdfs/embedding-7680.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/embedding-7680/embedding-7680.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2024-10-01",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Embeddings",
+        "7680-Dim",
+        "Semantic Search",
+        "Retrieval"
+      ],
+      "url": "https://papers.zoo.ngo/embedding-7680/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/embedding-7680.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0420",
+          "url": "https://zips.zoo.ngo/docs/zip-0420-7680-dimensional-embeddings/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2024_embedding_7680,\n  title = {High-Dimensional Embedding Spaces for Semantic Search: The Case for 7680 Dimensions},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2024},\n  month = {October},\n  url = {https://papers.zoo.ngo/embedding-7680/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0420)}\n}"
+    },
+    {
+      "id": "zoo-experience-ledger",
+      "title": "Zoo Experience Ledger",
+      "subtitle": "Content-Addressable Semantic Memory",
+      "abstract": "Content-addressable semantic memory system for decentralized AI with persistent learning, verifiable attribution, and cross-agent recall.",
+      "pillar": "semantic-optimization",
+      "zips": [
+        "ZIP-0401",
+        "ZIP-0404"
+      ],
+      "series": "Experience Ledger",
+      "pages": 13,
+      "pdfUrl": "/pdfs/zoo-experience-ledger.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-experience-ledger/zoo-experience-ledger.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2024-09-20",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Experience Ledger",
+        "Semantic Memory",
+        "Content-Addressable"
+      ],
+      "url": "https://papers.zoo.ngo/zoo-experience-ledger/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-experience-ledger.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0401",
+          "url": "https://zips.zoo.ngo/docs/zip-0401-persistent-semantic-memory/"
+        },
+        {
+          "zip": "ZIP-0404",
+          "url": "https://zips.zoo.ngo/docs/zip-0404-content-addressable-semantic-memory/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2024_zoo_experience_ledger,\n  title = {Zoo Experience Ledger: Content-Addressable Semantic Memory},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2024},\n  month = {September},\n  url = {https://papers.zoo.ngo/zoo-experience-ledger/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0401, ZIP-0404)}\n}"
+    },
+    {
+      "id": "experience-ledger-dso",
+      "title": "Experience Ledger: Decentralized Semantic Optimization for LLMs",
+      "subtitle": "Three-Layer Storage with 7680-Dim Embeddings",
+      "abstract": "DSO with Byzantine-robust curation, three-layer semantic storage, and 7680-dimensional embeddings for persistent multi-agent learning.",
+      "pillar": "semantic-optimization",
+      "zips": [
+        "ZIP-0404",
+        "ZIP-0410",
+        "ZIP-0420"
+      ],
+      "series": "Experience Ledger",
+      "pages": 28,
+      "pdfUrl": "/pdfs/experience-ledger-dso.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/experience-ledger-dso/experience-ledger-dso.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2024-09-15",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "DSO",
+        "Experience Ledger",
+        "Byzantine Robust",
+        "Semantic Memory"
+      ],
+      "url": "https://papers.zoo.ngo/experience-ledger-dso/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/experience-ledger-dso.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0404",
+          "url": "https://zips.zoo.ngo/docs/zip-0404-content-addressable-semantic-memory/"
+        },
+        {
+          "zip": "ZIP-0410",
+          "url": "https://zips.zoo.ngo/docs/zip-0410-decentralized-semantic-optimization/"
+        },
+        {
+          "zip": "ZIP-0420",
+          "url": "https://zips.zoo.ngo/docs/zip-0420-7680-dimensional-embeddings/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2024_experience_ledger_dso,\n  title = {Experience Ledger: Decentralized Semantic Optimization for LLMs: Three-Layer Storage with 7680-Dim Embeddings},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2024},\n  month = {September},\n  url = {https://papers.zoo.ngo/experience-ledger-dso/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0404, ZIP-0410, ZIP-0420)}\n}"
+    },
+    {
+      "id": "zoo-omnichain-teleport",
+      "title": "Zoo Omnichain Teleport",
+      "subtitle": "Unified Liquidity and NFT Bridging Across 18+ Chains",
+      "abstract": "Specifies omnichain burn-and-mint teleportation for fungible assets and conservation NFTs across Zoo, Lux, Hanzo, and external EVM networks with post-quantum attestation upgrades.",
+      "pillar": "pq-infrastructure",
+      "zips": [
+        "ZIP-0802",
+        "ZIP-0818"
+      ],
+      "series": "Post-Quantum Infrastructure",
+      "pages": 9,
+      "pdfUrl": "/pdfs/zoo-omnichain-teleport.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-omnichain-teleport/zoo-omnichain-teleport.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2024-09-10",
+      "authors": [
+        "Antje Worring",
+        "Zach Kelling",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Omnichain",
+        "Teleport",
+        "Liquidity",
+        "Cross-Chain Bridge"
+      ],
+      "url": "https://papers.zoo.ngo/zoo-omnichain-teleport/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-omnichain-teleport.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0802",
+          "url": "https://zips.zoo.ngo/docs/zip-0802-omnichain-teleport/"
+        },
+        {
+          "zip": "ZIP-0818",
+          "url": "https://zips.zoo.ngo/docs/zip-0818-bridge-pq-only-profile/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2024_zoo_omnichain_teleport,\n  title = {Zoo Omnichain Teleport: Unified Liquidity and NFT Bridging Across 18+ Chains},\n  author = {Antje Worring and Zach Kelling and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2024},\n  month = {September},\n  url = {https://papers.zoo.ngo/zoo-omnichain-teleport/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0802, ZIP-0818)}\n}"
+    },
+    {
+      "id": "zoo-gym-protocol",
+      "title": "Zoo Gym Protocol",
+      "subtitle": "Decentralized Generalized Yield Mining for GSPO Training",
+      "abstract": "Specifies the Zoo Gym protocol coordinating distributed GPU contributors for group-sequence policy optimization (GSPO) and open-weight model training.",
+      "pillar": "semantic-optimization",
+      "zips": [
+        "ZIP-0434",
+        "ZIP-0421"
+      ],
+      "series": "Zoo Gym",
+      "pages": 14,
+      "pdfUrl": "/pdfs/zoo-gym-protocol.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-gym-protocol/zoo-gym-protocol.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2024-09-05",
+      "authors": [
+        "Antje Worring",
+        "Zach Kelling",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Zoo Gym",
+        "GSPO",
+        "Distributed Training",
+        "Open Source"
+      ],
+      "url": "https://papers.zoo.ngo/zoo-gym-protocol/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-gym-protocol.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0434",
+          "url": "https://zips.zoo.ngo/docs/zip-0434-decentralized-training-infrastructure/"
+        },
+        {
+          "zip": "ZIP-0421",
+          "url": "https://zips.zoo.ngo/docs/zip-0421-training-free-preference-optimization/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2024_zoo_gym_protocol,\n  title = {Zoo Gym Protocol: Decentralized Generalized Yield Mining for GSPO Training},\n  author = {Antje Worring and Zach Kelling and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2024},\n  month = {September},\n  url = {https://papers.zoo.ngo/zoo-gym-protocol/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0434, ZIP-0421)}\n}"
+    },
+    {
+      "id": "gym-training-platform",
+      "title": "Gym: Democratizing AI Model Training",
+      "subtitle": "Open-Source Training Infrastructure",
+      "abstract": "Comprehensive open-source training platform supporting 100+ open-weight models and 8 post-training methods for democratized community AI development.",
+      "pillar": "semantic-optimization",
+      "zips": [
+        "ZIP-0434"
+      ],
+      "series": "Zoo Gym",
+      "pages": 24,
+      "pdfUrl": "/pdfs/gym-training-platform.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/gym-training-platform/gym-training-platform.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2024-09-01",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Gym",
+        "Training",
+        "Open Source",
+        "Post-Training"
+      ],
+      "url": "https://papers.zoo.ngo/gym-training-platform/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/gym-training-platform.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0434",
+          "url": "https://zips.zoo.ngo/docs/zip-0434-decentralized-training-infrastructure/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2024_gym_training_platform,\n  title = {Gym: Democratizing AI Model Training: Open-Source Training Infrastructure},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2024},\n  month = {September},\n  url = {https://papers.zoo.ngo/gym-training-platform/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0434)}\n}"
+    },
+    {
+      "id": "zoo-fhe-ai",
+      "title": "Zoo FHE-AI: Privacy-Preserving AI Training and Inference",
+      "subtitle": "Encrypted Neural Computation on the Zoo Network",
+      "abstract": "Develops Fully Homomorphic Encryption (FHE) protocols for privacy-preserving AI inference and federated fine-tuning on sensitive ecological, biomedical, and enterprise data.",
+      "pillar": "pq-infrastructure",
+      "zips": [
+        "ZIP-0423",
+        "ZIP-0005"
+      ],
+      "series": "Post-Quantum Infrastructure",
+      "pages": 11,
+      "pdfUrl": "/pdfs/zoo-fhe-ai.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-fhe-ai/zoo-fhe-ai.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2024-08-25",
+      "authors": [
+        "Antje Worring",
+        "Zach Kelling",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "FHE",
+        "Private AI",
+        "Encrypted Inference",
+        "Post-Quantum"
+      ],
+      "url": "https://papers.zoo.ngo/zoo-fhe-ai/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-fhe-ai.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0423",
+          "url": "https://zips.zoo.ngo/docs/zip-0423-privacy-preserving-ai-training/"
+        },
+        {
+          "zip": "ZIP-0005",
+          "url": "https://zips.zoo.ngo/docs/zip-0005-post-quantum-security-for-defi-nfts/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2024_zoo_fhe_ai,\n  title = {Zoo FHE-AI: Privacy-Preserving AI Training and Inference: Encrypted Neural Computation on the Zoo Network},\n  author = {Antje Worring and Zach Kelling and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2024},\n  month = {August},\n  url = {https://papers.zoo.ngo/zoo-fhe-ai/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0423, ZIP-0005)}\n}"
+    },
+    {
+      "id": "zoo-fhe",
+      "title": "Threshold Fully Homomorphic Encryption on Zoo Network",
+      "subtitle": "GPU-Accelerated Confidential Computation for Smart Contracts",
+      "abstract": "Presents GPU-accelerated Threshold FHE (TFHE / CKKS) enabling confidential smart contracts, private DAO vote tallying, and encrypted state transitions on Zoo Network.",
+      "pillar": "pq-infrastructure",
+      "zips": [
+        "ZIP-0005",
+        "ZIP-0017"
+      ],
+      "series": "Post-Quantum Infrastructure",
+      "pages": 13,
+      "pdfUrl": "/pdfs/zoo-fhe.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-fhe/zoo-fhe.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2024-08-20",
+      "authors": [
+        "Antje Worring",
+        "Zach Kelling",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Threshold FHE",
+        "TFHE",
+        "Confidential Smart Contracts",
+        "GPU"
+      ],
+      "url": "https://papers.zoo.ngo/zoo-fhe/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-fhe.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0005",
+          "url": "https://zips.zoo.ngo/docs/zip-0005-post-quantum-security-for-defi-nfts/"
+        },
+        {
+          "zip": "ZIP-0017",
+          "url": "https://zips.zoo.ngo/docs/zip-0017-dao-governance-framework/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2024_zoo_fhe,\n  title = {Threshold Fully Homomorphic Encryption on Zoo Network: GPU-Accelerated Confidential Computation for Smart Contracts},\n  author = {Antje Worring and Zach Kelling and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2024},\n  month = {August},\n  url = {https://papers.zoo.ngo/zoo-fhe/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0005, ZIP-0017)}\n}"
+    },
+    {
+      "id": "experience-ledger",
+      "title": "Experience Ledgers: Learning from Human-AI Interaction",
+      "subtitle": "Persistent Semantic Memory",
+      "abstract": "Persistent semantic memory derived from human-AI interaction trajectories for continuous, verifiable model improvement without retraining base weights.",
+      "pillar": "semantic-optimization",
+      "zips": [
+        "ZIP-0401",
+        "ZIP-0404"
+      ],
+      "series": "Experience Ledger",
+      "pages": 8,
+      "pdfUrl": "/pdfs/experience-ledger.pdf",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2024-08-15",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Experience Ledger",
+        "Human-AI",
+        "Semantic Memory"
+      ],
+      "url": "https://papers.zoo.ngo/experience-ledger/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/experience-ledger.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0401",
+          "url": "https://zips.zoo.ngo/docs/zip-0401-persistent-semantic-memory/"
+        },
+        {
+          "zip": "ZIP-0404",
+          "url": "https://zips.zoo.ngo/docs/zip-0404-content-addressable-semantic-memory/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2024_experience_ledger,\n  title = {Experience Ledgers: Learning from Human-AI Interaction: Persistent Semantic Memory},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2024},\n  month = {August},\n  url = {https://papers.zoo.ngo/experience-ledger/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0401, ZIP-0404)}\n}"
+    },
+    {
+      "id": "hllm-training-free-grpo",
+      "title": "HLLM: Hamiltonian LLMs with Training-Free GRPO",
+      "subtitle": "99.8% Cost Reduction via Semantic Optimization",
+      "abstract": "Achieves 99.8% adaptation cost reduction ($18 vs $10,000+) and +2.7% accuracy via training-free group-relative semantic optimization with Hamiltonian invariants.",
+      "pillar": "zen-models",
+      "zips": [
+        "ZIP-0418",
+        "ZIP-0421"
+      ],
+      "series": "Semantic Optimization",
+      "pages": 31,
+      "pdfUrl": "/pdfs/hllm-training-free-grpo.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/hllm-training-free-grpo/hllm-training-free-grpo.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2024-08-01",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "HLLM",
+        "GRPO",
+        "Cost Reduction",
+        "Optimization"
+      ],
+      "url": "https://papers.zoo.ngo/hllm-training-free-grpo/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/hllm-training-free-grpo.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0418",
+          "url": "https://zips.zoo.ngo/docs/zip-0418-hamiltonian-large-language-models/"
+        },
+        {
+          "zip": "ZIP-0421",
+          "url": "https://zips.zoo.ngo/docs/zip-0421-training-free-preference-optimization/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2024_hllm_training_free_grpo,\n  title = {HLLM: Hamiltonian LLMs with Training-Free GRPO: 99.8% Cost Reduction via Semantic Optimization},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2024},\n  month = {August},\n  url = {https://papers.zoo.ngo/hllm-training-free-grpo/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0418, ZIP-0421)}\n}"
+    },
+    {
+      "id": "zoo-threshold-signatures",
+      "title": "Chain-Native Threshold Signatures on Zoo Network",
+      "subtitle": "Replacing External MPC with Consensus-Secured Threshold Cryptography",
+      "abstract": "Replaces external MPC custody with chain-native threshold signatures integrated directly into consensus and upgraded toward Pulsar-M post-quantum threshold signing.",
+      "pillar": "pq-infrastructure",
+      "zips": [
+        "ZIP-0812",
+        "ZIP-0014"
+      ],
+      "series": "Post-Quantum Infrastructure",
+      "pages": 13,
+      "pdfUrl": "/pdfs/zoo-threshold-signatures.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-threshold-signatures/zoo-threshold-signatures.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2024-07-20",
+      "authors": [
+        "Antje Worring",
+        "Zach Kelling",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Threshold Signatures",
+        "DKG",
+        "Custody",
+        "Cryptography"
+      ],
+      "url": "https://papers.zoo.ngo/zoo-threshold-signatures/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-threshold-signatures.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0812",
+          "url": "https://zips.zoo.ngo/docs/zip-0812-pulsar-m-dkg/"
+        },
+        {
+          "zip": "ZIP-0014",
+          "url": "https://zips.zoo.ngo/docs/zip-0014-zoo-kms-integration-via-lux-kms/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2024_zoo_threshold_signatures,\n  title = {Chain-Native Threshold Signatures on Zoo Network: Replacing External MPC with Consensus-Secured Threshold Cryptography},\n  author = {Antje Worring and Zach Kelling and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2024},\n  month = {July},\n  url = {https://papers.zoo.ngo/zoo-threshold-signatures/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0812, ZIP-0014)}\n}"
+    },
+    {
+      "id": "agent-nft",
+      "title": "Agent NFTs: Tokenized AI Ownership and Governance",
+      "subtitle": "Governance Framework for Autonomous AI Agents",
+      "abstract": "Governance, delegation, and cryptographic ownership framework for tokenized AI agents with accountable economic agency.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0402",
+        "ZIP-0703"
+      ],
+      "series": "Agent Assets",
+      "pages": 10,
+      "pdfUrl": "/pdfs/agent-nft.pdf",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2024-07-15",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Agent NFT",
+        "AI Ownership",
+        "Governance"
+      ],
+      "url": "https://papers.zoo.ngo/agent-nft/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/agent-nft.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0402",
+          "url": "https://zips.zoo.ngo/docs/zip-0402-ai-augmented-nfts/"
+        },
+        {
+          "zip": "ZIP-0703",
+          "url": "https://zips.zoo.ngo/docs/zip-0703-token-bound-accounts-for-wildlife/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2024_agent_nft,\n  title = {Agent NFTs: Tokenized AI Ownership and Governance: Governance Framework for Autonomous AI Agents},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2024},\n  month = {July},\n  url = {https://papers.zoo.ngo/agent-nft/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0402, ZIP-0703)}\n}"
+    },
+    {
+      "id": "zoo-agent-nft",
+      "title": "Agent NFTs: Token Standard for Autonomous AI Agents",
+      "subtitle": "AI Agent Tokenization and Token-Bound Accounts",
+      "abstract": "Token standard for autonomous AI agents with economic agency, token-bound memory accounts, and decentralized governance.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0402",
+        "ZIP-0701",
+        "ZIP-0703"
+      ],
+      "series": "Agent Assets",
+      "pages": 15,
+      "pdfUrl": "/pdfs/zoo-agent-nft.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-agent-nft/zoo-agent-nft.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2024-07-01",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Agent NFT",
+        "Token Standard",
+        "AI Agents"
+      ],
+      "url": "https://papers.zoo.ngo/zoo-agent-nft/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-agent-nft.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0402",
+          "url": "https://zips.zoo.ngo/docs/zip-0402-ai-augmented-nfts/"
+        },
+        {
+          "zip": "ZIP-0701",
+          "url": "https://zips.zoo.ngo/docs/zip-0701-zrc-721-nft-standard/"
+        },
+        {
+          "zip": "ZIP-0703",
+          "url": "https://zips.zoo.ngo/docs/zip-0703-token-bound-accounts-for-wildlife/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2024_zoo_agent_nft,\n  title = {Agent NFTs: Token Standard for Autonomous AI Agents: AI Agent Tokenization and Token-Bound Accounts},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2024},\n  month = {July},\n  url = {https://papers.zoo.ngo/zoo-agent-nft/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0402, ZIP-0701, ZIP-0703)}\n}"
+    },
+    {
+      "id": "zoo-dex",
+      "title": "Zoo DEX: Decentralized Exchange for AI Assets and Research Tokens",
+      "subtitle": "Native AMM Liquidity and Conservation Fee Routing",
+      "abstract": "Specifies Zoo DEX for AI model tokens, compute credits, and conservation assets, combining automated market making with programmable conservation splits.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0805",
+        "ZIP-0700"
+      ],
+      "series": "Zoo DAO",
+      "pages": 9,
+      "pdfUrl": "/pdfs/zoo-dex.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-dex/zoo-dex.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2024-06-15",
+      "authors": [
+        "Antje Worring",
+        "Zach Kelling",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "DEX",
+        "AMM",
+        "DeFi",
+        "Conservation Finance"
+      ],
+      "url": "https://papers.zoo.ngo/zoo-dex/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-dex.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0805",
+          "url": "https://zips.zoo.ngo/docs/zip-0805-zoo-dex/"
+        },
+        {
+          "zip": "ZIP-0700",
+          "url": "https://zips.zoo.ngo/docs/zip-0700-zrc-20-fungible-token-standard/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2024_zoo_dex,\n  title = {Zoo DEX: Decentralized Exchange for AI Assets and Research Tokens: Native AMM Liquidity and Conservation Fee Routing},\n  author = {Antje Worring and Zach Kelling and Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2024},\n  month = {June},\n  url = {https://papers.zoo.ngo/zoo-dex/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0805, ZIP-0700)}\n}"
+    },
+    {
+      "id": "foundation-mission",
+      "title": "Zoo Labs Foundation Mission",
+      "subtitle": "AI-Blockchain Research for Conservation, Education, and Science",
+      "abstract": "501(c)(3) non-profit mission: Conservation AI, Educational AI, and Frontier Open-Weight AI research for the global public good.",
+      "pillar": "conservation-dao",
+      "zips": [
+        "ZIP-0000",
+        "ZIP-0500"
+      ],
+      "series": "Foundational",
+      "pages": 15,
+      "pdfUrl": "/pdfs/zoo-foundation-mission.pdf",
+      "latexUrl": "https://github.com/zoo-apps/papers/blob/main/zoo-foundation-mission/zoo-foundation-mission.tex",
+      "githubUrl": "https://github.com/zoo-apps/papers",
+      "date": "2024-01-15",
+      "authors": [
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Foundation",
+        "Conservation",
+        "Education",
+        "Mission"
+      ],
+      "url": "https://papers.zoo.ngo/foundation-mission/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/zoo-foundation-mission.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0000",
+          "url": "https://zips.zoo.ngo/docs/zip-0000-zoo-ecosystem-architecture-framework/"
+        },
+        {
+          "zip": "ZIP-0500",
+          "url": "https://zips.zoo.ngo/docs/zip-0500-esg-principles-conservation-impact/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2024_foundation_mission,\n  title = {Zoo Labs Foundation Mission: AI-Blockchain Research for Conservation, Education, and Science},\n  author = {Zoo Labs Foundation},\n  institution = {Zoo Labs Foundation},\n  year = {2024},\n  month = {January},\n  url = {https://papers.zoo.ngo/foundation-mission/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0000, ZIP-0500)}\n}"
+    },
+    {
+      "id": "hanzo-dso",
+      "title": "Decentralized Semantic Optimization (DSO)",
+      "subtitle": "Byzantine-Robust Prior Aggregation for Collective Model Adaptation",
+      "abstract": "Extends Active Semantic Optimization to multi-agent collectives by defining a Byzantine-fault-tolerant protocol for sharing and aggregating compressed experiential priors without parameter updates. Combines three-layer semantic storage, weighted-median aggregation with formal f < n/3 Byzantine bounds and O(1/sqrt(n)) convergence, and stake-weighted gossip—yielding 15.2% code-generation gain across 10 agents with <0.9% degradation under 20% Byzantine participants.",
+      "pillar": "semantic-optimization",
+      "zips": [
+        "ZIP-0410",
+        "ZIP-0404"
+      ],
+      "series": "Semantic Optimization",
+      "pages": 20,
+      "pdfUrl": "/pdfs/hanzo-dso.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-dso/hanzo-dso.tex",
+      "githubUrl": "https://github.com/hanzoai/papers",
+      "date": "2023-12-15",
+      "authors": [
+        "Antje Worring",
+        "Hanzo AI Research"
+      ],
+      "tags": [
+        "DSO",
+        "Byzantine Tolerance",
+        "Gossip Protocol",
+        "Multi-Agent"
+      ],
+      "relatedLinks": [
+        {
+          "label": "Companion: Active Semantic Optimization (ASO)",
+          "url": "/hanzo-aso/"
+        },
+        {
+          "label": "Hanzo Papers Canonical",
+          "url": "https://papers.hanzo.ai/hanzo-dso/"
+        }
+      ],
+      "url": "https://papers.zoo.ngo/hanzo-dso/",
+      "pdfAbsoluteUrl": "https://papers.zoo.ngo/pdfs/hanzo-dso.pdf",
+      "zipLinks": [
+        {
+          "zip": "ZIP-0410",
+          "url": "https://zips.zoo.ngo/docs/zip-0410-decentralized-semantic-optimization/"
+        },
+        {
+          "zip": "ZIP-0404",
+          "url": "https://zips.zoo.ngo/docs/zip-0404-content-addressable-semantic-memory/"
+        }
+      ],
+      "bibtex": "@techreport{zoo2023_hanzo_dso,\n  title = {Decentralized Semantic Optimization (DSO): Byzantine-Robust Prior Aggregation for Collective Model Adaptation},\n  author = {Antje Worring and Hanzo AI Research},\n  institution = {Zoo Labs Foundation},\n  year = {2023},\n  month = {December},\n  url = {https://papers.zoo.ngo/hanzo-dso/},\n  note = {Zoo Labs Foundation Research Paper (ZIP-0410, ZIP-0404)}\n}"
+    }
+  ]
+}

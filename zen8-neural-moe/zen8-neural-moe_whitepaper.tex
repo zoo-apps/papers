@@ -1,0 +1,488 @@
+\documentclass[11pt,letterpaper]{article}
+
+\newif\ifarxiv
+\arxivtrue % Standalone clean compilation without external cover dependency
+
+\ifarxiv
+  \usepackage[margin=0.9in,headheight=15pt]{geometry}
+\else
+  \usepackage{../shared/hanzocover}
+  \geometry{margin=0.9in,headheight=15pt}
+\fi
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\definecolor{ink}{HTML}{000000}
+\definecolor{slate}{HTML}{334155}
+\definecolor{muted}{HTML}{64748B}
+\definecolor{borderGray}{HTML}{CBD5E1}
+\definecolor{softBg}{HTML}{F8FAFC}
+\definecolor{zenaccent}{HTML}{000000}
+\definecolor{zenink}{HTML}{000000}
+\definecolor{zenmuted}{HTML}{64748B}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ink,
+  urlcolor=slate,
+  citecolor=slate,
+  pdftitle={Zen 8: Neural Mixture of Experts --- Infinite Context, Continuous Learning, Recursive Intelligence},
+  pdfauthor={Hanzo AI Research and Zoo Labs Foundation}
+}
+
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted}\textsc{Zen 8: Neural Mixture of Experts}}
+\fancyhead[R]{\footnotesize\color{muted}\textsc{Hanzo AI Research}}
+\fancyfoot[C]{\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{borderGray}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\thesisbox}[1]{%
+  \par\medskip
+  \noindent\hspace{0.4em}\textcolor{ink}{\vrule width 2.5pt}\hspace{0.8em}%
+  \begin{minipage}{0.90\linewidth}
+  \itshape #1
+  \end{minipage}
+  \par\medskip
+}
+
+\title{Zen 8: Neural Mixture of Experts}
+\providecommand{\hanzosubtitle}[1]{}
+\providecommand{\hanzocoverauthor}[1]{}
+\hanzosubtitle{Infinite Context, Continuous Learning, and Recursive Intelligence}
+\hanzocoverauthor{Hanzo AI Research \& Zoo Labs Foundation}
+\author{Hanzo AI Research and Zoo Labs Foundation}
+\date{December 2026}
+
+\begin{document}
+
+\ifarxiv\else
+  \pagenumbering{roman}
+  \hanzocoverpage
+  \pagenumbering{arabic}
+  \setcounter{page}{1}
+\fi
+
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{ink} Zen 8: Neural Mixture of Experts\par}
+  \vspace{4pt}
+  {\large\color{slate} Infinite Context, Continuous Learning, and Recursive Intelligence\par}
+  \vspace{10pt}
+  {\normalsize Hanzo AI Research \quad$\cdot$\quad Zoo Labs Foundation\par}
+  \vspace{2pt}
+  {\small\color{muted} \texttt{research@hanzo.ai} \quad$\cdot$\quad \texttt{https://hanzo.ai} \quad$\cdot$\quad \texttt{https://zenlm.org}\par}
+  \vspace{2pt}
+  {\small\color{muted} December 2026\par}
+\end{center}
+\vspace{6pt}
+
+\begin{abstract}
+Static foundation models separate learning from deployment: once pretraining and post-training end, every parameter stays frozen while the system faces unfamiliar codebases, shifting constraints, and unbounded interaction horizons. When sequences outgrow fixed attention windows, static Transformers either truncate past structure, incur quadratic attention latency and unbounded key--value (KV) memory growth, or fail with \code{context\_length\_exceeded}.
+
+We introduce Zen~8: Neural Mixture of Experts (\emph{Neural MoE}), an adaptive-intelligence architecture upcycled from the open-weight Zen~7 (35B-A3B) Sparse Hybrid MoE slow-weight foundation. Rather than routing tokens solely across fixed feed-forward experts, Zen~8 couples a bounded, host-adaptive Sliding Query-Sparse Attention (QSA) ring-eviction window ($W_{\text{qsa}}$) to an $O(1)$ nonlinear Titans / Jin~2 Test-Time Training (TTT-MLP) fast-weight state ($W_t$) that consolidates compressible structure causally before KV pages are recycled.
+
+Zen~8 organizes this transition around five fundamental capabilities---Neural Plasticity, Neural Editing, Neural Hacking, Infinite Context (defined rigorously as \emph{unbounded stream processing with bounded active compute and memory}, measuring compressible retention and verbatim recall separately under Shannon's finite-capacity limit), and Adaptive Depth---structured across a six-level memory hierarchy spanning immediate sliding attention through verified multi-generation recursive improvement. We provide the complete mathematical specification of ring-eviction consolidation, spectral collapse guards, bit-exact transactional rollback, and falsifiable M0/M0b qualification criteria.
+
+\medskip
+\noindent Release \& Epistemic Status. \emph{Zen~8 (Neural MoE) is strictly Research Preview Alpha (Researcher Access Only) while still in training. Weights are available exclusively to approved researchers. This white paper specifies architecture, invariants, and falsification gates (\code{m0\_qualified: false}, \code{m0b\_qualified: false}). No held-out M0 or M0b accuracy gain, post-eviction retention advantage, durable transfer, or recursive improvement is claimed prior to verified runs.}
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% ============================================================================
+\section{Overarching Research Thesis and Model Lineage}
+\label{sec:thesis}
+% ============================================================================
+
+Every generation of the Zen architecture targets a structural bottleneck in how neural systems acquire, store, and apply computation. Up through Zen~7, intelligence is \emph{learned offline} and then frozen behind an inference API: adaptation during deployment happens only through prompt tokens and transient key--value activations. Zen~8 tests a deeper principle:
+
+\thesisbox{``An intelligent system should be capable of understanding, modifying, and improving its own neural computation through experience.''}
+
+Making this thesis scientifically testable---rather than aspirational---requires separating three distinct paradigms of intelligence across explicit model generations, as summarized in Table~\ref{tab:generations}.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}p{2.0cm}p{3.4cm}p{2.7cm}L@{}}
+\toprule
+\textbf{Generation} & \textbf{Architecture} & \textbf{Intelligence Class} & \textbf{Availability \& Role} \\
+\midrule
+\textbf{Zen 7} & Sparse Hybrid MoE (Gated DeltaNet + QSA + 256 routed experts, 35B-A3B) & Learned intelligence & Open weights (Apache~2.0); frozen slow-weight foundation and initial reasoning teacher for Stage~0--2 bootstrapping. \\
+\addlinespace
+\textbf{Zen 8} & Neural MoE (Sliding QSA ring + $O(1)$ Titans/Jin~2 TTT-MLP fast weights) & Adaptive intelligence & \textbf{Research Preview Alpha $\cdot$ Researcher Access Only} (in training; weights for approved researchers only; no held-out gain claimed). \\
+\addlinespace
+\textbf{Meta-Rule Evolution} & Recursive Latent Architecture (JEPA + causal TTT-MLP + meta-rule evolution) & Recursive intelligence & \textbf{Research Preview Alpha $\cdot$ Researcher Access Only} (future milestone M3--M5; no held-out gain claimed). \\
+\bottomrule
+\end{tabularx}
+\caption{Generational progression from frozen learned intelligence (Zen~7) to adaptive online computation (Zen~8) and future verified recursive self-improvement.}
+\label{tab:generations}
+\end{table}
+
+\paragraph{Why separate Zen 7, Zen 8, and recursive meta-learning?}
+Conflating static capability, online adaptation, and recursive meta-learning obscures where empirical gains originate. Keeping \textbf{Zen~7} frozen as the open-weight baseline and initial teacher establishes an immutable reference point whose weights are cryptographically hashed (SHA-256) before and after every evaluation. \textbf{Zen~8} upcycles Zen~7's slow weights into a native adaptive backbone that tests whether online fast-weight computation beats matched-cost static inference and bounded sliding attention. Future evolutionary stages (M3--M5) sit above both to test whether an adaptive system can improve its own learning rule across fresh resets.
+
+% ============================================================================
+\section{Five Fundamental Capabilities}
+\label{sec:capabilities}
+% ============================================================================
+
+Zen~8 (Neural MoE) is organized around five mutually reinforcing capabilities. Each capability specifies both a concrete mechanism and an explicit boundary condition so that claims remain falsifiable.
+
+\subsection{Neural Plasticity}
+\emph{Neural plasticity} is the capacity of a deployed model to alter part of its internal computation online in response to new evidence without overwriting long-term slow knowledge. Following Schmidhuber's separation of fast and slow timescales~\cite{schmidhuber1991} and modern test-time training~\cite{sun2019,sun2024,behrouz2024}, Zen~8 partitions parameters into immutable (or slowly consolidated) backbone weights $\Theta_{\text{slow}}$ and bounded fast weights $W_t$ stored inside the Jin~2 nonlinear predictor.
+
+Plasticity is governed by three hard invariants:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Strict causal ordering (\code{predict -> observe -> learn}):} The fast state $W_t$ predicts the latent representation of the next observation strictly before that observation is revealed. Future tokens never leak into earlier predictions or gradients.
+  \item \textbf{Bounded stability:} Surprise-gated learning rates $\eta_t$, adaptive forgetting $\alpha_t$, and hard $L_2$ norm ball projections $\Pi_{\|\cdot\|_2 \le R}$ prevent runaway drift or NaN divergence.
+  \item \textbf{Transactional isolation:} Fast weights support sub-millisecond, bit-exact SHA-256 \code{snapshot()} and \code{rollback()} so independent episodes never contaminate each other and unstable updates can be vetoed cleanly.
+\end{enumerate}
+
+\subsection{Neural Editing}
+Whereas plasticity is fast and reversible within a session, \emph{neural editing} performs targeted, durable modifications to slow parameters $\Theta_{\text{slow}}$ without inducing catastrophic forgetting or expert routing drift.
+
+Zen~7 already demonstrated surgical slow-weight editing via null-space orthogonalized alignment across upper residual writers and per-layer biprojected refusal calibration while leaving quantized routed MoE experts untouched~\cite{zen7}. Zen~8 generalizes this mechanism into a formal consolidation plane:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Orthogonalized consolidation:} Candidate semantic updates $\Delta \Theta$ distilled from verified session adaptations are projected onto the null space of protected capability and safety subspaces before committing to a candidate checkpoint.
+  \item \textbf{Reset-verified durability:} A neural edit is accepted only if it remains measurable after disabling all fast weights and external memory in a clean process, with zero regression on protected verification suites.
+\end{itemize}
+
+\subsection{Neural Hacking}
+\emph{Neural hacking} denotes principled mechanistic introspection, latent-space instrumentation, activation steering, and direct self-inspection of a network's internal computation---replacing opaque prompt-level guesswork with verifiable interventions on hidden representations, routing gates, and fast-weight spectra.
+
+In Zen~8, neural hacking is exposed as first-class diagnostic and control machinery:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Residual-stream tapping and zero-initialized bridging:} Hidden states $h^{(\ell)} \in \mathbb{R}^{d_{\text{model}}}$ can be tapped and modulated via bounded gates $g$ and zero-initialized return projections $Q$, guaranteeing bit-exact equivalence to the unpatched model when $g = 0$.
+  \item \textbf{Spectral eigenspectrum monitoring:} Exact covariance effective rank $r_{\text{eff}}$ via symmetric \code{eigvalsh} detects rank-1 copy collapse or representation degeneracy directly inside latent space rather than waiting for downstream text degradation.
+  \item \textbf{Controller-gated intervention:} Learned routers and decision verifiers (\textbf{Enso} and \textbf{Kai}) inspect latent uncertainty, surprise magnitude, and spectral health before permitting fast-weight writes, steering vectors, or extra latent passes~\cite{jin2}.
+\end{itemize}
+
+\subsection{Infinite Context (Rigorous Definition and Shannon Boundary)}
+In contemporary literature, ``infinite context'' is often used loosely to describe either large fixed positional windows or lossy prompt truncation. Zen~8 defines \textbf{Infinite Context} rigorously as:
+
+\thesisbox{\textbf{Definition (Infinite Context).} Unbounded stream processing ($T \to \infty$) with strictly bounded active compute per token ($O(1)$) and strictly bounded active memory ($O(1)$), where \emph{retention} and \emph{recall} are measured as separate experimental quantities.}
+
+Separating retention from recall is essential for scientific honesty:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Retention} measures whether compressible structure encountered earlier in the stream---project conventions, evolving mathematical definitions, API schemas, or user-specific distributions---continues to improve downstream decisions after the tokens containing that structure have been $100\%$ evicted from active attention ($T \gg W_{\text{qsa}}$).
+  \item \textbf{Recall} measures exact, verbatim retrieval of arbitrary, incompressible high-entropy tokens (such as random UUIDs, cryptographic digests, or unique line numbers from millions of tokens earlier).
+\end{itemize}
+
+\paragraph{Shannon's Finite-Capacity Limit.}
+By Shannon's channel-capacity theorem~\cite{shannon1948}, any fixed-size parametric state $W_t$ occupying finite storage (for Zen~8, $\approx 25\text{\,MB}$ in BF16, corresponding to $\approx 2 \times 10^8$ raw bits before accounting for floating-point precision, norm ceilings, and spectral regularization) \emph{cannot} losslessly store an unbounded stream of incompressible high-entropy information. Consequently, \textbf{perfect unlimited verbatim recall from bounded parametric state remains unproven and information-theoretically impossible for incompressible streams}. Zen~8's $O(1)$ fast weights specifically target \emph{compressible continual retention}; exact verbatim lookup beyond the active QSA window is explicitly delegated to external Hierarchical Memory (\textbf{HMEM}), which stays strictly disabled during M0 and M0b to isolate parametric retention cleanly.
+
+\subsection{Adaptive Depth}
+Uniform computation per token wastes accelerator cycles on predictable boilerplate while starving hard reasoning steps of latent refinement. \emph{Adaptive depth} allocates computation dynamically by problem difficulty along two orthogonal axes:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Slow-backbone core recurrence:} Inheriting Zen~7's 1--9$\times$ runtime core-layer recurrence across middle layers (\code{L12..27}), allowing per-request latent depth $T_{\text{loop}} \in \{1,\dots,9\}$ without duplicating weights~\cite{zen7}.
+  \item \textbf{Fast-workspace iterative refinement:} Executing $K$ inner latent refinement passes $w^{(k)}_t = w^{(k-1)}_t + \gamma (F_{W_t}(w^{(k-1)}_t) - w^{(k-1)}_t)$ inside Jin~2's predictor workspace (inspired by continuous latent reasoning~\cite{hao2024}), budgeted dynamically by surprise or explicit compute ceilings so that adaptive depth is always evaluated under matched total FLOPs and synchronized accelerator time.
+\end{enumerate}
+
+% ============================================================================
+\section{Six-Level Memory Hierarchy}
+\label{sec:memory}
+% ============================================================================
+
+No single storage mechanism optimizes immediacy, capacity, verbatim fidelity, generalization, and multi-generation evolution simultaneously. Zen~8 therefore factors memory into six cleanly separated levels (Table~\ref{tab:memory-hierarchy}), each with a distinct mechanism, timescale, and verification boundary.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}p{0.6cm}p{2.35cm}p{3.35cm}p{2.0cm}L@{}}
+\toprule
+\textbf{Lvl} & \textbf{Memory Tier} & \textbf{Mechanism} & \textbf{Timescale} & \textbf{Role \& Boundary} \\
+\midrule
+1 & \textbf{Working} & Sliding QSA (ring buffer + pinned sinks) & Immediate & Exact token-level attention over active window $W_{\text{sink}} + W_{\text{qsa}}$; zero truncation inside window. \\
+\addlinespace
+2 & \textbf{Short-term} & Recurrent neural state (Gated DeltaNet) & Conversation & Constant-memory linear associative state across active dialogue turns inside hybrid layers. \\
+\addlinespace
+3 & \textbf{Adaptive} & Fast weights ($O(1)$ Titans/Jin~2 TTT-MLP) & Session & Online causal consolidation of compressible structure across eviction boundaries; $\approx 25\text{\,MB}$ BF16, SHA-256 rollback. \\
+\addlinespace
+4 & \textbf{Episodic} & HMEM (Hierarchical Memory) & Persistent & External Kai-gated storage for exact verbatim recall of high-entropy artifacts beyond $W_{\text{qsa}}$; disabled in M0/M0b. \\
+\addlinespace
+5 & \textbf{Semantic} & Neural edits (null-space slow updates) & Durable & Verified, orthogonalized consolidation of stable knowledge and alignment into slow weights $\Theta_{\text{slow}}$. \\
+\addlinespace
+6 & \textbf{Evolutionary} & Verified recursive meta-learning (M3--M5) & Generations & Meta-learned updates to the learning rule itself, qualified strictly on fresh-reset unseen task families. \\
+\bottomrule
+\end{tabularx}
+\caption{Six-level memory hierarchy of Zen~8 (Neural MoE), separating immediate attention, recurrent state, parametric fast weights, external episodic retrieval, durable slow edits, and evolutionary recursion.}
+\label{tab:memory-hierarchy}
+\end{table}
+
+Crucially, every experimental milestone isolates a strict subset of this hierarchy: Stage~0 M0 activates only Levels~1--3 on short episodes (with Level~4 \code{HMEM=OFF} and Levels~5--6 frozen); M0b stresses the Level~1 $\to$ Level~3 eviction handoff across $T \gg W_{\text{qsa}}$; M2 tests Level~3 $\to$ Level~5 consolidation across a full state reset; and M3--M5 test Level~6 evolutionary recursion.
+
+% ============================================================================
+\section{Mathematical Specification}
+\label{sec:math}
+% ============================================================================
+
+\subsection{Neural MoE Backbone Architecture}
+Zen~8 upcycles the 40-layer hybrid slow backbone of Zen~7 (\code{35B-A3B}, 3:1 ratio of Gated DeltaNet linear recurrence layers to Query-Sparse Full Attention (QSA) layers, 4-stream Hyper-Connections with $d_{\text{model}} = 2048$, 256 routed experts with top-8 active plus 1 dense shared expert, and host-\code{mmap}'d Per-Layer N-Gram Embeddings).
+
+In a standard Sparse MoE layer, the output for hidden state $h_t \in \mathbb{R}^{d_{\text{model}}}$ is a static function of $\Theta_{\text{slow}}$:
+\begin{equation}
+  y_t^{\text{MoE}} = E_{\text{shared}}(h_t) + \sum_{i \in \mathcal{T}_k(h_t)} \pi_i(h_t)\, E_i(h_t),
+\end{equation}
+where $\mathcal{T}_k(h_t)$ denotes the top-$k$ routed experts ($k=8$) and $\pi_i(h_t)$ are normalized routing weights.
+
+In \textbf{Zen~8 (Neural MoE)}, selected residual streams and expert routing pathways are coupled to a bounded fast-weight neural module $F_{W_t}$ whose parameters $W_t$ evolve online during the sequence. Let $P \in \mathbb{R}^{d_l \times d_{\text{model}}}$ project the slow residual vector $h_t$ into Jin~2's latent space $\mathbb{R}^{d_l}$, and let $Q \in \mathbb{R}^{d_{\text{model}} \times d_l}$ project the adapted workspace back into the residual highway through a bounded scalar or channel gate $g \in [0, g_{\max}]$:
+\begin{equation}
+  h'_t = h_t + g\,Q\,\mathcal{R}_K\!\left(P h_t;\, W_t\right), \qquad Q\big|_{\text{init}} = \mathbf{0},
+  \label{eq:readout}
+\end{equation}
+where $\mathcal{R}_K(z;\, W_t)$ denotes $K$ residual refinement steps ($K \ge 1$) of the fast predictor:
+\begin{align}
+  w^{(0)}_t &= z = P h_t, \\
+  w^{(k)}_t &= w^{(k-1)}_t + \gamma \Big(F_{W_t}\!\left(w^{(k-1)}_t\right) - w^{(k-1)}_t\Big), \qquad k = 1,\dots,K,
+\end{align}
+and $F_{W_t}$ is a residual 2-layer SwiGLU TTT-MLP with fast weights $W_t = (W_t^{\text{gate}}, W_t^{\text{up}}, W_t^{\text{down}})$:
+\begin{equation}
+  F_{W_t}(u) = u + W_t^{\text{down}}\Big(\mathrm{SiLU}\!\left(W_t^{\text{gate}} u\right) \odot \left(W_t^{\text{up}} u\right)\Big).
+  \label{eq:swiglu-ttt}
+\end{equation}
+Because $Q|_{\text{init}} = \mathbf{0}$, Eq.~\eqref{eq:readout} satisfies $h'_t = h_t$ bit-identically prior to offline meta-training and reproduces the frozen Zen~7 teacher logits whenever $g = 0$.
+
+\subsection{Flexible Sliding QSA Ring-Eviction (\texorpdfstring{$W_{\text{qsa}}$}{W\_qsa})}
+For each QSA full-attention layer, Zen~8 maintains a strictly bounded active KV cache consisting of $W_{\text{sink}}$ pinned initial attention-sink tokens followed by a circular ring buffer of at most $W_{\text{qsa}}$ contiguous KV pages, where each page holds $C_{\text{page}}$ tokens. Crucially, $W_{\text{qsa}}$ is a runtime deployment parameter tuned to the host hardware's VRAM envelope without modifying model weights (Table~\ref{tab:ring-tiers}).
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}l l l L@{}}
+\toprule
+\textbf{Deployment Tier} & \textbf{Active QSA Ring ($W_{\text{qsa}}$)} & \textbf{Fast State $W_t$} & \textbf{Memory ($T \to \infty$)} \\
+\midrule
+Edge / Laptop & 16K--64K tokens & $\approx 25\text{\,MB}$ BF16 ($O(1)$) & Flat $O(1)$ VRAM \\
+Workstation (GB10 / M4 Max) & 128K--512K tokens & $\approx 25\text{\,MB}$ BF16 ($O(1)$) & Flat $O(1)$ VRAM \\
+Datacenter Cluster & 1M+ tokens & $\approx 25\text{\,MB}$ BF16 ($O(1)$) & Flat $O(1)$ VRAM \\
+\bottomrule
+\end{tabularx}
+\caption{Flexible Sliding QSA ring-eviction window $W_{\text{qsa}}$ paired with constant-size $O(1)$ Titans/Jin~2 fast-weight state $W_t$.}
+\label{tab:ring-tiers}
+\end{table}
+
+Let $L_t$ denote the number of tokens stored in the ring buffer at stream step $t$. Whenever $L_t + 1 > W_{\text{qsa}}$, the runtime triggers a \textbf{pre-eviction consolidation event}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item Select the oldest non-sink page $\mathcal{P}_{\text{evict}} = \{h_{\tau_0}, \dots, h_{\tau_0 + C_{\text{page}} - 1}\}$ from the ring head.
+  \item Consolidate $\mathcal{P}_{\text{evict}}$ into the fast-weight state $W_t \to W_{t+1}$ using the causal Titans/Jin~2 TTT-MLP update below.
+  \item Verify finiteness, norm bound $\|W_{t+1}\|_2 \le R$, and spectral effective rank $r_{\text{eff}} \ge r_{\min}$; on any violation, roll back $W_{t+1} \leftarrow W_t$ via SHA-256 snapshot and log an anomaly.
+  \item Free and recycle the physical KV slots of $\mathcal{P}_{\text{evict}}$ for incoming tokens.
+\end{enumerate}
+
+\subsection{\texorpdfstring{$O(1)$}{O(1)} Titans / Jin 2 TTT-MLP Fast-Weight Consolidation}
+To prevent both target collapse and future-token leakage during online consolidation, targets are produced exclusively by a stop-gradient exponential moving average (EMA) teacher encoder $\bar{E}_{\bar{\theta}}$ ($\tau_{\text{ema}} = 0.996$) with zero gradient flow into the target branch:
+\begin{equation}
+  \bar{z}_t = \operatorname{sg}\!\left(\bar{E}_{\bar{\theta}}\!\left(h_t^{\text{target}}\right)\right).
+\end{equation}
+For each causal step (either per demonstration boundary in M0 or across an evicted page $\mathcal{P}_{\text{evict}}$ in M0b), the predictor first commits its prediction $p_t = F_{W_t}(P h_t)$ from visible prefix representations only, and only afterward observes $\bar{z}_t$ to compute the JEPA latent prediction loss:
+\begin{equation}
+  \mathcal{L}_{\text{JEPA}}(h_t;\, W_t) = \frac{1}{2 d_l} \left\| F_{W_t}(P h_t) - \bar{z}_t \right\|_2^2.
+  \label{eq:jepa-loss}
+\end{equation}
+
+Combining Titans-style surprise-modulated momentum memory~\cite{behrouz2024} with Jin~2's norm-projected TTT-MLP update~\cite{jin2}, the fast-weight consolidation step is:
+\begin{align}
+  \eta_t &= \eta_0\,\sigma\!\left(g_{\text{surp}}\!\left(\frac{\|F_{W_t}(P h_t) - \bar{z}_t\|_2}{\sqrt{d_l}}\right)\right), \label{eq:surprise-lr} \\
+  S_t &= \beta_t\, S_{t-1} - \eta_t\,\nabla_{W} \mathcal{L}_{\text{JEPA}}(h_t;\, W_t), \label{eq:titans-momentum} \\
+  W_{t+1} &= \Pi_{\|\cdot\|_2 \le R}\!\Big((1 - \alpha_t)\, W_t + S_t\Big), \label{eq:fast-update}
+\end{align}
+where:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item $\eta_t \in (0, \eta_0)$ is the \emph{surprise-gated step size}: unexpected latent transitions (high prediction residual) write more strongly into $W_t$, while already-predicted tokens consume minimal capacity.
+  \item $\beta_t \in [0, 1)$ is the data-dependent momentum coefficient carrying transient surprise across consecutive tokens within an evicted page. Setting $\beta_t = 0$ recovers the memoryless Stage~0 TTT-MLP update $W_{t+1} = \Pi_{\|\cdot\|_2 \le R}((1-\alpha_t) W_t - \eta_t \nabla_W \mathcal{L}_{\text{JEPA}})$ used in Stage~0 M0~\cite{jin2}.
+  \item $\alpha_t \in [\alpha_{\min}, \alpha_{\max}]$ is the \emph{adaptive forgetting rate}, decaying obsolete session dynamics so $W_t$ remains responsive over arbitrarily long horizons.
+  \item $\Pi_{\|\cdot\|_2 \le R}(X) = X \cdot \min\!\left(1,\, R / \max(\|X\|_2, \epsilon)\right)$ enforces a strict Frobenius/$L_2$ norm ceiling $R$ on every tensor in $W_t$.
+\end{itemize}
+
+\paragraph{Offline Meta-Training Objective.}
+During offline meta-training on strictly disjoint training episodes, the slow bridge projections $(P, Q, g)$, surprise gate $g_{\text{surp}}$, and meta-initialization $W_0$ are optimized jointly via outer-loop backpropagation through the inner TTT updates using:
+\begin{equation}
+  \mathcal{J}_{\text{meta}} = \mathcal{L}_{\text{CE}}^{\text{query}} + \lambda_{\text{JEPA}}\,\mathcal{L}_{\text{JEPA}} + \lambda_{\text{VICReg}}\,\mathcal{L}_{\text{VICReg}} + \lambda_{\text{anchor}}\,\mathcal{L}_{\text{anchor}},
+\end{equation}
+where $\mathcal{L}_{\text{VICReg}}$ enforces per-dimension variance floors and off-diagonal covariance decorrelation~\cite{bardes2021}, and $\mathcal{L}_{\text{anchor}}$ anchors adapted states to the frozen Zen~7 foundation manifold to prevent output distribution shift. At evaluation time, all meta-parameters $(P, Q, g, g_{\text{surp}}, W_0)$ are frozen; only the per-session copy of $(W_t, S_t)$ updates.
+
+\subsection{Spectral Collapse Guard and Asymptotic Complexity}
+Marginal per-dimension variance can remain high even when a network suffers complete rank-1 copy collapse ($z_i = [x, x, \dots, x]$). Zen~8 therefore computes the exact spectral covariance effective rank over centered latent probe activations $Z_c \in \mathbb{R}^{N \times d_l}$ via symmetric eigendecomposition (\code{eigvalsh}):
+\begin{equation}
+  \lambda_i = \sigma_i(Z_c)^2, \qquad p_i = \frac{\lambda_i}{\sum_{j=1}^{d_l} \lambda_j}, \qquad r_{\text{eff}}(Z_c) = \exp\!\left(-\sum_{i=1}^{d_l} p_i \log p_i\right).
+\end{equation}
+On rank-1 collapse, $r_{\text{eff}}(Z_c) = 1.0$ regardless of activation magnitude, triggering a fail-closed halt (\code{CollapseDetectedError}).
+
+\paragraph{Complexity Bound ($O(1)$ Memory and Amortized Compute).}
+Let $d_{\text{model}}$ be the model width and $d_l, d_h$ be Jin~2's latent and hidden dimensions. Because $W_{\text{sink}} + W_{\text{qsa}}$ is fixed at runtime, active QSA KV memory is $O(W_{\text{qsa}} \cdot d_{\text{kv}})$ and active attention cost per decoded token is $O(W_{\text{qsa}} \cdot d_{\text{model}})$, both independent of total stream length $T$. The fast state $(W_t, S_t)$ has constant parameter size $O(d_l d_h)$ ($\approx 25\text{\,MB}$ in BF16 at full Zen~8 scale). Pre-eviction consolidation executes once per $C_{\text{page}}$ tokens with fixed cost $O(C_{\text{page}} d_l d_h)$, contributing $O(d_l d_h)$ amortized FLOPs per token. Thus both peak VRAM and per-token compute remain strictly $O(1)$ as $T \to \infty$, with zero \code{context\_length\_exceeded} failures.
+
+% ============================================================================
+\section{Falsifiable Qualification Criteria (M0 and M0b)}
+\label{sec:falsification}
+% ============================================================================
+
+Because architectural elegance and lower auxiliary JEPA loss do not guarantee better downstream answers, Zen~8 is governed by strict, pre-registerable falsification gates. Passing unit tests on synthetic models never qualifies a checkpoint.
+
+\subsection{Mandatory Preflight Verification}
+Before any held-out evaluation begins, the active Zen~7/8 $\leftrightarrow$ Jin~2 bridge must pass three fail-closed hardware checks:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Zero-gate equivalence:} Setting $g = 0$ must reproduce frozen baseline logits within baseline run-to-run numerical tolerance $\tau$: $\max |L_{g=0} - L_{\text{frozen}}| \le \tau$.
+  \item \textbf{Reproducible non-zero logit shift:} With $g > 0$, a causal TTT update must mutate $W_t$ and yield a deterministic, reproducible logit shift $\max |L_{\text{post}} - L_{\text{pre}}| > \tau$.
+  \item \textbf{Bit-exact rollback restoration:} Invoking \code{rollback()} must restore the SHA-256 digest of $W_t$ bit-identically and restore pre-update logits within $\tau$.
+\end{enumerate}
+
+\subsection{M0 Gate: Matched-Compute Online Adaptation}
+M0 tests whether causal fast-weight adaptation beats explicit chain-of-thought reasoning at identical compute on held-out multi-step STEM and competitive coding tasks, with \code{HMEM=OFF}, external retrieval OFF, and tool use OFF. Five arms are evaluated on identical paired items:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{A (\code{frozen\_zen7}):} Frozen Zen~7 direct answer (minimal-cost reference).
+  \item \textbf{B (\code{standard\_cot}):} Frozen Zen~7 with explicit chain-of-thought (primary matched-compute baseline, $C_{\text{ref}} = 1.00\times$).
+  \item \textbf{C (\code{jin2\_latent\_ttt}):} Zen~7/8 with Jin~2 causal TTT-MLP adaptation and direct readout.
+  \item \textbf{D (\code{jin2\_latent\_ttt\_cot}):} Zen~7/8 with Jin~2 causal TTT-MLP + reduced-budget CoT.
+  \item \textbf{$C_{\text{zero\_lr}}$ (\code{jin2\_zero\_lr}):} Identical architecture and forward path as C with $\eta_0 = 0$ (zero fast-weight updates), isolating genuine test-time learning from static bridge capacity.
+\end{itemize}
+
+\paragraph{M0 Decision Rule.}
+Using paired cluster bootstrap over independent source groups ($10{,}000$ resamples, stratified by task family) alongside Holm--Bonferroni adjusted exact two-sided paired McNemar tests, M0 qualifies (\code{m0\_qualified = true}) \emph{if and only if} all four conditions hold simultaneously:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Beat matched-compute CoT:} At least one treatment arm (C or D) achieves a point gain $\ge +2.0\text{\,pp}$ over B, a lower $95\%$ paired cluster-bootstrap confidence bound strictly above $0$, and Holm--Bonferroni adjusted exact two-sided McNemar $p < 0.05$.
+  \item \textbf{Beat zero-LR control:} The qualifying treatment arm achieves a lower $95\%$ paired cluster-bootstrap confidence bound strictly above $0$ against $C_{\text{zero\_lr}}$.
+  \item \textbf{Matched compute:} Both estimated active-parameter FLOPs and synchronized mean accelerator time (\code{mean\_accel\_ms}) lie within $1.05\times$ of B (charging teacher passes, backward passes, optimizer steps, and decoding; no idle padding).
+  \item \textbf{Zero integrity violations:} Preflight passes; frozen foundation SHA-256 is unchanged; zero non-finite updates, zero future-token leakage, zero spectral collapse, and zero overlap (exact SHA-256 and 13-gram) with all sealed benchmarks (GPQA Diamond, AIME 2025, LiveCodeBench v6, SWE-bench Verified, Terminal-Bench 2.0, IFBench, SuperGPQA, MMLU-Pro).
+\end{enumerate}
+
+\subsection{M0b Gate: Post-Eviction Endless-Horizon Retention}
+M0b specifically evaluates Zen~8's Infinite Context claim while respecting Shannon's finite-capacity boundary. Streams of total length $T \ge 4 \times W_{\text{qsa}}$ are fed continuously with \code{HMEM=OFF}, verifying that early chunks encoding compressible rules, conventions, or domain constraints are $100\%$ evicted from the active QSA ring before querying.
+
+M0b compares three arms under identical bounded $W_{\text{qsa}}$: (1) \textbf{Sliding-KV Frozen Baseline} (ring eviction, no Jin~2 state); (2) \textbf{Zero-LR Control ($C_{\text{zero\_lr}}$)} (ring eviction + Jin~2 bridge with $\eta = 0$); and (3) \textbf{Zen~8 Continual Streamer} (ring eviction + causal $O(1)$ Titans/Jin~2 fast-weight absorption). Qualification (\code{m0b\_qualified = true}) requires:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item Statistically significant post-eviction \emph{retention} gain on compressible task structure over both the Sliding-KV Frozen Baseline and $C_{\text{zero\_lr}}$ (lower 95\% paired cluster-bootstrap CI $> 0$).
+  \item Separate reporting of \emph{verbatim recall} on incompressible high-entropy probes (explicitly documenting the expected finite-capacity roll-off rather than conflating it with HMEM retrieval).
+  \item Verified flat $O(1)$ VRAM footprint of $W_t$ ($\|W_t\|_2 \le R$), first-quarter vs.\ last-quarter decode latency parity, zero \code{context\_length\_exceeded} errors, and zero spectral collapse across the full stream.
+\end{itemize}
+
+\subsection{Fail-Closed Invalidation Conditions}
+Any of the following immediately invalidates a run and sets qualification to \code{false}: (i) future-token leakage detected by prefix-perturbation invariance tests; (ii) frozen slow-weight SHA-256 mismatch; (iii) failed \code{rollback()} restoration or cross-episode memory bleed; (iv) non-finite gradients/weights or \code{CollapseDetectedError}; (v) shuffled-target diagnostics failing to separate signal from noise; (vi) sealed-benchmark contamination; or (vii) substituting synthetic/tiny models for real frozen Zen~7 / upcycled Zen~8 checkpoints. Invalid runs remain permanently in the audit ledger alongside family-level regressions.
+
+% ============================================================================
+\section{Current Epistemic Status and Roadmap}
+\label{sec:status}
+% ============================================================================
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}p{2.3cm}p{2.5cm}L@{}}
+\toprule
+\textbf{Milestone} & \textbf{Current Status} & \textbf{What Is Verified vs.\ Unverified} \\
+\midrule
+Invariants \& Prototypes & Implemented (Synthetic only) & Pure-Rust and PyTorch JEPA-TTT prototypes verify causal ordering, SHA-256 rollback, spectral \code{eigvalsh} guards, zero-gate preflight, and ring-eviction streaming on synthetic tiny models. \\
+\addlinespace
+M0 (Matched-Compute TTT) & \textbf{Unqualified} (\code{false}) & \textbf{No held-out Zen~7 / Zen~8 accuracy gain claimed.} Awaits registered runs on real frozen Zen~7 (35B-A3B) and Research Preview Alpha Zen~8 checkpoints. \\
+\addlinespace
+M0b (Post-Eviction Retention) & \textbf{Unqualified} (\code{false}) & \textbf{No held-out post-eviction retention advantage claimed.} Awaits $T \ge 4 W_{\text{qsa}}$ streaming runs with \code{HMEM=OFF}. \\
+\addlinespace
+M1--M2 (Transfer \& Consolidation) & Specified & Awaits M0/M0b qualification; tests Enso/Kai gating and reset-surviving null-space distillation into slow weights. \\
+\addlinespace
+M3--M5 (Recursive Improvement) & Specified & Awaits M1--M2 qualification; tests whether the adaptive backbone can evolve a superior learning rule that outperforms its predecessor from identical fresh weights. \\
+\bottomrule
+\end{tabularx}
+\caption{Honest epistemic ledger for Zen~8 (Neural MoE) as of Research Preview Alpha.}
+\label{tab:status}
+\end{table}
+
+As summarized in Table~\ref{tab:status}, Zen~8 (Neural MoE) remains strictly \textbf{Research Preview Alpha (Researcher Access Only)} while active training and pre-registered qualification runs proceed. Publishing the architecture, capacity limits, and falsification rules before claiming benchmark numbers ensures that every future result---positive or negative---is judged against an auditable standard rather than post-hoc narrative.
+
+\begin{thebibliography}{14}
+
+\bibitem{shannon1948}
+Shannon, C.~E. (1948).
+A Mathematical Theory of Communication.
+\emph{Bell System Technical Journal} 27(3), 379--423.
+\url{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}
+
+\bibitem{schmidhuber1991}
+Schmidhuber, J. (1991).
+Learning to control fast-weight memories.
+Technical Report FKI-147-91, TU Munich. Journal version (1992), \emph{Neural Computation} 4(1), 131--139.
+\url{https://doi.org/10.1162/neco.1992.4.1.131}
+
+\bibitem{vaswani2017}
+Vaswani, A. et al. (2017).
+Attention Is All You Need.
+\emph{NeurIPS}.
+\url{https://arxiv.org/abs/1706.03762}
+
+\bibitem{krause2019}
+Krause, B. et al. (2019).
+Dynamic Evaluation of Transformer Language Models.
+\url{https://arxiv.org/abs/1904.08378}
+
+\bibitem{sun2019}
+Sun, Y. et al. (2019).
+Test-Time Training with Self-Supervision for Generalization under Distribution Shifts.
+\emph{ICML 2020}.
+\url{https://arxiv.org/abs/1909.13231}
+
+\bibitem{bardes2021}
+Bardes, A., Ponce, J. \& LeCun, Y. (2021).
+VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning.
+\emph{ICLR 2022}.
+\url{https://arxiv.org/abs/2105.04906}
+
+\bibitem{assran2023}
+Assran, M. et al. (2023).
+Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture.
+\emph{CVPR}.
+\url{https://arxiv.org/abs/2301.08243}
+
+\bibitem{sun2024}
+Sun, Y. et al. (2024).
+Learning to (Learn at Test Time): RNNs with Expressive Hidden States.
+\url{https://arxiv.org/abs/2407.04620}
+
+\bibitem{behrouz2024}
+Behrouz, A., Zhong, P. \& Mirrokni, V. (2024).
+Titans: Learning to Memorize at Test Time.
+\url{https://arxiv.org/abs/2501.00663}
+
+\bibitem{hao2024}
+Hao, S. et al. (2024).
+Training Large Language Models to Reason in a Continuous Latent Space.
+\url{https://arxiv.org/abs/2412.06769}
+
+\bibitem{akyurek2025}
+Aky\"urek, E. et al. (2025).
+The Surprising Effectiveness of Test-Time Training for Few-Shot Learning.
+\emph{ICML}.
+\url{https://proceedings.mlr.press/v267/akyurek25a.html}
+
+\bibitem{zen7}
+Hanzo AI \& Zoo Labs Foundation (2026).
+Zen 7 (35B-A3B): Hybrid Sparse MoE, Null-Space Orthogonalized Alignment, 1--9$\times$ Runtime Recurrence, Zero-Collision OSS PLE Memory, and Multi-Platform Sovereign Inference.
+Technical Whitepaper (\code{zen7\_whitepaper.tex}).
+
+\bibitem{jin2}
+Hanzo AI Research (2026).
+Jin 2: Predictive Latent World-Model State and Bounded One-Step Dynamics for Enso, Kai, Zen, and Sekai.
+Technical Whitepaper (\code{jin/jin.tex}).
+
+\end{thebibliography}
+
+\end{document}

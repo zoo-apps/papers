@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'pdfs/**'
+      - 'proofs/**'
       - 'zoo-logo.svg'
       - '.github/workflows/deploy-site.yml'
   workflow_dispatch:
@@ -26,7 +28,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: cd site && npm ci && npm run build
+      - run: cd site && npm ci && npm run typecheck && npm run build
         env:
           NEXT_PUBLIC_BRAND: zoo
       - uses: actions/upload-pages-artifact@v3
