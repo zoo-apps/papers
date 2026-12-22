@@ -1,18 +1,182 @@
+import papersData from './papers-data.json'
+
+export type ResearchPillar =
+  | 'zen-models'
+  | 'formal-proofs'
+  | 'poai-consensus'
+  | 'pq-infrastructure'
+  | 'semantic-optimization'
+  | 'conservation-dao'
+
+export interface PillarMeta {
+  id: ResearchPillar
+  label: string
+  shortLabel: string
+  description: string
+}
+
+export const PILLARS: PillarMeta[] = [
+  {
+    id: 'zen-models',
+    label: 'ZenLM & Foundation Models',
+    shortLabel: 'ZenLM & Models',
+    description:
+      'Zen 5–8 open-weight language models, Hadamard-rotated 1.58-bit ternary QAT, Neural MoE, Z-JEPA, BitDelta, and HLLM architectures.',
+  },
+  {
+    id: 'formal-proofs',
+    label: 'Formal Soundness Proofs',
+    shortLabel: 'Formal Proofs',
+    description:
+      'Theorem-level soundness proofs for Proof-of-Inference, on-chain emission, Thinking Chains, Per-LLM chains, and FHE DAO governance.',
+  },
+  {
+    id: 'poai-consensus',
+    label: 'Proof of AI & Consensus',
+    shortLabel: 'PoAI & Consensus',
+    description:
+      'CPU-verifiable useful-work consensus, Freivalds execution verification, Quasar finality, Thinking Chains, and sovereign Per-LLM chains.',
+  },
+  {
+    id: 'pq-infrastructure',
+    label: 'Post-Quantum & Infrastructure',
+    shortLabel: 'Pure-PQ Infra',
+    description:
+      'Pure post-quantum ML-KEM-1024 + FIPS 204 ML-DSA-65 transport, Z-Chain STARK rollups, FHE, encrypted replication, and omnichain bridges.',
+  },
+  {
+    id: 'semantic-optimization',
+    label: 'DSO, ASO & Semantic Memory',
+    shortLabel: 'DSO & Memory',
+    description:
+      'Decentralized & Active Semantic Optimization, Byzantine-robust prior aggregation, Experience Ledgers, Zen-Reranker, and Zoo Gym.',
+  },
+  {
+    id: 'conservation-dao',
+    label: 'Conservation, DeSci & DAO',
+    shortLabel: 'Conservation & DeSci',
+    description:
+      'Conservation AI, wildlife tracking, open data commons, citizen science, research DAOs, Hamiltonian compute markets, and Agent NFTs.',
+  },
+]
+
+const PILLAR_MAP: Record<ResearchPillar, PillarMeta> = Object.fromEntries(
+  PILLARS.map((p) => [p.id, p]),
+) as Record<ResearchPillar, PillarMeta>
+
+export function getPillarMeta(id: ResearchPillar): PillarMeta {
+  return PILLAR_MAP[id]
+}
+
+export const ZIP_SLUGS: Record<string, string> = {
+  'ZIP-0000': 'zip-0000-zoo-ecosystem-architecture-framework',
+  'ZIP-0002': 'zip-0002-genesis-airdrop-to-original-zoo-token-victims',
+  'ZIP-0005': 'zip-0005-post-quantum-security-for-defi-nfts',
+  'ZIP-0014': 'zip-0014-zoo-kms-integration-via-lux-kms',
+  'ZIP-0015': 'zip-0015-zoo-l2-chain-architecture',
+  'ZIP-0016': 'zip-0016-zoo-token-economics',
+  'ZIP-0017': 'zip-0017-dao-governance-framework',
+  'ZIP-0100': 'zip-0100-zoo-contract-registry',
+  'ZIP-0104': 'zip-0104-research-funding-dao-treasury',
+  'ZIP-0401': 'zip-0401-persistent-semantic-memory',
+  'ZIP-0402': 'zip-0402-ai-augmented-nfts',
+  'ZIP-0404': 'zip-0404-content-addressable-semantic-memory',
+  'ZIP-0409': 'zip-0409-active-semantic-optimization',
+  'ZIP-0410': 'zip-0410-decentralized-semantic-optimization',
+  'ZIP-0412': 'zip-0412-mcp-server-architecture',
+  'ZIP-0413': 'zip-0413-foundation-language-model-architecture',
+  'ZIP-0414': 'zip-0414-mixture-of-distilled-experts',
+  'ZIP-0415': 'zip-0415-code-intelligence-at-scale',
+  'ZIP-0416': 'zip-0416-vision-language-models',
+  'ZIP-0418': 'zip-0418-hamiltonian-large-language-models',
+  'ZIP-0419': 'zip-0419-proof-of-ai-consensus',
+  'ZIP-0420': 'zip-0420-7680-dimensional-embeddings',
+  'ZIP-0421': 'zip-0421-training-free-preference-optimization',
+  'ZIP-0423': 'zip-0423-privacy-preserving-ai-training',
+  'ZIP-0424': 'zip-0424-federated-wildlife-monitoring',
+  'ZIP-0425': 'zip-0425-satellite-ecological-monitoring',
+  'ZIP-0426': 'zip-0426-1m-token-context-extension',
+  'ZIP-0427': 'zip-0427-bitdelta-model-compression',
+  'ZIP-0429': 'zip-0429-multilingual-100-language-coverage',
+  'ZIP-0434': 'zip-0434-decentralized-training-infrastructure',
+  'ZIP-0500': 'zip-0500-esg-principles-conservation-impact',
+  'ZIP-0501': 'zip-0501-conservation-impact-measurement',
+  'ZIP-0600': 'zip-0600-desci-protocol-framework',
+  'ZIP-0601': 'zip-0601-open-biodiversity-database-standard',
+  'ZIP-0602': 'zip-0602-citizen-science-contribution-protocol',
+  'ZIP-0603': 'zip-0603-research-dao-governance',
+  'ZIP-0700': 'zip-0700-zrc-20-fungible-token-standard',
+  'ZIP-0701': 'zip-0701-zrc-721-nft-standard',
+  'ZIP-0702': 'zip-0702-zrc-1155-multi-token-standard',
+  'ZIP-0703': 'zip-0703-token-bound-accounts-for-wildlife',
+  'ZIP-0800': 'zip-0800-zoo-lux-bridge-protocol',
+  'ZIP-0801': 'zip-0801-zoo-hanzo-settlement-integration',
+  'ZIP-0802': 'zip-0802-omnichain-teleport',
+  'ZIP-0803': 'zip-0803-encrypted-streaming-replication',
+  'ZIP-0805': 'zip-0805-zoo-dex',
+  'ZIP-0810': 'zip-0810-z-chain-pq-identity-rollup',
+  'ZIP-0811': 'zip-0811-q-chain-finality-blocks',
+  'ZIP-0812': 'zip-0812-pulsar-m-dkg',
+  'ZIP-0816': 'zip-0816-session-kem',
+  'ZIP-0818': 'zip-0818-bridge-pq-only-profile',
+  'ZIP-0822': 'zip-0822-tri-network-co-validation-poai-and-pq-public-goods',
+  'ZIP-0823': 'zip-0823-unified-pq-quasar-ha-zapdb-and-production-standard',
+  'ZIP-0824': 'zip-0824-post-quantum-native-bitcoin-zbtc-p2qrh',
+  'ZIP-0901': 'zip-0901-beluga-l3-thinking-chain-architecture',
+  'ZIP-0902': 'zip-0902-proof-of-thought-receipts-on-zoo',
+}
+
+export function zipUrl(zip: string): string {
+  const key = zip.trim().toUpperCase()
+  const slug = ZIP_SLUGS[key]
+  return slug ? `https://zips.zoo.ngo/docs/${slug}/` : 'https://zips.zoo.ngo/docs/'
+}
+
 export interface PaperConfig {
   id: string
   title: string
   subtitle: string
   abstract: string
+  pillar: ResearchPillar
+  zips: string[]
+  series?: string
+  pages?: number
+  bibtex?: string
   pdfUrl: string
   latexUrl?: string
   githubUrl: string
   date: string
+  revised?: string
   authors: string[]
   tags: string[]
   relatedLinks?: {
     label: string
     url: string
   }[]
+}
+
+export function formatBibtex(paper: PaperConfig): string {
+  if (paper.bibtex) return paper.bibtex
+  const year = paper.date.slice(0, 4)
+  const key = `zoo${year}_${paper.id.replace(/[^a-zA-Z0-9]+/g, '_')}`
+  const authors = paper.authors.join(' and ')
+  const fullTitle = paper.subtitle ? `${paper.title}: ${paper.subtitle}` : paper.title
+  const zipNote = paper.zips.length > 0 ? ` (${paper.zips.join(', ')})` : ''
+  const month = new Date(`${paper.date}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'long',
+    timeZone: 'UTC',
+  })
+  return [
+    `@techreport{${key},`,
+    `  title = {${fullTitle}},`,
+    `  author = {${authors}},`,
+    `  institution = {Zoo Labs Foundation},`,
+    `  year = {${year}},`,
+    `  month = {${month}},`,
+    `  url = {https://papers.zoo.ngo/${paper.id}/},`,
+    `  note = {Zoo Labs Foundation Research Paper${zipNote}}`,
+    `}`,
+  ].join('\n')
 }
 
 export interface SiteConfig {
@@ -31,405 +195,13 @@ export interface SiteConfig {
 export const siteConfig: SiteConfig = {
   name: 'Zoo Labs',
   fullName: 'Zoo Labs Foundation (501c3)',
-  description: 'Open AI and decentralized science: useful-compute research, community model infrastructure, and conservation applications settled through the Lux post-quantum base layer.',
+  description:
+    'Open-weight AI (ZenLM), formal soundness proofs, decentralized science, and wildlife conservation settled through Pure Post-Quantum (ML-KEM-1024 + FIPS 204 ML-DSA-65) infrastructure.',
   website: 'https://zoo.ngo',
-  github: 'https://github.com/zooai',
-  primaryColor: '#2ECC71',
-  secondaryColor: '#27AE60',
-  accentColor: '#F39C12',
+  github: 'https://github.com/zoo-apps/papers',
+  primaryColor: '#000000',
+  secondaryColor: '#52525B',
+  accentColor: '#18181B',
   logo: '/logos/zoo-logo.svg',
-  papers: [
-    {
-      id: 'zoo-poai-consensus',
-      title: 'Proof of AI',
-      subtitle: 'CPU-Verifiable Useful Work with PQ-Rooted Omnichain Settlement',
-      abstract: 'A demand-backed AI job is admitted before mining and executed under a versioned deterministic kernel profile. Its canonical integer transcript lets ordinary CPUs verify challenged matrix products in quadratic work via Freivalds rather than rerunning the cubic GPU workload. A-Chain is the sole PoAI authority; Z-Chain settles finalized receipts through P3Q; Zoo applications consume those receipts for open AI and reproducible decentralized science.',
-      pdfUrl: '/pdfs/zoo-poai-consensus.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zoo-poai-consensus/zoo-poai-consensus.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2026-08-18',
-      authors: ['Antje Worring', 'Zoo Labs Foundation'],
-      tags: ['Proof of AI', 'A-Chain', 'P3Q', 'Verifiable Compute'],
-      relatedLinks: [
-        { label: 'ZIP-002 Specification', url: 'https://github.com/zooai/zips/blob/main/ZIP-002-poai.md' },
-        { label: 'Lux AIVM settlement paper', url: 'https://papers.lux.network' },
-      ],
-    },
-    {
-      id: 'thinking-chains',
-      title: 'Thinking Chains',
-      subtitle: 'Proof of AI: Trustless Money from Useful Intelligence',
-      abstract: 'A Thinking Chain pays for useful intelligence rather than synthetic accelerator work. In the canonical settlement model, Zoo applications fund and consume AI jobs while A-Chain alone validates the deterministic execution transcript and authorizes mining; Z-Chain P3Q compresses finalized receipts and Lux Quasar supplies post-quantum finality. The chain consumes accountable artifacts of heterogeneous thought, never an unreplayable generation treated as consensus truth.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/thinking-chains.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/thinking-chains/thinking-chains.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2026-06-22',
-      authors: ['Zoo Labs Foundation Research', 'Antje Worring', 'Zoo Labs Foundation'],
-      tags: ['Proof of AI', 'Thinking Chains', 'Conscious Blockchain', 'Proof-of-Thought', 'AI Mining'],
-    },
-    {
-      id: 'zoo-dao',
-      title: 'The Zoo DAO',
-      subtitle: 'How a Model Zoo Builds a Community, Rewards Its Builders, and Forks Itself',
-      abstract: 'The application-economics companion to Proof of AI. A model zoo is a community-owned library of AI models that can fund jobs, reward data and model contributors, curate results, and fork competing model lineages. Its governance and reputation mechanisms decide what Zoo values; they do not replace the Lux A-Chain proof and finality required to mine AI.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/zoo-dao.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zoo-dao/zoo-dao.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2026-06-22',
-      authors: ['Zoo Labs Foundation Research', 'Zoo Labs Foundation'],
-      tags: ['Zoo DAO', 'Tokenomics', 'Model Zoo', 'Reputation', 'Self-Forking', 'AI Governance'],
-    },
-    {
-      id: 'beluga-l3',
-      title: 'Beluga Application Chain',
-      subtitle: 'AI Model Economics and Ocean Conservation',
-      abstract: 'A Zoo application-chain design for community model economics and a constitutional conservation tithe. Beluga may run deterministic local models and consume finalized Proof-of-AI receipts, but useful-work admission and AI issuance remain exclusively on Lux A-Chain.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/beluga-l3-whitepaper.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/beluga-l3-whitepaper/beluga-l3-whitepaper.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2026-04-26',
-      authors: ['Zoo Labs Foundation Research', 'Zoo Labs Foundation'],
-      tags: ['Beluga', 'L3', 'Conservation', 'AI Economics', 'Thinking Chains'],
-    },
-    {
-      id: 'foundation-mission',
-      title: 'Zoo Labs Foundation Mission',
-      subtitle: 'AI-Blockchain Research for Conservation, Education, and Science',
-      abstract: '501(c)(3) non-profit mission: Conservation AI, Educational AI, and Frontier AI research for the public good.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/zoo-foundation-mission.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zoo-foundation-mission.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2024-01-15',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['Foundation', 'Conservation', 'Education', 'Mission'],
-    },
-    {
-      id: 'network-architecture',
-      title: 'Zoo Network Architecture',
-      subtitle: 'Decentralized AI Applications and Research Infrastructure',
-      abstract: 'Historical architecture for HLLM integration and federated training, now read as Zoo’s application and research layer. Canonical useful-work mining is admitted and finalized by Lux A-Chain, with P3Q settlement on Z-Chain.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/zoo-network-architecture.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zoo-network-architecture.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2024-10-01',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['Architecture', 'L2', 'Federated Learning'],
-    },
-    {
-      id: 'tokenomics',
-      title: 'Zoo Tokenomics',
-      subtitle: '100% Airdrop Community-Owned AI Infrastructure',
-      abstract: '100% airdrop tokenomics with zero VC/private sales and democratic validator participation for community-owned AI.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/zoo-tokenomics.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zoo-tokenomics.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2024-10-15',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['Tokenomics', 'Airdrop', 'DAO Governance'],
-    },
-    {
-      id: 'gym-training-platform',
-      title: 'Gym: Democratizing AI Model Training',
-      subtitle: 'Open-Source Training Infrastructure',
-      abstract: 'Comprehensive open-source platform supporting 100+ models and 8 training methods for democratized AI training.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/gym-training-platform.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/gym-training-platform.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2024-09-01',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['Gym', 'Training', 'Open Source'],
-    },
-    {
-      id: 'hllm-training-free-grpo',
-      title: 'HLLM: Hamiltonian LLMs with Training-Free GRPO',
-      subtitle: '99.8% Cost Reduction via Semantic Optimization',
-      abstract: '99.8% cost reduction ($18 vs $10,000+) and +2.7% accuracy via semantic optimization with Hamiltonian invariants.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/hllm-training-free-grpo.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/hllm-training-free-grpo.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2024-08-01',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['HLLM', 'GRPO', 'Cost Reduction', 'Optimization'],
-    },
-    {
-      id: 'zoo-dso',
-      title: 'Zoo DSO: Decentralized Semantic Optimization',
-      subtitle: 'Byzantine-Robust Prior Aggregation for Collective Intelligence',
-      abstract: 'A decentralized protocol for aggregating AI model priors with Byzantine fault tolerance, enabling collective intelligence at network scale.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/zoo-dso.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zoo-dso.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2024-10-28',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['DSO', 'Byzantine Robust', 'Decentralized', 'Collective Intelligence'],
-      relatedLinks: [
-        { label: 'ZIP-001 Specification', url: 'https://github.com/zooai/zips/blob/main/ZIP-001-dso.md' },
-        { label: 'Hanzo ASO (foundation)', url: 'https://github.com/hanzoai/papers' },
-      ],
-    },
-    {
-      id: 'experience-ledger-dso',
-      title: 'Experience Ledger: Decentralized Semantic Optimization for LLMs',
-      subtitle: 'Three-Layer Storage with 7680-Dim Embeddings',
-      abstract: 'DSO with Byzantine-robust curation, three-layer storage, and 7680-dimensional embeddings for persistent learning.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/experience-ledger-dso.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/experience-ledger-dso.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2024-09-15',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['DSO', 'Experience Ledger', 'Byzantine Robust'],
-    },
-    {
-      id: 'zoo-experience-ledger',
-      title: 'Zoo Experience Ledger',
-      subtitle: 'Content-Addressable Semantic Memory',
-      abstract: 'Content-addressable semantic memory system for decentralized AI with persistent learning across agents.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/zoo-experience-ledger.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zoo-experience-ledger.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2024-09-20',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['Experience Ledger', 'Semantic Memory', 'Content-Addressable'],
-    },
-    {
-      id: 'experience-ledger',
-      title: 'Experience Ledgers: Learning from Human-AI Interaction',
-      subtitle: 'Persistent Semantic Memory',
-      abstract: 'Persistent semantic memory from human-AI interaction for continuous learning and improvement.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/experience-ledger.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/experience-ledger.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2024-08-15',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['Experience Ledger', 'Human-AI', 'Semantic Memory'],
-    },
-    {
-      id: 'zip-002-zen-reranker',
-      title: 'ZIP-002: Zen-Reranker Integration',
-      subtitle: 'Native 7680-Dimensional Embeddings with BitDelta',
-      abstract: 'Native 7680-dimensional embeddings with BitDelta compression (31.87x ratio) for decentralized semantic optimization.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/zip-002-zen-reranker.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zip-002-zen-reranker.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2024-11-01',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['ZIP-002', 'Zen-Reranker', 'Embeddings', 'BitDelta'],
-    },
-    {
-      id: 'zoo-agent-nft',
-      title: 'Agent NFTs: Token Standard for Autonomous AI Agents',
-      subtitle: 'AI Agent Tokenization',
-      abstract: 'Token standard for AI agents with economic agency, autonomous operation, and decentralized governance.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/zoo-agent-nft.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zoo-agent-nft.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2024-07-01',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['Agent NFT', 'Token Standard', 'AI Agents'],
-    },
-    {
-      id: 'agent-nft',
-      title: 'Agent NFTs: Tokenized AI Ownership and Governance',
-      subtitle: 'Governance Framework for AI Agents',
-      abstract: 'Governance and ownership framework for tokenized AI agents with economic agency.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/agent-nft.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/agent-nft.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2024-07-15',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['NFT', 'AI Ownership', 'Governance'],
-    },
-    {
-      id: 'federated-dso',
-      title: 'Federated DSO: Privacy-Preserving Distributed Learning',
-      subtitle: 'Privacy-Preserving LLM Learning',
-      abstract: 'Privacy-preserving distributed learning using federated DSO for LLMs across decentralized networks.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/federated-dso.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/federated-dso.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2024-12-01',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['Federated', 'Privacy', 'Distributed Learning'],
-    },
-    {
-      id: 'embedding-7680',
-      title: 'High-Dimensional Embedding Spaces for Semantic Search',
-      subtitle: 'The Case for 7680 Dimensions',
-      abstract: 'The case for 7680-dimensional embedding spaces in semantic search for optimal retrieval quality.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/embedding-7680.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/embedding-7680.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2024-10-01',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['Embeddings', '7680-Dim', 'Semantic Search'],
-    },
-    {
-      id: 'conservation-ai',
-      title: 'Conservation AI: Species Protection Systems',
-      subtitle: 'AI for Wildlife Conservation',
-      abstract: 'AI systems for wildlife conservation and species protection at scale.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/zoo-conservation-ai.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zoo-conservation-ai.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2025-02-20',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['Conservation', 'Wildlife', 'AI', 'Species Protection'],
-    },
-    {
-      id: 'wildlife-tracking',
-      title: 'Wildlife Tracking with Computer Vision',
-      subtitle: 'Real-Time Animal Detection and Monitoring',
-      abstract: 'Computer vision systems for real-time wildlife tracking, detection, and monitoring.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/zoo-wildlife-tracking.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zoo-wildlife-tracking.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2025-02-20',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['Wildlife', 'Tracking', 'Computer Vision', 'Monitoring'],
-    },
-    {
-      id: 'habitat-modeling',
-      title: 'AI Habitat Modeling',
-      subtitle: 'Predictive Habitat Analysis and Restoration',
-      abstract: 'AI-driven predictive habitat analysis and restoration planning for conservation efforts.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/zoo-habitat-modeling.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zoo-habitat-modeling.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2025-02-20',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['Habitat', 'Modeling', 'Prediction', 'Restoration'],
-    },
-    {
-      id: 'species-classification',
-      title: 'Deep Learning for Species Classification',
-      subtitle: 'Multi-Modal Species Identification',
-      abstract: 'Deep learning approaches for multi-modal species identification and classification.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/zoo-species-classification.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zoo-species-classification.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2025-02-20',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['Classification', 'Deep Learning', 'Species', 'Multi-Modal'],
-    },
-    {
-      id: 'impact-bonds',
-      title: 'Conservation Impact Bonds',
-      subtitle: 'Tokenized Environmental Impact Finance',
-      abstract: 'Tokenized environmental impact bonds for conservation finance and DeFi composability.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/zoo-impact-bonds.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zoo-impact-bonds.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2025-02-20',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['Impact Bonds', 'Conservation', 'DeFi', 'Environment'],
-    },
-    {
-      id: 'carbon-credits',
-      title: 'AI-Verified Carbon Credits',
-      subtitle: 'Satellite-Validated Carbon Offset Protocol',
-      abstract: 'AI-verified carbon credit protocol with satellite validation for transparent carbon offset markets.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/zoo-carbon-credits.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zoo-carbon-credits.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2025-02-20',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['Carbon Credits', 'Verification', 'Climate', 'Satellite'],
-    },
-    {
-      id: 'dao-governance',
-      title: 'Zoo DAO Governance',
-      subtitle: 'Quadratic Voting and Scientific Governance',
-      abstract: 'DAO governance framework with quadratic voting for scientific research coordination.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/zoo-dao-governance.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zoo-dao-governance.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2025-02-20',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['DAO', 'Governance', 'Quadratic Voting', 'Science'],
-    },
-    {
-      id: 'citizen-science',
-      title: 'Citizen Science Platform',
-      subtitle: 'Crowdsourced Data Collection for Conservation',
-      abstract: 'Platform for crowdsourced scientific data collection supporting conservation research.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/zoo-citizen-science.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zoo-citizen-science.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2025-02-20',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['Citizen Science', 'Crowdsourcing', 'Data Collection'],
-    },
-    {
-      id: 'educational-ai',
-      title: 'Educational AI for Conservation',
-      subtitle: 'Adaptive Learning for Environmental Education',
-      abstract: 'Adaptive learning systems for environmental education and conservation awareness.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/zoo-educational-ai.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zoo-educational-ai.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2025-02-20',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['Education', 'AI', 'Conservation', 'Learning'],
-    },
-    {
-      id: 'research-coordination',
-      title: 'Decentralized Research Coordination',
-      subtitle: 'Multi-Institution Scientific Collaboration',
-      abstract: 'Decentralized coordination framework for multi-institution scientific collaboration.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/zoo-research-coordination.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zoo-research-coordination.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2025-02-20',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['Research', 'Coordination', 'Decentralized', 'Collaboration'],
-    },
-    {
-      id: 'data-commons',
-      title: 'Open Data Commons for Conservation',
-      subtitle: 'Shared Scientific Data Infrastructure',
-      abstract: 'Open data commons infrastructure for shared scientific datasets supporting conservation research.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/zoo-data-commons.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zoo-data-commons.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2025-02-20',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['Data Commons', 'Open Data', 'Infrastructure', 'Science'],
-    },
-    {
-      id: 'mobile-inference',
-      title: 'Mobile AI Inference for Field Research',
-      subtitle: 'Edge AI for Wildlife Monitoring',
-      abstract: 'Mobile AI inference for field research with edge deployment for wildlife monitoring.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/zoo-mobile-inference.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zoo-mobile-inference.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2025-02-20',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['Mobile', 'Inference', 'Edge AI', 'Field Research'],
-    },
-    {
-      id: 'federated-wildlife',
-      title: 'Federated Learning for Wildlife Data',
-      subtitle: 'Privacy-Preserving Cross-Organization Learning',
-      abstract: 'Federated learning for privacy-preserving cross-organization wildlife data analysis.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/zoo-federated-wildlife.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zoo-federated-wildlife.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2025-02-20',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['Federated Learning', 'Privacy', 'Wildlife', 'Cross-Org'],
-    },
-    {
-      id: 'satellite-ecology',
-      title: 'Satellite Ecology with Deep Learning',
-      subtitle: 'Remote Sensing for Ecosystem Monitoring',
-      abstract: 'Deep learning applied to satellite remote sensing for ecosystem monitoring and ecological analysis.',
-      pdfUrl: 'https://github.com/zooai/papers/raw/main/pdfs/zoo-satellite-ecology.pdf',
-      latexUrl: 'https://github.com/zooai/papers/blob/main/zoo-satellite-ecology.tex',
-      githubUrl: 'https://github.com/zooai/papers',
-      date: '2025-02-20',
-      authors: ['Zoo Labs Foundation'],
-      tags: ['Satellite', 'Ecology', 'Remote Sensing', 'Deep Learning'],
-    },
-  ],
+  papers: papersData as PaperConfig[],
 }

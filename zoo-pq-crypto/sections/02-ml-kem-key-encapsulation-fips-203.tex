@@ -3,10 +3,10 @@
 
 \subsection{Construction}
 
-\MLKEM{} is based on the Module Learning With Errors (Module-LWE) problem. Zoo deploys \MLKEM{}-768 (NIST Security Level~3).
+\MLKEM{} is based on the Module Learning With Errors (Module-LWE) problem. Under ZIP-0823, Zoo deploys \MLKEM{}-1024 (NIST Security Level~5, $k = 4$) as the Pure-PQ native default for internal validator P2P and ZAP mTLS transport, while supporting \MLKEM{}-768 (NIST Security Level~3, $k = 3$, via \texttt{X25519MLKEM768}) at the public browser edge.
 
 \begin{definition}[Module-LWE]
-Given $\mathbf{A} \xleftarrow{\$} R_q^{k \times k}$, $\mathbf{s} \leftarrow \beta_\eta^k$, $\mathbf{e} \leftarrow \beta_\eta^k$, distinguish $(\mathbf{A}, \mathbf{A}\mathbf{s} + \mathbf{e})$ from $(\mathbf{A}, \mathbf{u})$ where $\mathbf{u} \xleftarrow{\$} R_q^k$, with $R_q = \mathbb{Z}_q[X]/(X^{256} + 1)$, $q = 3329$, $k = 3$.
+Given $\mathbf{A} \xleftarrow{\$} R_q^{k \times k}$, $\mathbf{s} \leftarrow \beta_\eta^k$, $\mathbf{e} \leftarrow \beta_\eta^k$, distinguish $(\mathbf{A}, \mathbf{A}\mathbf{s} + \mathbf{e})$ from $(\mathbf{A}, \mathbf{u})$ where $\mathbf{u} \xleftarrow{\$} R_q^k$, with $R_q = \mathbb{Z}_q[X]/(X^{256} + 1)$, $q = 3329$, and $k = 4$ for \MLKEM{}-1024 ($k = 3$ for \MLKEM{}-768).
 \end{definition}
 
 Key generation produces $pk = (\rho, \hat{\mathbf{t}})$ where $\mathbf{t} = \mathbf{A}\mathbf{s} + \mathbf{e}$. Encapsulation computes ciphertext via $\mathbf{u} = \text{NTT}^{-1}(\hat{\mathbf{A}}^T \hat{\mathbf{r}}) + \mathbf{e}_1$ and $v = \text{NTT}^{-1}(\hat{\mathbf{t}}^T \hat{\mathbf{r}}) + e_2 + \lceil q/2 \rfloor \cdot m$. Decapsulation with FO transform achieves IND-CCA2 security.
@@ -15,18 +15,19 @@ Key generation produces $pk = (\rho, \hat{\mathbf{t}})$ where $\mathbf{t} = \mat
 
 \begin{table}[h]
 \centering
-\begin{tabular}{lcc}
+\begin{tabular}{lccc}
 \toprule
-\textbf{Parameter} & \textbf{ML-KEM-768} & \textbf{ECDH (X25519)} \\
+\textbf{Parameter} & \textbf{ML-KEM-1024} & \textbf{ML-KEM-768} & \textbf{ECDH (X25519)} \\
 \midrule
-Public key & 1,184\,B & 32\,B \\
-Ciphertext & 1,088\,B & 32\,B \\
-KeyGen / Encaps / Decaps & 32 / 40 / 42\,$\mu$s & 48 / 150 / 150\,$\mu$s \\
+Public key & 1,568\,B & 1,184\,B & 32\,B \\
+Ciphertext & 1,568\,B & 1,088\,B & 32\,B \\
+Secret key & 3,168\,B & 2,400\,B & 32\,B \\
+KeyGen / Encaps / Decaps & (NIST L5; see LP-4600) & 32 / 40 / 42\,$\mu$s & 48 / 150 / 150\,$\mu$s \\
 \bottomrule
 \end{tabular}
-\caption{\MLKEM{}-768 vs classical ECDH}
+\caption{\MLKEM{}-1024 (ZIP-0823 native default) and \MLKEM{}-768 vs classical ECDH}
 \label{tab:mlkem-perf}
 \end{table}
 
-\MLKEM{} is faster than X25519 despite 37x larger keys. Zoo uses it for validator P2P encrypted channels, optional PQ-encrypted transaction memos, and secure share distribution during \Corona{} DKG.
+\MLKEM{} is faster than X25519 despite larger keys (49x for \MLKEM{}-1024, 37x for \MLKEM{}-768). Zoo uses \MLKEM{}-1024 as the Pure-PQ native default for validator P2P encrypted channels, PQ-encrypted transaction memos, and secure share distribution during \Corona{} DKG.
 

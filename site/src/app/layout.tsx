@@ -5,17 +5,20 @@ import { siteConfig } from '@/config/papers'
 import './global.css'
 
 const sans = Zen
-
 const mono = ZenMono
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name} Research Papers`,
+  metadataBase: new URL('https://papers.zoo.ngo'),
+  title: {
+    default: `${siteConfig.name} Research Papers`,
+    template: `%s | ${siteConfig.name} Papers`,
+  },
   description: siteConfig.description,
   openGraph: {
     title: `${siteConfig.name} Research Papers`,
     description: siteConfig.description,
-    url: siteConfig.website,
-    siteName: `${siteConfig.name} Papers`,
+    url: 'https://papers.zoo.ngo',
+    siteName: `${siteConfig.name} Research Papers`,
     type: 'website',
   },
   twitter: {

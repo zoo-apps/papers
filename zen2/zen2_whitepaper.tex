@@ -1,0 +1,531 @@
+\newif\ifarxiv
+\arxivfalse % Set \arxivtrue for standalone arXiv upload (omits Zen/Hanzo cover)
+
+\documentclass[11pt,letterpaper]{article}
+
+\ifarxiv
+  \usepackage[margin=0.9in,headheight=15pt]{geometry}
+  \usepackage{tikz}
+  \usepackage{xcolor}
+  \usepackage{graphicx}
+\else
+  \IfFileExists{../shared/hanzocover.sty}{%
+    \usepackage{../shared/hanzocover}
+    \geometry{margin=0.9in,headheight=15pt}
+  }{%
+    \usepackage[margin=0.9in,headheight=15pt]{geometry}
+    \usepackage{tikz}
+    \usepackage{xcolor}
+    \usepackage{graphicx}
+  }
+\fi
+
+\makeatletter
+\providecommand{\hanzosubtitle}[1]{\gdef\@hanzosubtitle{#1}}
+\providecommand{\hanzocoverauthor}[1]{\gdef\@hanzocoverauthor{#1}}
+\@ifundefined{@hanzosubtitle}{\def\@hanzosubtitle{}}{}
+\@ifundefined{@hanzocoverauthor}{\def\@hanzocoverauthor{}}{}
+\@ifundefined{hanzocoverpage}{%
+  \newcommand{\hanzocoverpage}{%
+    \newgeometry{margin=0pt}
+    \thispagestyle{empty}
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[black] (current page.south west) rectangle (current page.north east);
+      \node[anchor=north west] at ([xshift=1.4cm,yshift=-1.2cm]current page.north west) {%
+        \begin{tikzpicture}[scale=0.014]
+          \fill[white] (44.5,44.6) rectangle (66.7,67);
+          \fill[white] (44.5,0) rectangle (66.7,22.3);
+          \fill[white] (0,44.6) rectangle (22.2,67);
+          \fill[white] (0,0) rectangle (22.2,22.3);
+          \fill[white] (0,22.3) -- (22.2,44.6) -- (66.7,44.6) -- (44.5,22.3) -- cycle;
+        \end{tikzpicture}%
+      };
+      \node[white, font=\fontsize{22}{28}\selectfont\bfseries,
+            text width=13.8cm, align=center] (hzc-title)
+        at ([yshift=1.4cm]current page.center)
+        {\tolerance=9999\emergencystretch=2em\hyphenpenalty=10000\exhyphenpenalty=10000\@title};
+      \ifx\@hanzosubtitle\@empty
+        \coordinate (hzc-aftertitle) at ([yshift=-0.75cm]hzc-title.south);
+      \else
+        \node[white!65, font=\fontsize{10.5}{14.5}\selectfont,
+              text width=13.0cm, align=center, anchor=north] (hzc-sub)
+          at ([yshift=-0.45cm]hzc-title.south)
+          {\tolerance=9999\emergencystretch=2em\hyphenpenalty=10000\exhyphenpenalty=10000\@hanzosubtitle};
+        \coordinate (hzc-aftertitle) at ([yshift=-0.75cm]hzc-sub.south);
+      \fi
+      \draw[white!30, line width=0.4pt]
+        ([xshift=-3.2cm]hzc-aftertitle) -- ([xshift=3.2cm]hzc-aftertitle);
+      \node[white!85, font=\fontsize{10.5}{13}\selectfont, anchor=north] (hzc-auth)
+        at ([yshift=-0.65cm]hzc-aftertitle)
+        {\@hanzocoverauthor};
+      \node[white!52, font=\fontsize{8.5}{11}\selectfont, anchor=north] (hzc-org)
+        at ([yshift=-0.28cm]hzc-auth.south)
+        {Zen LM Technical Report Series};
+      \node[white!38, font=\fontsize{8}{10.5}\selectfont, anchor=north]
+        at ([yshift=-0.35cm]hzc-org.south)
+        {\@date};
+      \node[white!24, font=\fontsize{6.5}{8}\selectfont, anchor=south west]
+        at ([xshift=1.4cm,yshift=1cm]current page.south west)
+        {Zen LM \quad$\cdot$\quad Hanzo AI \quad$\cdot$\quad Zoo Labs Foundation};
+      \node[white!24, font=\fontsize{6.5}{8}\selectfont, anchor=south east]
+        at ([xshift=-1.4cm,yshift=1cm]current page.south east)
+        {RESEARCH};
+    \end{tikzpicture}
+    \restoregeometry
+    \newpage
+  }%
+}{}
+\makeatother
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+\definecolor{ink}{HTML}{000000}
+\definecolor{slate}{HTML}{334155}
+\definecolor{slateMid}{HTML}{475569}
+\definecolor{muted}{HTML}{64748B}
+\definecolor{slateLight}{HTML}{94A3B8}
+\definecolor{borderGray}{HTML}{CBD5E1}
+\definecolor{softBg}{HTML}{F8FAFC}
+\definecolor{rowAlt}{HTML}{F1F5F9}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ink,
+  urlcolor=slate,
+  citecolor=slate,
+  pdftitle={Zen 2: Multimodal Vision-Language, World, Audio, Speech, Translation, and Retrieval Models},
+  pdfauthor={Zen LM Research, Hanzo AI, Zoo Labs Foundation}
+}
+
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted}\textsc{Zen 2: Multimodal, Speech, and Retrieval Models}}
+\fancyhead[R]{\footnotesize\color{muted}\textsc{Zen LM Research}}
+\fancyfoot[C]{\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{borderGray}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{Zen 2: Multimodal Vision-Language, World, Audio, Speech, Translation, and Retrieval Models}
+\hanzosubtitle{Cross-Modal Architectures, Visual Agents, and Quantized Dense Retrieval Across Seventeen Open-Weight Releases}
+\hanzocoverauthor{Zen LM Research $\cdot$ Hanzo AI $\cdot$ Zoo Labs Foundation}
+\author{Zen LM Research, Hanzo AI, and Zoo Labs Foundation}
+\date{Original: November 2025 \quad|\quad Revised: May 2026}
+
+\begin{document}
+
+\ifarxiv\else
+  \pagenumbering{roman}
+  \hanzocoverpage
+  \pagenumbering{arabic}
+  \setcounter{page}{1}
+\fi
+
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{ink} Zen 2: Multimodal Vision-Language, World, Audio, Speech, Translation, and Retrieval Models\par}
+  \vspace{4pt}
+  {\large\color{slate} Cross-Modal Architectures, Visual Agents, and Quantized Dense Retrieval Across Seventeen Open-Weight Releases\par}
+  \vspace{10pt}
+  {\normalsize Zen LM Research \quad$\cdot$\quad Hanzo AI \quad$\cdot$\quad Zoo Labs Foundation\par}
+  \vspace{2pt}
+  {\small\color{muted} \texttt{research@hanzo.ai} \quad$\cdot$\quad \texttt{https://zenlm.org} \quad$\cdot$\quad \texttt{https://huggingface.co/zenlm}\par}
+  \vspace{2pt}
+  {\small\color{muted} November 2025\par}
+\end{center}
+\vspace{6pt}
+
+\begin{abstract}
+Expanding an open-weight catalog from text-centric models into vision-language agents, generative world simulation, audio-speech synthesis, and production retrieval requires balancing modality-specific encoders against deployable memory budgets. We present the architectural specification and repository audit of Zen~2, a seventeen-repository Apache-2.0 release wave published under the \code{zenlm/*} namespace between November~4, 2025 and January~12, 2026. Zen~2 organizes into three technical pillars: six vision-language and graphical user interface (GUI) agent checkpoints across dense $4.44\text{B}$, dense $8.77\text{B}$, and sparse $31.07\text{B}$ ($128$-expert MoE) tiers with $262{,}144$-token context; five generative world, music, speech recognition, translation, and live voice-dubbing repositories spanning $1.93\text{B}$ to $14.29\text{B}$ parameters; and a six-repository two-stage retrieval stack pairing a $7.57\text{B}$ last-token dense bi-encoder with quantized GGUF embedding ($0.60\text{B}$, $7.57\text{B}$) and cross-encoder reranker ($0.75\text{B}$, $4.41\text{B}$, $8.19\text{B}$) builds. Grounding every figure in archived \code{config.json} manifests and Hugging Face binary headers, we derive exact vision-language KV-cache bounds, quantify a $69.1\%$ disk reduction across GGUF retrieval builds, document metadata discrepancies in \code{zen-scribe} and unweighted manifest status in \code{zen-translator}, and map Zen~2 into Zen~3 consolidation.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+
+Whereas Zen~1 established the foundational text, reasoning, and early frontier MoE checkpoints of the Zen~LM catalog in September 2025, practical agentic applications immediately exposed three capability gaps: visual grounding for document and desktop GUI interaction, native audio and world-model generation for rich media workflows, and CPU-accessible dense retrieval paired with cross-encoder reranking for retrieval-augmented generation (RAG). Between November~4, 2025 and January~12, 2026, Zen~LM published seventeen Apache-2.0 repositories on Hugging Face addressing these three tracks under a unified second-generation expansion designated Zen~2~\cite{zen2hf2025}.
+
+This technical report documents the exact architectures, tensor counts, encoder-decoder interfaces, quantization footprints, and repository audit findings for all seventeen Zen~2 releases. Every numerical specification is derived directly from Hugging Face API records, \code{config.json} files, pooling configurations, and GGUF binary headers.
+
+\subsection{Research Questions}
+
+This specification investigates three engineering questions across the Zen~2 expansion:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{RQ1 (Vision-Language Scaling Across Dense and Sparse Backbones):} How do vision encoder depth, patch-projection width, and grouped-query attention (GQA) KV-cache growth scale across the Zen~2 $4.44\text{B}$, $8.77\text{B}$, and $31.07\text{B}$ MoE vision-language and GUI-agent checkpoints at $262{,}144$-token context?
+  \item \emph{RQ2 (Heterogeneous Cross-Modal Coupling):} What distinct encoder, tokenizer, and latent-space interfaces are required to support spatiotemporal video simulation (\code{zen-world}), symbolic music generation (\code{zen-musician}), multilingual speech transcription (\code{zen-scribe}), and $12\text{ Hz}$ low-latency speech dubbing (\code{zen-dub-live}) within a single Apache-2.0 model catalog?
+  \item \emph{RQ3 (Quantized Two-Stage Retrieval Economics):} How much static memory and deployment overhead are saved by migrating the Zen~2 dense bi-encoder and cross-encoder reranker pipeline from BF16 Safetensors to quantized GGUF (\code{Q8\_0} and \code{Q4\_K\_M}) artifacts, and what metadata discrepancies must practitioners account for when deploying these repositories?
+\end{enumerate}
+
+\subsection{Primary Contributions}
+
+This report delivers three bounded contributions:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Seventeen-repository cross-modal inventory:} We present exact parameter counts, vision/audio encoder specs, context windows, and release dates across all six vision-language models, five world/audio/speech repositories, and six retrieval/reranking builds.
+  \item \emph{Analytical KV-cache and GGUF retrieval footprint analysis:} We derive exact per-token KV-cache footprints for all three vision-language tiers and measure verified disk-storage reductions across the five January 2026 GGUF retrieval repositories.
+  \item \emph{Primary-source artifact audit:} We report concrete discrepancies identified by inspecting actual weights against model cards---including the audio-speech architecture inside \code{zen-scribe}, the unweighted experimental status of \code{zen-translator}, and shared \code{config.json} headers in GGUF reranker repositories---without fabricating retrospective task scores.
+\end{itemize}
+
+% ============================================================================
+\section{Cross-Modal System Overview and Inventory}
+\label{sec:inventory}
+% ============================================================================
+
+All seventeen Zen~2 repositories are published under the Apache License~2.0, maintaining commercial usability across vision, generative media, speech, and search stacks. Checkpoints combine post-training adaptation and GGUF quantization with curated Apache-2.0 architectural foundations; repository-level \code{LICENSE} and \code{NOTICE} manifests on Hugging Face preserve complete upstream attributions, and no Zen~2 checkpoint claims from-scratch pretraining.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  tier/.style={draw=borderGray, fill=softBg, rounded corners=2pt, inner sep=5pt},
+  box/.style={draw=ink, fill=white, rounded corners=1.5pt, minimum height=0.68cm, align=center, inner xsep=4pt, inner ysep=3pt},
+  primary/.style={draw=ink, line width=0.9pt, fill=ink, text=white, rounded corners=1.5pt, minimum height=0.68cm, align=center, inner xsep=4pt, inner ysep=3pt},
+  mutedbox/.style={draw=slateMid, fill=rowAlt, rounded corners=1.5pt, minimum height=0.68cm, align=center, inner xsep=4pt, inner ysep=3pt},
+  arr/.style={-{Latex[length=1.8mm]}, draw=slate, line width=0.6pt}
+]
+  % Column 1: Vision-Language & GUI Agents (Nov 4)
+  \node[box, text width=3.95cm] (v1) {\code{zen-vl-4b-\{inst,agent\}}\\4.44B Dense $\cdot$ 24L ViT $\cdot$ 256K};
+  \node[primary, text width=3.95cm, below=0.25cm of v1] (v2) {\code{zen-vl-8b-\{inst,agent\}}\\8.77B Dense $\cdot$ 27L ViT $\cdot$ 256K};
+  \node[box, text width=3.95cm, below=0.25cm of v2] (v3) {\code{zen-vl-30b-\{inst,agent\}}\\31.07B MoE (128E/8A) $\cdot$ 256K};
+
+  % Column 2: World, Music & Speech (Nov 13 - Dec 1)
+  \node[box, text width=4.05cm, right=0.62cm of v1] (m1) {\code{zen-world} (14.29B T2V DiT)\\\code{zen-musician} (6.22B Stage-1)};
+  \node[box, text width=4.05cm, below=0.25cm of m1] (m2) {\code{zen-scribe} (2.35B ASR, 30 lang)\\\code{zen-dub-live} (1.93B 12\,Hz TTS)};
+  \node[mutedbox, text width=4.05cm, below=0.25cm of m2] (m3) {\code{zen-translator} (Manifest)\\24\,kHz \code{llm+flow+hift} (no wts)};
+
+  % Column 3: Dense Retrieval & Reranking (Nov 13 & Jan 12)
+  \node[primary, text width=3.95cm, right=0.62cm of m1] (r1) {\code{zen-embedding} (7.57B BF16)\\Last-token pooling ($d=4096$)};
+  \node[box, text width=4.05cm, below=0.25cm of r1] (r2) {\code{embedding-\{0.6,8\}B-GGUF}\\\code{Q8\_0} (0.64\,GB) / \code{Q4\_K\_M} (4.68\,GB)};
+  \node[box, text width=4.05cm, below=0.25cm of r2] (r3) {\code{reranker-\{0.6,4,8\}B-GGUF}\\\code{Q8\_0} / \code{Q4\_K\_M} cross-encoders};
+
+  % Headers
+  \node[above=0.14cm of v1, font=\scriptsize\scshape, text=ink] (lv) {Vision-Language (Nov 4)};
+  \node[above=0.14cm of m1, font=\scriptsize\scshape, text=ink] (lm) {World, Music \& Speech};
+  \node[above=0.14cm of r1, font=\scriptsize\scshape, text=ink] (lr) {Retrieval Stack (Nov--Jan)};
+
+  \begin{scope}[on background layer]
+    \node[tier, fit=(v1)(v3)(lv)] {};
+    \node[tier, fit=(m1)(m3)(lm)] {};
+    \node[tier, fit=(r1)(r3)(lr)] {};
+  \end{scope}
+
+  \draw[arr] (v2.east) -- (m2.west);
+  \draw[arr] (r1.south) -- (r2.north);
+  \draw[arr] (r2.south) -- (r3.north);
+\end{tikzpicture}
+\caption{Cross-modal architecture matrix of the seventeen Zen~2 repositories across vision-language, generative world/audio/speech, and two-stage quantized retrieval, answering RQ1 and RQ2. Shaded neutral nodes mark unweighted architectural manifests; solid black nodes mark the canonical dense VL and embedding anchors.}
+\label{fig:zen2-matrix}
+\end{figure}
+
+Figure~\ref{fig:zen2-matrix} summarizes the three release pillars, and Table~\ref{tab:zen2-inventory} records the complete seventeen-repository inventory verified against the Hugging Face Hub API.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabularx}{\textwidth}{@{}l c r l r L@{}}
+\toprule
+\textbf{Hugging Face Repository} & \textbf{Date} & \textbf{Params} & \textbf{Modality / Task} & \textbf{Context} & \textbf{Format \& Artifact Summary} \\
+\midrule
+\code{zenlm/zen-vl-4b-instruct} & 2025-11-04 & 4.44B & Text+Img+Video & 262,144 & 2 BF16 Safetensors (36L + 24L ViT) \\
+\code{zenlm/zen-vl-4b-agent} & 2025-11-04 & 4.44B & GUI / Visual Agent & 262,144 & 2 BF16 Safetensors (36L + 24L ViT) \\
+\code{zenlm/zen-vl-8b-instruct} & 2025-11-04 & 8.77B & Text+Img+Video & 262,144 & 4 BF16 Safetensors (36L + 27L ViT) \\
+\code{zenlm/zen-vl-8b-agent} & 2025-11-04 & 8.77B & GUI / Visual Agent & 262,144 & 4 BF16 Safetensors (36L + 27L ViT) \\
+\code{zenlm/zen-vl-30b-instruct} & 2025-11-04 & 31.07B & Text+Img+Video & 262,144 & 13 BF16 Safetensors (MoE + 27L ViT) \\
+\code{zenlm/zen-vl-30b-agent} & 2025-11-04 & 31.07B & GUI / Visual Agent & 262,144 & 13 BF16 Safetensors (MoE + 27L ViT) \\
+\midrule
+\code{zenlm/zen-world} & 2025-11-13 & 14.29B & Text-to-Video & 512 txt & 6 FP32 Safetensors (40L DiT) \\
+\code{zenlm/zen-musician} & 2025-11-13 & 6.22B & Lyrics-to-Music & 16,384 & 3 BF16 Safetensors (32L Stage-1 LM) \\
+\code{zenlm/zen-scribe} & 2025-11-13 & 2.35B & Speech-to-Text & 65,536 & 2 BF16 Safetensors (24L enc + 28L dec) \\
+\code{zenlm/zen-translator} & 2025-11-27 & n/a & Speech Transl. & n/a & Experimental pipeline manifest (0 wts) \\
+\code{zenlm/zen-dub-live} & 2025-12-01 & 1.93B & Live Voice Dubbing & 32,768 & 2 BF16 Safetensors (28L + 12\,Hz codec) \\
+\midrule
+\code{zenlm/zen-embedding} & 2025-11-13 & 7.57B & Dense Embedding & 40,960 & 4 BF16 Safetensors (last-tok $d=4096$) \\
+\code{zenlm/zen-embedding-0.6B-GGUF} & 2026-01-12 & 0.60B & Dense Embedding & 32,768 & 1 GGUF \code{Q8\_0} (0.639\,GB, pool=3) \\
+\code{zenlm/zen-embedding-8B-GGUF} & 2026-01-12 & 7.57B & Dense Embedding & 40,960 & 1 GGUF \code{Q4\_K\_M} (4.677\,GB, pool=3) \\
+\code{zenlm/zen-reranker-0.6B-GGUF} & 2026-01-12 & 0.75B & Cross-Enc. Rerank & 40,960 & 1 GGUF \code{Q8\_0} (0.804\,GB) \\
+\code{zenlm/zen-reranker-4B-GGUF} & 2026-01-12 & 4.41B & Cross-Enc. Rerank & 40,960 & 1 GGUF \code{Q4\_K\_M} (2.715\,GB) \\
+\code{zenlm/zen-reranker-8B-GGUF} & 2026-01-12 & 8.19B & Cross-Enc. Rerank & 40,960 & 1 GGUF \code{Q4\_K\_M} (5.026\,GB) \\
+\bottomrule
+\end{tabularx}
+\caption{Complete inventory of all seventeen Apache-2.0 Zen~2 repositories published between November~4, 2025 and January~12, 2026. Parameter counts reflect exact Safetensors or GGUF header totals.}
+\label{tab:zen2-inventory}
+\end{table}
+
+% ============================================================================
+\section{Vision-Language and GUI Agent Architecture}
+\label{sec:vl}
+% ============================================================================
+
+Published simultaneously on November~4, 2025, the six \code{zen-vl-*} repositories pair native vision encoders with $262{,}144$-token multimodal language decoders across three capacity points: $4.44\text{B}$ dense, $8.77\text{B}$ dense, and $31.07\text{B}$ sparse MoE. Every scale ships both an \code{-instruct} checkpoint for image understanding, optical character recognition (OCR), and video comprehension, and an \code{-agent} checkpoint structured for multi-step desktop and browser GUI grounding. Table~\ref{tab:zen2-vl} lists exact text-decoder and vision-encoder parameters from each repository's \code{config.json} alongside analytical BF16 KV-cache footprints computed from $M_{\text{KV}}^{\text{tok}} = 2 \cdot L \cdot n_{kv} \cdot d_h \cdot 2$ with $d_h = 128$.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}L r c r r c r r@{}}
+\toprule
+\textbf{Zen 2 VL Tier} & \textbf{Text $L \times d$} & \textbf{Text $n_q/n_{kv}$} & \textbf{Experts} & \textbf{ViT $L_v \times d_v$} & \textbf{Patch} & \textbf{KV / tok} & \textbf{KV @ 256K} \\
+\midrule
+\code{zen-vl-4b-\{inst,agent\}} (4.44B) & $36 \times 2{,}560$ & 32 / 8 & Dense ($9{,}728$) & $24 \times 1{,}024$ & 16 & 144.0\,KB & 36.00\,GB \\
+\code{zen-vl-8b-\{inst,agent\}} (8.77B) & $36 \times 4{,}096$ & 32 / 8 & Dense ($12{,}288$) & $27 \times 1{,}152$ & 16 & 144.0\,KB & 36.00\,GB \\
+\code{zen-vl-30b-\{inst,agent\}} (31.07B) & $48 \times 2{,}048$ & 32 / 4 & 128E / 8A & $27 \times 1{,}152$ & 16 & 96.0\,KB & 24.00\,GB \\
+\bottomrule
+\end{tabularx}
+\caption{Vision-language text-backbone and vision-encoder geometry extracted from Zen~2 \code{config.json} files, answering RQ1. All six checkpoints share $V=151{,}936$ and $C=262{,}144$. Vision projection outputs match the text hidden width ($2{,}560$, $4{,}096$, and $2{,}048$).}
+\label{tab:zen2-vl}
+\end{table}
+
+Table~\ref{tab:zen2-vl} highlights an important memory-scaling property of the Zen~2 vision-language ladder. Moving from \code{zen-vl-4b} ($4.44\text{B}$) to \code{zen-vl-8b} ($8.77\text{B}$) nearly doubles total parameter count ($+97.6\%$) and unties input/output embeddings while expanding the vision encoder from 24 layers ($d_v = 1{,}024$, $d_{\text{ffn},v} = 4{,}096$) to 27 layers ($d_v = 1{,}152$, $d_{\text{ffn},v} = 4{,}304$), yet leaves the per-token KV cache invariant at $144.0\text{ KB/tok}$ because both backbones retain 36 layers and $n_{kv}=8$ KV heads. Stepping further to the sparse MoE \code{zen-vl-30b} ($31.07\text{B}$ total, $\sim 3\text{B}$ active via top-8 of 128 experts across 48 layers with $n_{kv}=4$) reduces per-token KV-cache memory by $33.3\%$ relative to the smaller dense 4B and 8B models ($96.0\text{ KB/tok}$ vs.\ $144.0\text{ KB/tok}$, dropping full-256K KV memory from $36.00\text{ GB}$ to $24.00\text{ GB}$). This trade-off directly benefits long-horizon GUI agents that accumulate dozens of high-resolution screenshots over multi-step trajectories.
+
+\subsection{Visual Patch Tokenization and Multi-Frame Context Budgeting}
+
+Because all six Zen~2 vision-language checkpoints configure a $16 \times 16$ spatial patch stride (\code{patch\_size = 16}) inside the vision transformer before spatial patch merging into the language decoder, every high-resolution screenshot or video frame maps deterministically to a visual token budget $N_{\text{vis}}$. For a desktop GUI screenshot of resolution $H \times W$ with $2 \times 2$ spatial token pooling at the projector boundary, a single $1024 \times 1024$ screen yields $(1024 / 16)^2 / 4 = 1{,}024$ visual tokens. At $144.0\text{ KB/tok}$ (4B/8B dense) versus $96.0\text{ KB/tok}$ (30B sparse MoE), storing a 50-turn GUI agent trajectory with one $1024 \times 1024$ screenshot per turn ($51{,}200$ visual tokens plus prompt/action text) requires $7.03\text{ GB}$ of BF16 KV cache on the dense 4B and 8B models compared with $4.69\text{ GB}$ on the 30B MoE agent---a $33.3\%$ reduction in dynamic activation memory even before prefix compression or frame eviction.
+
+\subsection{Instruct Versus Agent Variant Packaging}
+
+Inspection of the archived \code{config.json} and Safetensors shard counts across the paired repositories (\code{zen-vl-4b-instruct} vs.\ \code{zen-vl-4b-agent}, \code{zen-vl-8b-instruct} vs.\ \code{zen-vl-8b-agent}, and \code{zen-vl-30b-instruct} vs.\ \code{zen-vl-30b-agent}) verifies identical parameter totals ($4{,}437{,}815{,}808$; $8{,}767{,}123{,}696$; and $31{,}070{,}754{,}032$) and identical shard counts (2, 4, and 13 BF16 shards respectively). Maintaining byte-compatible tensor shapes between general multimodal understanding and GUI-agent variants ensures that inference servers can serve both workloads through identical memory pools, tensor-parallel sharding plans, and vision preprocessing graphs.
+
+% ============================================================================
+\section{World, Music, Speech, and Translation Models}
+\label{sec:media-speech}
+% ============================================================================
+
+Between November~13 and December~1, 2025, Zen~2 added five repositories extending the catalog across continuous video world modeling, autoregressive music composition, multilingual speech transcription, speech translation, and real-time voice dubbing. Table~\ref{tab:zen2-media} summarizes their verified internal structures.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}l r l r r L@{}}
+\toprule
+\textbf{Repository} & \textbf{Params} & \textbf{Core Architecture} & \textbf{Depth / Width} & \textbf{Heads} & \textbf{Conditioning / Codec Interface} \\
+\midrule
+\code{zen-world} & 14.29B & Spatiotemporal T2V DiT & 40L $\times$ 5,120 & 40 & 16-ch video VAE; 512-tok text enc. \\
+\code{zen-musician} & 6.22B & Causal Music LM (S1) & 32L $\times$ 4,096 & 32 / 4 & $V=83{,}968$ audio+lyric vocab; 16K ctx \\
+\code{zen-scribe} & 2.35B & Audio Enc + Text Dec & 24L + 28L & 16 / 8 & $d_a=1{,}024$ enc $\to d_t=2{,}048$ dec; 30 lang \\
+\code{zen-translator} & n/a & 3-Stage Speech Transl. & Unweighted & --- & 24\,kHz \code{llm}+\code{flow}+\code{hift}; 10 lang \\
+\code{zen-dub-live} & 1.93B & 12\,Hz Codec Talker & 28L $\times$ 2,048 & 16 / 8 & 24\,kHz spkr enc ($d=2{,}048$); 16 RVQ \\
+\bottomrule
+\end{tabularx}
+\caption{Verified architectural parameters for the five Zen~2 world, music, speech, and translation repositories, answering RQ2.}
+\label{tab:zen2-media}
+\end{table}
+
+\subsection{World Simulation (\code{zen-world}) and Music Generation (\code{zen-musician})}
+
+\paragraph{Spatiotemporal diffusion (\code{zen-world}).}
+Published November~13, 2025, \code{zenlm/zen-world} scales the $5.00\text{B}$ video backbone of Zen~1's \code{zen-director} up to a $14.29\text{B}$-parameter ($14{,}288{,}491{,}584$ FP32 weights across 6 shards) text-to-video Diffusion Transformer~\cite{peebles2023dit}. Its architecture deepens from 30 to 40 layers, widens hidden state $d$ from $3{,}072$ to $5{,}120$ ($d_{\text{ffn}}=13{,}824$, 40 attention heads, frequency embedding $256$), and operates over 16-channel input and output spatiotemporal video latents conditioned on a 512-token multilingual text encoder.
+
+\paragraph{Stage-1 lyrics-to-song modeling (\code{zen-musician}).}
+Also published November~13, 2025, \code{zenlm/zen-musician} ships a $6.22\text{B}$-parameter ($6{,}224{,}613{,}376$ BF16 weights across 3 shards) causal decoder-only music language model comprising 32 layers, $d=4{,}096$, $d_{\text{ffn}}=11{,}008$, 32 query heads and 4 KV heads ($8:1$ GQA), RoPE $\theta=10{,}000$, and $16{,}384$-token context. Its signature feature is a joint $83{,}968$-token vocabulary unifying lyric tokens and coarse semantic audio codec tokens. As documented in the repository, \code{zen-musician} implements Stage~1 (coarse lyric-to-semantic audio planning) of a two-stage music synthesis pipeline and requires a companion Stage~2 acoustic upsampling decoder to reconstruct full-bandwidth stereo waveforms.
+
+\subsection{Speech Recognition, Translation, and 12\,Hz Live Voice Dubbing}
+
+\paragraph{Multilingual ASR backbone (\code{zen-scribe}).}
+Inspection of \code{zenlm/zen-scribe} reveals a critical audit distinction: while the repository README describes a 4B text-writing model with 32K context, the actual shipped weights ($2{,}349{,}217{,}408$ BF16 parameters across 2 shards) and \code{config.json} implement a $2.35\text{B}$ multilingual automatic speech recognition (ASR) encoder-decoder. Its audio front-end is a 24-layer GELU transformer encoder ($d_a = 1{,}024$, 16 attention heads, $d_{\text{ffn},a} = 4{,}096$, convolutional downsampling width $480$, chunk size $500$) projecting acoustic frames into a 28-layer causal text decoder ($d_t = 2{,}048$, 16 query / 8 KV heads, $d_{\text{ffn},t} = 6{,}144$, $V = 151{,}936$, $C = 65{,}536$) declaring explicit support for 30 languages across European, East Asian, South Asian, and Middle Eastern scripts. This same $2.35\text{B}$ ASR architecture later became the canonical \code{zenlm/zen3-asr} release in May 2026.
+
+\paragraph{Experimental speech translation manifest (\code{zen-translator}).}
+Published November~27, 2025, \code{zenlm/zen-translator} commits an experimental speech-to-speech translation repository structure declaring a $24{,}000\text{ Hz}$ three-stage pipeline (\code{llm}, \code{flow}, and \code{hift} vocoder) targeting ten languages (\code{en}, \code{zh}, \code{ja}, \code{ko}, \code{fr}, \code{de}, \code{es}, \code{pt}, \code{ar}, \code{ru}). However, the repository contains zero Safetensors or GGUF weight files and carries an explicit experimental notice directing production translation workloads to Zen~3's \code{zenlm/zen-multilingual} or \code{zenlm/zen-translate}.
+
+\paragraph{Live voice dubbing (\code{zen-dub-live}).}
+Published December~1, 2025, \code{zenlm/zen-dub-live} ($1.93\text{B}$ parameters; $1{,}928{,}677{,}440$ BF16 weights across 2 shards) implements conditional speech synthesis and live voice dubbing at a $12\text{ Hz}$ discrete codec frame rate ($24{,}000\text{ Hz}$ waveform sampling with $1{,}920\times$ temporal resampling). Its architecture pairs a 28-layer Talker backbone ($d = 2{,}048$, 16 query / 8 KV heads, $d_{\text{ffn}} = 6{,}144$, $C = 32{,}768$, speech token vocab $3{,}072$) with a $2{,}048$-dimensional $24\text{ kHz}$ speaker encoder, a $1{,}024$-width code predictor for multi-codebook residual vector quantization~\cite{zeghidour2021soundstream} (16 quantizers: 1 semantic plus 15 acoustic), and a bundled \code{speech\_\allowbreak tokenizer/} neural codec module.
+
+% ============================================================================
+\section{Two-Stage Dense Retrieval and Quantized GGUF Stack}
+\label{sec:retrieval}
+% ============================================================================
+
+To support local and cluster-scale RAG pipelines without proprietary embedding APIs, Zen~2 introduced a full two-stage retrieval stack spanning six repositories: the full-precision $7.57\text{B}$ bi-encoder \code{zenlm/zen-embedding} (November~13, 2025) followed by five quantized GGUF distributions published on January~12, 2026 covering $0.60\text{B}$ and $7.57\text{B}$ dense embedders alongside $0.75\text{B}$, $4.41\text{B}$, and $8.19\text{B}$ cross-encoder rerankers.
+
+\subsection{Bi-Encoder Last-Token Pooling and Cross-Encoder Re-Scoring}
+
+Inspection of \code{zenlm/zen-embedding/1\_Pooling/config.json} confirms that \code{zen-embedding} converts its 36-layer causal GQA transformer ($d=4{,}096$, 32 query / 8 KV heads, $d_{\text{ffn}}=12{,}288$, $V=151{,}665$, $C=40{,}960$, untied embeddings) into a $4{,}096$-dimensional dense vector encoder via exact last-token pooling (\code{pooling\_mode\_lasttoken = true}, \code{include\_prompt = true}; corresponding to \code{pooling\_type = 3} in GGUF binary headers). Given a query $q$ and candidate corpus $\mathcal{D}$, Stage~1 computes normalized inner-product scores $s_1(q, d) = \langle \phi(q), \phi(d) \rangle$ over top-$K$ approximate nearest neighbors, and Stage~2 applies a cross-encoder reranker (\code{zen-reranker-\{0.6,4,8\}B-GGUF}) that jointly attends over concatenated $(q, d)$ sequences to output calibrated yes/no relevance logits~\cite{nogueira2019passage}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  % Top flow diagram: Two-stage retrieval pipeline
+  \begin{scope}[yshift=3.45cm]
+    \node[draw=borderGray, fill=softBg, rounded corners=1.5pt, minimum width=2.2cm, minimum height=0.68cm, align=center] (q) {Query + Docs\\(up to 40K ctx)};
+    \node[draw=ink, fill=ink, text=white, rounded corners=1.5pt, minimum width=3.55cm, minimum height=0.68cm, align=center, right=0.55cm of q] (s1) {Stage 1: Bi-Encoder\\{\tiny \code{zen-embedding-\{0.6,8\}B-GGUF}}};
+    \node[draw=slateMid, fill=rowAlt, rounded corners=1.5pt, minimum width=2.3cm, minimum height=0.68cm, align=center, right=0.55cm of s1] (idx) {Top-$K$ Vector\\Index Search};
+    \node[draw=ink, line width=0.8pt, fill=white, rounded corners=1.5pt, minimum width=3.75cm, minimum height=0.68cm, align=center, right=0.55cm of idx] (s2) {Stage 2: Cross-Encoder\\{\tiny \code{zen-reranker-\{0.6,4,8\}B-GGUF}}};
+    \draw[-{Latex[length=1.8mm]}, draw=slate, line width=0.6pt] (q) -- (s1);
+    \draw[-{Latex[length=1.8mm]}, draw=slate, line width=0.6pt] (s1) -- (idx);
+    \draw[-{Latex[length=1.8mm]}, draw=slate, line width=0.6pt] (idx) -- (s2);
+  \end{scope}
+
+  % Bottom bar chart: Verified disk footprint BF16 vs GGUF (GB)
+  \begin{scope}[yshift=0cm, xshift=0.3cm]
+    \node[anchor=west, font=\scriptsize\scshape, text=ink] at (0,2.70) {Verified Disk Footprint Across Zen 2 Retrieval Artifacts (GB, decimal)};
+    \draw[borderGray, line width=0.5pt] (3.35,0.15) -- (3.35,2.42);
+    \draw[borderGray, line width=0.5pt] (3.35,0.15) -- (13.9,0.15);
+    % Scale 0 to 16 GB -> 0.58 cm per GB
+    \foreach \v/\x in {0/3.35, 4/5.67, 8/7.99, 12/10.31, 16/12.63}{
+      \draw[borderGray, dashed, line width=0.3pt] (\x,0.15) -- (\x,2.42);
+      \node[below, text=muted] at (\x,0.13) {\v};
+    }
+    \node[below, text=slate] at (8.5,-0.22) {Weight file size on disk (GB, decimal)};
+    % 1. zen-embedding 8B BF16: 15.135 GB
+    \fill[slateLight] (3.35,2.06) rectangle ({3.35+15.135*0.58},2.34);
+    \node[left, text=slate] at (3.25,2.20) {\code{zen-embedding} (BF16)};
+    \node[right, text=slate] at ({3.35+15.135*0.58+0.08},2.20) {15.13\,GB};
+    % 2. zen-reranker-8B Q4_K_M: 5.026 GB
+    \fill[muted] (3.35,1.68) rectangle ({3.35+5.026*0.58},1.96);
+    \node[left, text=slate] at (3.25,1.82) {\code{reranker-8B} (\code{Q4\_K\_M})};
+    \node[right, text=slate] at ({3.35+5.026*0.58+0.08},1.82) {5.03\,GB (-69.3\% vs BF16)};
+    % 3. zen-embedding-8B Q4_K_M: 4.677 GB
+    \fill[slateMid] (3.35,1.30) rectangle ({3.35+4.677*0.58},1.58);
+    \node[left, text=slate] at (3.25,1.44) {\code{embedding-8B} (\code{Q4\_K\_M})};
+    \node[right, text=slate] at ({3.35+4.677*0.58+0.08},1.44) {4.68\,GB (-69.1\% vs BF16)};
+    % 4. zen-reranker-4B Q4_K_M: 2.715 GB
+    \fill[slate] (3.35,0.92) rectangle ({3.35+2.715*0.58},1.20);
+    \node[left, text=slate] at (3.25,1.06) {\code{reranker-4B} (\code{Q4\_K\_M})};
+    \node[right, text=slate] at ({3.35+2.715*0.58+0.08},1.06) {2.72\,GB (-69.2\% vs BF16)};
+    % 5. zen-reranker-0.6B Q8_0: 0.804 GB
+    \fill[ink] (3.35,0.54) rectangle ({3.35+0.804*0.58},0.82);
+    \node[left, text=ink] at (3.25,0.68) {\code{reranker-0.6B} (\code{Q8\_0})};
+    \node[right, text=ink] at ({3.35+0.804*0.58+0.08},0.68) {0.80\,GB (-46.5\% vs BF16)};
+    % 6. zen-embedding-0.6B Q8_0: 0.639 GB
+    \fill[ink] (3.35,0.18) rectangle ({3.35+0.639*0.58},0.46);
+    \node[left, text=ink] at (3.25,0.32) {\code{embedding-0.6B} (\code{Q8\_0})};
+    \node[right, text=ink] at ({3.35+0.639*0.58+0.08},0.32) {0.64\,GB (-46.4\% vs BF16)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Two-stage Zen~2 retrieval pipeline (top) and verified GGUF disk footprints relative to 16-bit BF16 parameter storage (bottom), answering RQ3. Solid black bars highlight edge-tier \code{Q8\_0} artifacts that fit together in $1.44\text{ GB}$ of RAM.}
+\label{fig:zen2-retrieval}
+\end{figure}
+
+\subsection{Quantization Footprint Economics}
+
+Figure~\ref{fig:zen2-retrieval} and Table~\ref{tab:zen2-gguf} quantify the exact storage savings achieved across the January~12, 2026 GGUF retrieval releases. Quantizing the $7.57\text{B}$ dense embedder from BF16 ($15.13\text{ GB}$) to GGUF \code{Q4\_K\_M} ($4.68\text{ GB}$) reduces disk and static RAM footprint by $69.1\%$ (effective $4.94$ bits per parameter including metadata and higher-precision output/embedding tensors). Pairing the two edge \code{Q8\_0} artifacts---\code{zen-embedding-0.6B-Q8\_0.gguf} ($0.639\text{ GB}$) and \code{zen-reranker-0.6B-Q8\_0.gguf} ($0.804\text{ GB}$)---yields a complete two-stage semantic retrieval and cross-encoder reranking stack in $1.443\text{ GB}$ of static memory, suitable for CPU-only workstations and local IDE indexing. At the high-capacity tier, pairing \code{zen-embedding-8B-Q4\_K\_M.gguf} ($4.677\text{ GB}$) with \code{zen-reranker-8B-Q4\_K\_M.gguf} ($5.026\text{ GB}$) occupies $9.703\text{ GB}$, a $69.2\%$ reduction compared to the $31.51\text{ GB}$ required to co-host both models in BF16.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}L r c r r r r@{}}
+\toprule
+\textbf{GGUF Repository} & \textbf{GGUF Params} & \textbf{Quant} & \textbf{File Size} & \textbf{BF16 Equiv.} & \textbf{Reduction} & \textbf{Eff.\ bpw} \\
+\midrule
+\code{zen-embedding-0.6B-GGUF} & 595,776,512 & \code{Q8\_0} & 0.639\,GB & 1.192\,GB & $-46.4\%$ & 8.58 \\
+\code{zen-embedding-8B-GGUF} & 7,567,295,488 & \code{Q4\_K\_M} & 4.677\,GB & 15.135\,GB & $-69.1\%$ & 4.94 \\
+\code{zen-reranker-0.6B-GGUF} & 751,085,568 & \code{Q8\_0} & 0.804\,GB & 1.502\,GB & $-46.5\%$ & 8.56 \\
+\code{zen-reranker-4B-GGUF} & 4,410,057,216 & \code{Q4\_K\_M} & 2.715\,GB & 8.820\,GB & $-69.2\%$ & 4.93 \\
+\code{zen-reranker-8B-GGUF} & 8,188,548,096 & \code{Q4\_K\_M} & 5.026\,GB & 16.377\,GB & $-69.3\%$ & 4.91 \\
+\bottomrule
+\end{tabularx}
+\caption{Exact parameter totals, file sizes, BF16 equivalents ($2 \times \text{params}$), percentage storage reductions, and effective bits per weight (bpw) across all five Zen~2 GGUF retrieval repositories.}
+\label{tab:zen2-gguf}
+\end{table}
+
+% ============================================================================
+\section{Deployment Status Matrix, Audit, and Lineage to Zen 3--7}
+\label{sec:limitations}
+% ============================================================================
+
+Table~\ref{tab:zen2-status} summarizes the lifecycle status, weight completeness, and canonical successor for all seventeen Zen~2 repositories audited against the Hugging Face Hub API.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\textwidth}{@{}l l l l L@{}}
+\toprule
+\textbf{Repository} & \textbf{Status} & \textbf{Weights} & \textbf{Eval Ledger} & \textbf{Audit Notes / Successor} \\
+\midrule
+\code{zenlm/zen-vl-\{4,8,30\}b-instruct} & Superseded & Complete (BF16) & None & Consolidated into \code{zenlm/zen3-vl} \\
+\code{zenlm/zen-vl-\{4,8,30\}b-agent} & Superseded & Complete (BF16) & None & Consolidated into \code{zenlm/zen3-vl} \\
+\code{zenlm/zen-world} & Active & Complete (6 FP32) & None & 14.29B T2V DiT; feeds \code{zen-video-i2v} \\
+\code{zenlm/zen-musician} & Active & Complete (3 BF16) & None & Stage-1 LM; requires external Stage-2 \\
+\code{zenlm/zen-scribe} & Mismatch & Complete (2 BF16) & None & Weights are 2.35B ASR; see \code{zen3-asr} \\
+\code{zenlm/zen-translator} & Unweighted & 0 weight files & None & Experimental manifest; use \code{zen-translate} \\
+\code{zenlm/zen-dub-live} & Active & Complete (2 BF16) & None & 1.93B 12\,Hz codec; feeds \code{zen3-tts} \\
+\code{zenlm/zen-embedding} & Active & Complete (4 BF16) & None & 7.57B last-token pooling ($d=4096$) \\
+\code{zenlm/zen-embedding-\{0.6,8\}B-GGUF} & Active & Complete (GGUF) & None & \code{Q8\_0} (0.64\,GB) / \code{Q4\_K\_M} (4.68\,GB) \\
+\code{zenlm/zen-reranker-\{0.6,4,8\}B-GGUF} & Active & Complete (GGUF) & None & \code{Q8\_0} / \code{Q4\_K\_M}; BF16 in Zen~3 \\
+\bottomrule
+\end{tabularx}
+\caption{Lifecycle and artifact audit matrix across all seventeen Zen~2 repositories. Grouped rows represent identically structured sibling releases.}
+\label{tab:zen2-status}
+\end{table}
+
+Auditing all seventeen Zen~2 repositories against actual binary headers surfaced four operational findings that practitioners must account for when deploying these checkpoints:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Card-versus-weight mismatch in \code{zenlm/zen-scribe}:} Although the model card describes a $4\text{B}$ text-writing checkpoint, the actual Safetensors weights ($2.35\text{B}$) and \code{config.json} implement a 24-layer audio encoder plus 28-layer text decoder ASR model covering 30 languages. Callers must load \code{zen-scribe} with an ASR processor rather than a standard causal text pipeline, or migrate to \code{zenlm/zen3-asr}.
+  \item \emph{Unweighted manifest in \code{zenlm/zen-translator}:} As noted in Section~\ref{sec:media-speech}, \code{zen-translator} commits configuration and asset scaffolding for a $24\text{ kHz}$ speech-translation pipeline but ships zero weight files. Production multilingual translation requires Zen~3's \code{zenlm/zen-translate} or \code{zenlm/zen-multilingual}.
+  \item \emph{Shared template \code{config.json} in GGUF retrieval repos:} In \code{zen-embedding-0.6B-GGUF} and \code{zen-reranker-\{0.6,8\}B-GGUF}, the adjacent JSON \code{config.json} file reflects a template from a sibling tier ($d=4{,}096$ or $d=2{,}560$) whereas the embedded GGUF binary header carries the true tensor dimensions and parameter counts ($0.60\text{B}$, $0.75\text{B}$, $8.19\text{B}$). GGUF inference engines read the binary header directly and are unaffected, but automated tooling inspecting repository JSON must prioritize the GGUF metadata block.
+  \item \emph{Two-stage dependency in \code{zen-musician} and absence of benchmark ledgers:} Full waveform generation with \code{zen-musician} requires an external Stage~2 acoustic decoder. Moreover, none of the seventeen Zen~2 repositories ships a standardized \code{eval\_report.json} containing multi-trial MTEB, DocVQA, OSWorld, or WER scores with confidence intervals; accordingly, no comparative accuracy claims are asserted here.
+\end{enumerate}
+
+\subsection{Bridge to Zen 3 and Later Generations}
+
+Zen~2's broad multimodal expansion directly informed the architectural consolidation of Zen~3 (February--June 2026) and subsequent generations. The six separate \code{zen-vl-\{4,8,30\}b} instruct and agent checkpoints were consolidated under the canonical \code{zenlm/zen3-vl} ($8.77\text{B}$) alias while retaining all six Zen~2 repositories for reproducibility. The $2.35\text{B}$ ASR architecture of \code{zen-scribe} and the $1.93\text{B}$ $12\text{ Hz}$ codec architecture of \code{zen-dub-live} expanded into Zen~3's full seven-model speech suite (\code{zen3-asr}, \code{zen3-asr-0.6B}, \code{zen3-asr-aligner}, and four \code{zen3-tts-*} variants). Similarly, \code{zen-world}'s 40-layer $14.29\text{B}$ video DiT evolved into Zen~3's dual-stage $28.58\text{B}$ ($14.29\text{B}$ active) image-to-video system (\code{zen-video-i2v}), and the GGUF retrieval stack paired with Zen~3's full-precision \code{zenlm/zen-reranker} ($4.02\text{B}$ BF16).
+
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ============================================================================
+
+Zen~2 expanded the Apache-2.0 Zen~LM catalog across seventeen repositories spanning vision-language understanding, GUI agents, spatiotemporal video generation, autoregressive music planning, $12\text{ Hz}$ live voice dubbing, and quantized two-stage retrieval. Grounded strictly in archived Hugging Face metadata, our analysis shows that sparse MoE routing in \code{zen-vl-30b} reduces full-256K KV-cache memory by $33.3\%$ relative to dense 4B and 8B vision-language models, while GGUF quantization cuts two-stage retrieval weight storage by $69.1\%$--$69.3\%$ at 4B--8B scales and compresses an edge embedder-plus-reranker pair to $1.44\text{ GB}$. Documenting both exact cross-modal specifications and concrete repository audit findings establishes a clear engineering bridge into Zen~3 consolidation.
+
+\begin{thebibliography}{9}
+
+\bibitem{ainslie2023gqa}
+J.~Ainslie, J.~Lee-Thorp, M.~de~Jong, Y.~Zemlyanskiy, F.~Lebr\'on, and S.~Sanghai.
+\newblock GQA: Training generalized multi-query transformer models from multi-head checkpoints.
+\newblock In \emph{Proceedings of EMNLP}, 2023.
+
+\bibitem{peebles2023dit}
+W.~Peebles and S.~Xie.
+\newblock Scalable diffusion models with transformers.
+\newblock In \emph{Proceedings of ICCV}, 2023.
+
+\bibitem{zeghidour2021soundstream}
+N.~Zeghidour, A.~Luebs, A.~Omran, J.~Skoglund, and M.~Tagliasacchi.
+\newblock SoundStream: An end-to-end neural audio codec.
+\newblock \emph{IEEE/ACM Transactions on Audio, Speech, and Language Processing}, 30:495--507, 2021.
+
+\bibitem{nogueira2019passage}
+R.~Nogueira and K.~Cho.
+\newblock Passage re-ranking with BERT.
+\newblock \emph{arXiv preprint arXiv:1901.04085}, 2019.
+
+\bibitem{karpukhin2020dense}
+V.~Karpukhin, B.~Oguz, S.~Min, P.~Lewis, L.~Wu, S.~Edunov, D.~Chen, and W.-t. Yih.
+\newblock Dense passage retrieval for open-domain question answering.
+\newblock In \emph{Proceedings of EMNLP}, 2020.
+
+\bibitem{gguf2024}
+G.~Gerganov et~al.
+\newblock GGUF: Binary model format specification for quantized tensor inference.
+\newblock \url{https://github.com/ggml-org/ggml/blob/master/docs/gguf.md}, 2024.
+
+\bibitem{zen2hf2025}
+Zen~LM Research, Hanzo AI, and Zoo Labs Foundation.
+\newblock Zen~2 multimodal, speech, and retrieval repositories (\code{zenlm/*}).
+\newblock Hugging Face Hub, \url{https://huggingface.co/zenlm}, November 2025--January 2026.
+
+\end{thebibliography}
+
+\end{document}
