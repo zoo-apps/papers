@@ -1,6 +1,10 @@
 # Zoo Labs Research Papers
 
-Technical papers covering decentralized AI training (DSO, PoAI), conservation technology, DAO governance, tokenomics, and the Zoo Network application layer built on Hanzo and Lux infrastructure.
+Technical papers covering decentralized AI training (DSO, PoAI), open-weight foundation models (including the complete **Zen 1 → Zen 8 Chronological Technical Report Series** co-developed with **Hanzo AI, Inc.**), conservation technology, DAO governance, tokenomics, and the Zoo Network application layer built on Hanzo and Lux infrastructure.
+
+## Zen 1 → Zen 8 Chronological Technical Report Series
+
+All eight generation-by-generation technical reports (`zen1-foundation` through `zen8-adaptive-intelligence`, `.tex` + `.md` + `.pdf`) are published at [papers.zoo.ngo](https://papers.zoo.ngo) and mirrored at [papers.zenlm.org](https://papers.zenlm.org) and [papers.hanzo.ai](https://papers.hanzo.ai), with open weights at [huggingface.co/zooai](https://huggingface.co/zooai) and [huggingface.co/zenlm](https://huggingface.co/zenlm).
 
 ## Structure
 

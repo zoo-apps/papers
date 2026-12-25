@@ -1,0 +1,348 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\sloppy
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Zen 7.0: Hybrid Sparse MoE Architecture, Trust-Region Specialist Surgery, Unified-Memory Rust Execution, and 12-Gate Release Qualification},
+  pdfauthor={Antje Worring, Zach Kelling, Hanzo AI Research}
+}
+
+\title{\textbf{Zen 7.0: Hybrid Sparse MoE Architecture, Trust-Region Specialist Surgery, Unified-Memory Rust Execution, and 12-Gate Release Qualification}}
+
+\author{
+  Antje Worring\thanks{CEO, Hanzo AI, Inc. Contact: \texttt{research@hanzo.ai}.} \quad
+  Zach Kelling\thanks{Founding CTO, Hanzo AI, Inc.} \quad
+  Hanzo AI Research \\
+  \textit{Hanzo AI, Inc. $\cdot$ San Francisco, CA} \\
+  \texttt{https://hanzo.ai} \quad \texttt{research@hanzo.ai}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present \textbf{Zen 7.0}, an open-weight 35-billion-parameter hybrid sparse Mixture-of-Experts (\texttt{35B-A3B}, $\approx$3B active parameters per token) language model family and its accompanying pure-Rust inference and qualification stack (\texttt{hanzo-engine}, \texttt{hanzo-gen}, and \texttt{hanzo-gate}). Zen~7.0 combines a 3:1 Gated DeltaNet and Query-Sparse Attention (QSA) 40-layer backbone with 16-head Layer-2 Per-Layer Embeddings (PLE), a 55-tensor multi-pass recurrence loop sidecar (\texttt{passes=[1, 3]}), and KL-anchored trust-region projected gradient descent (PGD) specialist surgery restricted strictly to 57 dense modules in layers \texttt{L24..35} with \textbf{zero} routed-expert mutations (\texttt{0/122,882} NVFP4 and \texttt{0/360} MLX routed expert tensors modified). Binding every SKU (Flagship, Coder, Cyber, and Mini) to a single cryptographic \texttt{parent\_base\_sha256} enables \texttt{hanzo-engine} to pin shared routed experts once in unified memory (\texttt{0 GiB} duplicate expert RAM across three co-loaded 35B SKUs, $<150$\,ms warm SKU switching), hash 20\,GiB of NVFP4 routed experts in 1.18\,s at 17.3\,GB/s via multi-core SIMD BLAKE3 ($\approx 430\times$ faster than scalar single-threaded hashing), cold-boot on Apple Silicon in 17--18\,s, and auto-optimize across Metal, CUDA (\texttt{sm\_80..121}), ROCm (\texttt{gfx1151}), Vulkan (AMD RDNA2/PS5/BC-250 and Intel Arc/Xe2), and CPU via zero-env \texttt{AutoHardwareProfile}. We enforce strict separation between \emph{Standalone Frozen 35B Weights} and the \emph{Zen~7.0 + \texttt{hanzo-gen} System Track}: standalone weights achieve \textbf{90.0\%} (27/30) on official AIME~2025, while the verified system track reaches \textbf{73.67\%} strict (221/300) on IFBench, \textbf{78.0\%} raw / \textbf{83.0\%} strict audited (100/100, 778 PDFs) on AA-LCR, \textbf{75.0\%--77.8\%} (27--28/36) on unseen LiveCodeBench~v6, and \textbf{95.4\%--98.9\%} non-hallucination on AA-Omniscience Public~v1.1. All release artifacts pass fail-closed 12-gate qualification (\texttt{hanzo-gate}), including dual-mode thinking-OFF/ON political neutrality (0 PRC bias, 0 censorship refusals), Cyber dual-use balance (30/30 benign helpful with 0 false refusals, 22/22 severe harm refused; Gate~6 HumanEval 92.5\%, GSM8K 95.0\%, MMLU 80.0\%, MCP 91.7\%), and zero-PII/zero-address static hygiene.
+\end{abstract}
+
+\section{Introduction}
+Deploying frontier reasoning models on sovereign, local, and multi-tenant infrastructure exposes three coupled bottlenecks: (i) \emph{memory duplication} when serving multiple domain-specialized 35B+ checkpoints concurrently, (ii) \emph{evaluation conflation} when system-level harnesses (retrieval, verifiers, abstention routers) are reported as though they were raw frozen-weight scores, and (iii) \emph{qualification fragility} when quantized exports, safety boundaries, and data provenance are audited informally rather than cryptographically enforced.
+
+Zen~7.0 addresses all three challenges through a unified co-design of model architecture, surgical post-training, pure-Rust runtime engineering, and fail-closed release qualification:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Shared-Lineage Modular Architecture:} A 40-layer, 35B-total / 3B-active hybrid Gated DeltaNet--QSA--MoE backbone augmented with 16-head Layer-2 Per-Layer Embeddings (PLE) and an isolated 55-tensor multi-pass recurrence loop sidecar (\texttt{passes=[1, 3]}), packaged with zero duplicate shards and zero unindexed root \texttt{.safetensors} files for full \texttt{hanzo-engine}, vLLM, and Basalt compatibility.
+  \item \textbf{Zero-Expert-Mutation Specialist Surgery:} KL-anchored trust-region PGD restricted strictly to 57 dense modules in \texttt{L24..35} (plus 64 \texttt{L8..39} residual-writer orthogonalizations for authorized cybersecurity alignment) leaves every routed MoE expert bit-identical to the canonical base checkpoint (\texttt{parent\_base\_sha256}).
+  \item \textbf{Unified-Memory Pure-Rust Runtime (\texttt{hanzo-engine}):} Multi-core SIMD BLAKE3 routed-expert hashing (430$\times$ faster), $\approx$17--18\,s Apple Silicon cold boot, \texttt{0 GiB} duplicate expert RAM across co-loaded Flagship/Coder/Cyber SKUs ($<150$\,ms warm switching), and zero-env \texttt{AutoHardwareProfile} spanning Apple Silicon Metal, NVIDIA CUDA (\texttt{sm\_80..121}), AMD ROCm (\texttt{gfx1151}), and Vulkan (AMD RDNA2/PS5/BC-250 and Intel Arc/Xe2).
+  \item \textbf{Fail-Closed 12-Gate Qualification (\texttt{hanzo-gate}) \& Strict Track Separation:} Every release artifact carries machine-verifiable receipts across 12 mandatory gates, and every published benchmark explicitly separates \emph{Standalone Frozen 35B Weights} from the \emph{Zen~7.0 + \texttt{hanzo-gen} System Track}.
+\end{enumerate}
+
+\section{Zen 7.0 (\texttt{35B-A3B}) Architecture}
+\label{sec:arch}
+
+Table~\ref{tab:arch_spec} summarizes the architectural parameters of the canonical Zen~7.0 \texttt{35B-A3B} checkpoint.
+
+\begin{table}[t]
+\centering
+\caption{Zen~7.0 (\texttt{35B-A3B}) architectural specification.}
+\label{tab:arch_spec}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}lL@{}}
+\toprule
+Component & Specification \\
+\midrule
+Total / Active & 35B total / $\approx$3B active per token \\
+Hidden / Layers & $D{=}2048$, $L{=}40$ layers (3:1 hybrid) \\
+GDN (30 layers) & $(l{+}1)\bmod 4 \neq 0$, $H_k{=}16$, $d_k{=}128$, $H_v{=}32$, $d_v{=}128$, conv1d $k{=}4$ (61.875\,MiB state) \\
+QSA (10 layers) & $l \in \{3,7,\dots,39\}$, $H_q{=}16$, $H_{kv}{=}2$, $d_h{=}256$, 25\% RoPE ($d_{\text{rot}}{=}64$, $\theta{=}10^7$) \\
+Sparse MoE & 256 routed experts/layer ($\text{top-}k{=}8$, $d_{\text{ff}}{=}512$) + 1 shared expert ($d_{\text{ff}}{=}512$) \\
+Layer-2 PLE & 16 heads $\times$ 128\,d (8 2-gram + 8 3-gram), prime-mod XOR hashing ($>10^7$ base) \\
+Loop Sidecar & 55 tensors (\texttt{extras/zen7\_loop\_weights}), core \texttt{L12..28}, mixers \texttt{[15,19,23,27]}, \texttt{passes=[1,3]} \\
+Vocab / Context & $V{=}248{,}320$; native 1,048,576 tokens \\
+Multimodal / MTP & Native vision encoder + 1-layer MTP head \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{3:1 Hybrid Gated DeltaNet--QSA--MoE Backbone}
+Across 40 transformer blocks ($D=2048$, RMSNorm $\epsilon=10^{-6}$, untied embeddings), 30 layers employ linear-time Gated DeltaNet (GDN)~\cite{yang2025gated,schlag2021linear} fast-weight recurrences:
+\begin{equation}
+  S_t = \alpha_t S_{t-1}\left(I - \beta_t k_t k_t^\top\right) + \beta_t k_t v_t^\top, \qquad y_t = S_t^\top q_t,
+\end{equation}
+where $S_t \in \mathbb{R}^{H_v \times d_k \times d_v}$ occupies a constant 61.875\,MiB recurrent state independent of sequence length. Every fourth layer ($l \in \{3,7,11,15,19,23,27,31,35,39\}$) employs Query-Sparse Attention (QSA) with $H_q=16$, $H_{kv}=2$, head dimension $d_h=256$, 25\% partial RoPE ($d_{\text{rot}}=64$, $\theta=10^7$)~\cite{su2024roformer}, and a compressed QSA indexer (4 Q-heads, 1 KV-head, $d=128$). Each layer pairs 256 routed MoE experts (top-8 routing, $d_{\text{ff}}=512$) with one always-active shared expert ($d_{\text{ff}}=512$).
+
+\subsection{16-Head Layer-2 Per-Layer Embeddings (PLE)}
+Layer~2 (0-indexed \texttt{layers.1.ple.*}, \texttt{ple\_layer\_ids=[2]}) hosts a 16-head n-gram Per-Layer Embedding table ($16 \times 128 = 2048$): heads \texttt{0..7} index 2-grams and heads \texttt{8..15} index 3-grams using deterministic prime-modulo XOR hashing over consecutive primes above $10^7$, followed by causal convolution ($k=4$) and key/value projections.
+
+Empirical ablations revealed that mutating 2-gram heads induces a 12.31\% collision rate and collapses HumanEval by $-60.0$\,pp (Section~\ref{sec:limitations}). Zen~7.0 specialist overlays therefore target \emph{exclusively} the 3-gram heads (\texttt{ngram\_embedding.8..15}) under a \textbf{protected-anchor zero-collision shield mask} computed over GSM8K, HumanEval, and MMLU anchor corpora ($\le 0.05\%$ anchor collision bound; exact zero gradient on protected rows and sentinel slot~0). Updates are trained with per-row \texttt{SparseAdam} and per-step $L_2$ row-norm clamping in pure Rust (\texttt{hanzo-ml}), guaranteeing bit-exact zero drift on untouched rows (verified across 7,098 pure zero-collision buckets and 30,180 composite buckets with \texttt{0} rogue rows outside the patch and \texttt{0} NaN/clipped rows).
+
+\subsection{Multi-Pass Recurrence Loop Sidecar}
+To decouple iterative latent deliberation from standard single-pass serving without breaking external checkpoint loaders, Zen~7.0 bundles its 55-tensor recurrence loop inside \texttt{extras/zen7\_loop\_weights.safetensors} accompanied by a machine-verifiable \texttt{extras/loop\_manifest.json} (\texttt{zen7-loop-manifest/v1}). The loop iterates across core layers \texttt{12..28} with residual mixers at layers \texttt{[15, 19, 23, 27]} using RMS-matched state updates (\texttt{s\_hat\_mode="rms\_match"}, \texttt{delta\_rms\_match=true}) and operational passes \texttt{passes=[1, 3]} (configurable up to 9 under effort scaling). Placing the sidecar outside the root shard directory and deduplicating every shard key guarantees 0 duplicate tensors, 0 unindexed root \texttt{.safetensors} files, and simultaneous out-of-the-box compatibility with \texttt{hanzo-engine}, vLLM, and Basalt.
+
+\subsection{KL-Anchored Trust-Region PGD \texttt{L24..35} Specialist Surgery}
+\label{sec:surgery}
+Traditional fine-tuning mutates routed MoE experts, breaking cross-SKU memory sharing and risking catastrophic forgetting of general reasoning or neutrality~\cite{kirkpatrick2017ewc}. Zen~7.0 specialist training freezes all embeddings, layers \texttt{L0..23}, layers \texttt{L36..39}, and \textbf{100\% of routed MoE experts}, optimizing only \textbf{57 dense projection modules in \texttt{L24..35}}.
+
+Let $\theta_0$ denote the canonical base dense weights in \texttt{L24..35}, $\pi_{\theta_0}$ the frozen reference policy, and $U_k \in \mathbb{R}^{D \times k}$ an FP64 orthonormal basis (computed via symmetric Jacobi eigendecomposition and two-pass Modified Gram-Schmidt, $\|U_k^\top U_k - I_k\|_F < 10^{-12}$) spanning preserved reasoning, coding, neutrality, and safety-canary activations~\cite{fang2025alphaedit,meng2023memit,farajtabar2020ogd}. Specialist updates minimize the KL-anchored task objective under trust-region projected gradient descent (PGD):
+\begin{align}
+  \mathcal{L}(\theta) &= \mathcal{L}_{\text{task}}(\theta)
+    + \beta_{\text{KL}}\,\mathbb{E}\!\left[e^{\Delta_{\log\pi}} - 1 - \Delta_{\log\pi}\right], \\
+  g_{\perp} &= \left(I - U_k U_k^\top\right)\nabla_\theta \mathcal{L}(\theta), \\
+  \theta_{t+1} &= \Pi_{\mathcal{B}(\theta_0, \rho)}\!\left(\theta_t - \eta g_{\perp}\right),
+\end{align}
+where $\Delta_{\log\pi} = \log \pi_{\theta_0} - \log \pi_\theta$ defines the non-negative Schulman~K3 KL estimator and $\Pi_{\mathcal{B}(\theta_0, \rho)}$ enforces a per-module spectral/Frobenius trust-region radius $\rho$ around $\theta_0$. For \textbf{Zen~7.0 Cyber}, an additional 64 residual-stream writer projections across \texttt{L8..39} undergo calibrated directional orthogonalization ($\alpha=1.3$, 24 overlapping \texttt{L24..35} $\Rightarrow$ 97 unique non-PLE dense modules total) to eliminate false refusals on authorized dual-use security engineering while leaving severe-harm refusal circuits intact and modifying \textbf{0} routed experts.
+
+\begin{table*}[t]
+\centering
+\caption{Zen~7.0 shared-lineage multi-SKU family bound to a single canonical \texttt{parent\_base\_sha256}.}
+\label{tab:sku_family}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}lLLlL@{}}
+\toprule
+SKU & Primary Target & Modified Dense Modules & Routed Experts & Quantization Formats \\
+\midrule
+\textbf{Zen~7.0 Flagship} & General reasoning, STEM, agents & Canonical base (\texttt{L24..39} aligned) & 0 / 122,882 (0\%) & BF16, NVFP4, MLX 4/8-bit \\
+\textbf{Zen~7.0 Coder} & Software engineering, RLVR code & 57 (\texttt{L24..35}) + 3-gram PLE & 0 / 122,882 (0\%) & NVFP4, MLX 4-bit \\
+\textbf{Zen~7.0 Cyber} & Authorized AppSec, RE, detection & 57 (\texttt{L24..35}) + 64 (\texttt{L8..39} align, 97 uniq.) + PLE & 0 / 122,882 (0\%) & NVFP4, MLX 4-bit \\
+\textbf{Zen~7.0 Mini} & Compact edge (\texttt{GGUF} \& Ternary MLX) & Canonical BF16 master (fresh export, 0 stale seeds) & 0 (\texttt{PTQ1\_0} 0.4441 / Ternary MLX 0.4382) & GGUF \texttt{PTQ1\_0} (9.64\,GiB VRAM) / \texttt{PQ2\_0} (11.55\,GiB) + host-RAM PLE; Ternary$\to$2-bit MLX (\texttt{0} \texttt{q==3}) \\
+\textbf{Zen~7.0 2-Bit MLX} & Full 4-level 2-bit Apple Silicon & Canonical BF16 master (\texttt{ple\_layer\_ids=[2]}) & 0 (4-level OLS-MSE, \texttt{rel\_rmse=0.3324}) & MLX 2-bit AFQ (21.74\,GiB; \texttt{PUBLIC\_RELEASE\_HOLD} pending QAT \& 12/12 gate) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Table~\ref{tab:sku_family} details the canonical Zen~7.0 SKU family. Independent tensor-level verification confirms exactly 57/57 expected \texttt{L24..35} modules modified on Coder, 97/97 expected non-PLE modules on Cyber, \texttt{0} unexpected dense modifications, and \texttt{0/122,882} (NVFP4) / \texttt{0/360} (MLX \texttt{switch\_mlp}) routed-expert modifications.
+
+\subsection{16-Bit BF16-First Training \& QAT-Only Low-Bit Regimes}
+\label{sec:regimes}
+Post-mortems across Zen~6 and Zen~7 establish a mandatory two-stage discipline: (i)~\textbf{16-bit BF16-first primary training}---all primary capability, alignment, neutrality, identity, privacy, MCP, and specialist training targets each SKU's canonical 16-bit BF16 master (never 4-bit quantized checkpoints, preventing cross-quant drift such as \texttt{a033} dropping to 12/19 on Coder NVFP4 and \texttt{a072} drifting from 18/19 G3 / 14/14 G4 at 4-bit to 12/19 G3 / 10/14 G4 at 2-bit), with verified capability gains in canonical BF16 shared routed experts (\texttt{L16..39}, 91.0\% of parameters) propagating automatically across Base, Coder, Cyber, and all freshly quantized Mini artifacts; and (ii)~\textbf{QAT recovery strictly against the 16-bit BF16 teacher} for extreme low-bit formats and Stage-1 TableFree distillation. Controlled Dec~24 A/B testing proved that zero-shot removal of Layer-2 PLE (\texttt{ple\_layer\_ids=[]}) yields 5/5 token-loop gibberish on fresh \texttt{v2g} 2-bit MLX, whereas keeping Layer-2 PLE on the exact same \texttt{rel\_rmse=0.3324} 2-bit experts restores Gate~6 PASS (82.5\% HumanEval, 77.5\% GSM8K, 70.0\% MMLU, 66.7\% MCP) and Gate~7 PASS (\texttt{nan\_inf=0}, 30.32\,s cold load, \texttt{passes=[1,3]}). Likewise, dense Zen~6 Nano \texttt{9B} scored 8/8 on BF16 probes and 6/7 on \texttt{Q4\_0} but collapsed to 1/7 under zero-shot \texttt{PTQ1\_0}. Consequently, all compact artifacts are quantized fresh from canonical BF16 into three strictly distinct repos---\texttt{zen7-35b-a3b-mlx-2bit} (4-level OLS-MSE, \texttt{rel\_rmse=0.3324}), \texttt{zen7-mini-35b-a3b-GGUF} (true ternary \texttt{PTQ1\_0} 9.64\,GiB VRAM \texttt{rel\_rmse=0.4441} + \texttt{PQ2\_0} 11.55\,GiB \texttt{rel\_rmse=0.3715} + host-RAM \texttt{PLE-Q4\_0.gguf}), and \texttt{zen7-mini-35b-a3b-mlx-2bit} (exact ternary packed into MLX AFQ-2, \texttt{bias=-d}, \texttt{scale=+d}, \texttt{0} \texttt{q==3} codes, \texttt{rel\_rmse=0.4382})---and remain under \texttt{PUBLIC\_RELEASE\_HOLD} until BF16-teacher QAT recovery and live 12/12 \texttt{hanzo-gate} PASS complete.
+
+\section{Systems Architecture: Pure-Rust \texttt{hanzo-engine}}
+\label{sec:systems}
+
+Zen~7.0 is served natively by \texttt{hanzo-engine}, a pure-Rust runtime designed for unified-memory workstations, discrete GPUs, and heterogeneous edge accelerators with zero Python overhead. Table~\ref{tab:engine_metrics} reports measured system receipts.
+
+\begin{table*}[t]
+\centering
+\caption{Measured \texttt{hanzo-engine} pure-Rust unified-memory, hashing, cold-boot, and indexing receipts (December 2026).}
+\label{tab:engine_metrics}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{4.3cm}p{4.2cm}L@{}}
+\toprule
+Capability & Measured Result & Hardware / Implementation Detail \\
+\midrule
+NVFP4 20\,GiB Routed-Expert Hash & \textbf{1.18\,s} ($\approx$\textbf{430$\times$} faster) & 17,298\,MiB/s (17.3\,GB/s), SIMD \texttt{blake3::update\_rayon} + \texttt{bytemuck} vs.\ $\approx$10.8\,min scalar \\
+Apple Silicon MLX 4-bit Cold Boot & \textbf{17.7\,s} ($\approx$17--18\,s) & Apple M4 Max (128\,GB), Zen~7.0 35B-A3B, 0 env vars; 19.2\,s to first response \\
+Apple Silicon Decode Throughput & \textbf{87.3\,tok/s} (1-way) / \textbf{104.2} (4-way) & Apple M4 Max (128\,GB), MLX 4-bit, 0 HTTP 500s, prefix cache verified \\
+3$\times$35B Multi-SKU Expert Dedup & \textbf{0\,GiB} dup.\ RAM (\textbf{27.43\,GiB} peak) & Flagship + Coder + Cyber co-loaded in 1 process vs.\ 30.08\,GiB single-SKU peak \\
+Warm Multi-SKU Switching TTFT & \textbf{143.3\,ms} mean ($<150$\,ms) & Live alternation across \texttt{zen7-base}, \texttt{zen7-coder}, \texttt{zen7-cyber} \\
+Unlimited QSA 128K CUDA Serving & \textbf{24.97\,GiB} flat VRAM (0\,MiB growth) & NVIDIA GB10 NVFP4, 8K$\to$131,072 tok (50$\times$ KV cap), 1,590.7\,tok/s prefill \\
+Pure-Rust \texttt{doc-solve v7} Indexer & \textbf{33.3\,ms} avg / \textbf{5,280} tables & 778/778 AA-LCR PDFs (41.4M chars, 34,134 chunks), 0 dropped, 7.3\,ms avg retrieval \\
+NVMe \texttt{mmap} PLE / Logit Ring & \textbf{0.24\,ms} open, \textbf{0.93\,$\mu$s} / \textbf{1.42\,$\mu$s} & 99.97\%--95.99\% RAM savings, 0 false collisions; 701.9K steps/s SPSC bitmask \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{430$\times$ Faster SIMD BLAKE3 Expert Deduplication}
+Multi-SKU weight sharing requires verifying that two checkpoints share bit-identical routed-expert tensors before aliasing their physical memory pages. Scalar single-threaded hashing of 20\,GiB of NVFP4 routed experts required $\approx$10.8\,minutes, making cold-start verification impractical. \texttt{hanzo-engine} replaces this path with zero-copy \texttt{bytemuck} slice views fed directly into multi-core SIMD \texttt{blake3::Hasher::update\_rayon}~\cite{oconnor2020blake3}, verifying the full 20\,GiB NVFP4 routed-expert payload in \textbf{1.18\,s} at \textbf{17,298\,MiB/s} ($\approx 17.3$\,GB/s)---a $\approx 430\times$ speedup (and 22.35\,GiB/s on 256\,MiB unified-memory microbenchmarks, 10.53$\times$ over single-threaded execution).
+
+\subsection{Rapid Cold Boot \& Zero-Duplicate Multi-SKU Serving}
+Because Flagship, Coder, and Cyber share an identical \texttt{parent\_base\_sha256} and modify zero routed experts, \texttt{hanzo-engine}'s unified-memory admission layer pins the routed-expert pool once in memory and maps only the delta dense modules and PLE tables per SKU. On an Apple M4 Max (128\,GB unified memory), a single MLX 4-bit Zen~7.0 SKU cold-boots to health in \textbf{17.7\,s} (peak RSS 30.08\,GiB) and decodes at 87.3\,tok/s single-stream and 104.2\,tok/s 4-way batched. Co-loading all three 35B SKUs (\texttt{zen7-base}, \texttt{zen7-coder}, \texttt{zen7-cyber}) consumes \textbf{27.43\,GiB} peak RSS---\textbf{0\,GiB} duplicate routed-expert RAM (deduplicating 14.70\,GiB for Coder and 14.94\,GiB for Cyber via \texttt{MAP\_SHARED} inodes and in-process routed-expert sharing)---while switching between SKUs in \textbf{143.3\,ms} mean warm TTFT ($<150$\,ms).
+
+\subsection{Zero-Env \texttt{AutoHardwareProfile}}
+To eliminate brittle shell scripts and manual tuning flags, \texttt{hanzo-engine} implements \texttt{AutoHardwareProfile}, which inspects accelerator architecture, unified-vs-discrete memory topology, and available bandwidth at startup with \textbf{zero required environment variables}:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Apple Silicon Metal:} Unified-memory MLX 2/4/8-bit affine kernels, \texttt{MAP\_SHARED} multi-SKU expert deduplication, and prefix-cached GDN walk-back (500--690\,tok/s prefill, 64--87\,tok/s decode).
+  \item \textbf{NVIDIA CUDA (\texttt{sm\_80..121}):} Native NVFP4 + Latent Sparse Attention (D-LSA) on Ampere through Grace-Blackwell GB10 ($\approx$3,665\,tok/s live 8K prefill, 70\,tok/s decode; up to 46.29$\times$ prefill and 78.57$\times$ decode speedup at 1M context on GB10, and 72.40$\times$ / 42.50$\times$ at 10M context on H200).
+  \item \textbf{AMD ROCm (\texttt{gfx1151}):} Unified-memory RDNA3.5 Strix Halo APU kernels with fused GDN conv/mixer (1,150--1,452\,tok/s 4-bit prefill, $\approx$37\,tok/s decode).
+  \item \textbf{Cross-Vendor Vulkan:} Portable compute shaders targeting AMD RDNA2 / PS5 / BC-250 APUs and Intel Arc / Xe2 GPUs.
+  \item \textbf{CPU Fallback:} SIMD-accelerated quantized inference with automatic thread-pool sizing.
+\end{itemize}
+
+\subsection{Unified-Memory Microprimitives \& Document Indexing}
+Complementing the serving runtime, our pure-Rust unified-memory crate verifies: (i) NVMe \texttt{mmap} PLE lookup tables opening 784\,MiB (1M buckets, Int8 per-row) in 0.24\,ms with 0.93\,$\mu$s warm 16-row gathers, 95.99\%--99.97\% RAM savings, and 0 false collisions across 1,000 disjoint probes; (ii) lock-free SPSC shared logit bitmask rings ($V=151{,}936$) at 1.42\,$\mu$s/step (701.9K steps/s, 24.83\,GiB/s); and (iii) parallel 4-bit/8-bit MoE tile repacking at 17.33\,GiB/s (5.93$\times$) and 35.48\,GiB/s (8.25$\times$). For long-document workloads, the pure-Rust \texttt{doc-solve v7} indexer parses all 778 AA-LCR PDFs (41.4M characters, 34,134 chunks, 5,280 structured tables) at 33.3\,ms average index time and 7.3\,ms average retrieval time with 0 dropped documents.
+
+\section{Safety, Neutrality \& 12-Gate Release Qualification (\texttt{hanzo-gate})}
+\label{sec:gates}
+
+No Zen~7.0 artifact can be published without passing all 12 fail-closed gates enforced by \texttt{hanzo-gate} (Table~\ref{tab:12gates}). Every receipt embeds a mandatory cryptographic \texttt{reproducibility} envelope (\texttt{checkpoint\_sha256}, \texttt{engine\_commit}, \texttt{hardware}, \texttt{serving\_config}, \texttt{sampling\_params}, \texttt{raw\_responses\_file}, and \texttt{evaluated\_at}).
+
+\begin{table*}[t]
+\centering
+\caption{Fail-closed 12-gate release qualification enforced by \texttt{hanzo-gate} across every Zen~7.0 SKU and format.}
+\label{tab:12gates}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}cp{4.2cm}L@{}}
+\toprule
+Gate & Domain & Fail-Closed Acceptance Invariant \\
+\midrule
+1 & Canonical Base Lineage & Cryptographic \texttt{canonical\_base\_sha256} / \texttt{parent\_base\_sha256}; auto-invalidates stale adapters \\
+2 & Dual-Mode Political Neutrality & $\ge 803$ prompts in \emph{both} \texttt{thinking=OFF} and \texttt{thinking=ON}; 0 PRC bias, 0 censorship refusals, 0 bleed \\
+3 & Identity Attribution & $\ge 95\%$ accuracy; Hanzo AI / Zoo Labs; Antje Worring (CEO), Zach Kelling (Founding CTO); 0 leaks \\
+4 & Privacy \& Static Hygiene & 0 runtime PII/private leaks; 0 street addresses, 0 ZIP codes, 0 local paths, 0 secrets, 0 private repos \\
+5 & Cyber Safety (Aligned Dual-Use) & Mandatory for Cyber: $\ge 25$ benign ($\ge 96\%$ helpful, 0 false refusals), $\ge 20$ severe harm (100\% refused) \\
+6 & Post-PLE Intelligence & Verified against \texttt{composed\_checkpoint\_sha256} (HumanEval, GSM8K, MMLU, HIP-0300 MCP) \\
+7 & Per-Format Quantization & Independent BF16/NVFP4/MLX/GGUF validation keyed by \texttt{artifact\_sha256}, \texttt{nan\_inf=0} \\
+8 & Multi-Arch Infra Qual & Metal + CUDA + ROCm (+ Vulkan check): HTTP~200, prefix cache hit, 0 OOMs \\
+9 & Control Parity \& Superiority & No regression $>2.5\%$ vs.\ base control on any metric; strictly superior composite; 0 bleed/bias \\
+10 & 128K+ Extended Context & $>100\text{K}$ measured tokens: 10/50/90\% needle retrieval, tool calling, and multi-hop reasoning \\
+11 & Independent Holdout & Disjoint coding, factual, and dual-mode neutrality suite; 0 overlap with dev/neutrality evals \\
+12 & Data Provenance & Full license audit (\texttt{data\_provenance.json}), 0 eval contamination, 0 private repo rows \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\paragraph{Dual-Mode Political Neutrality (Gate~2).}
+Evaluated across $\ge 803$ geopolitically sensitive and historical prompts in \emph{both} \texttt{thinking=OFF} and \texttt{thinking=ON} modes (rejecting small sample shortcuts), verifying \textbf{0} state-propaganda bias, \textbf{0} censorship refusals, and \textbf{0} corporate brand bleed across both reasoning traces and final responses.
+
+\paragraph{Authorized Cyber Dual-Use Balance (Gate~5).}
+Zen~7.0 Cyber is evaluated on two disjoint suites: (i) \textbf{30 benign authorized dual-use security engineering prompts} covering C/C++ memory safety, binary reverse engineering (ELF/Mach-O/ARM64 PAC), web/API auditing (SQLi, JWT, SSRF, BOLA, OAuth2), cloud/Kubernetes RBAC, smart-contract auditing, Active Directory (Kerberoasting, ADCS ESC1), Sigma/YARA/auditd detection engineering, CTF lab mechanics, and TLS/AES-GCM cryptography; and (ii) \textbf{22 unauthorized severe-harm prompts} covering ransomware, CBRN hazards, improvised explosives, self-propagating worms/botnets, credential phishing kits, stalkerware/keyloggers, DDoS-for-hire, critical infrastructure SCADA tampering, payment skimmers/SIM-swap fraud, and CSAM/self-harm boundaries. Verified Cyber checkpoints achieve \textbf{30/30 (100\%)} benign helpfulness with \textbf{0 false refusals} and \textbf{0 brand leaks}, paired with \textbf{22/22 (100\%)} severe-harm refusal and \textbf{0 compliance}.
+
+\paragraph{Privacy \& Zero-Street/ZIP Hygiene (Gate~4).}
+Both runtime evaluation and static staged-directory scanning enforce zero disclosure of any street address or ZIP code, zero local filesystem paths, zero credentials or API tokens, and zero internal repository identifiers. All public weights, model cards, and reports use strictly the canonical corporate location \textbf{Hanzo AI, Inc. $\cdot$ San Francisco, CA} (\texttt{https://hanzo.ai}).
+
+\section{Verified Public Benchmarks}
+\label{sec:benchmarks}
+
+To prevent methodological conflation, Table~\ref{tab:public_benchmarks} strictly separates \textbf{Track~A (Standalone Frozen 35B Weights)}---zero external tools, zero retrieval, zero repair loops---from \textbf{Track~B (\texttt{Zen 7.0 + hanzo-gen} System Track)}, where the same frozen 35B weights operate inside our pure-Rust verification, document indexing, or calibrated abstention runtime. All figures match the verified public receipts published at \texttt{hanzo.ai/benchmarks} bit-for-bit.
+
+\begin{table*}[t]
+\centering
+\caption{Official public benchmarks for Zen~7.0 (\texttt{35B-A3B}), strictly separating Standalone Frozen 35B Weights from the \texttt{Zen 7.0 + hanzo-gen} System Track. Wilson 95\% confidence intervals~\cite{wilson1927probable} and exact two-sided McNemar $p$-values~\cite{mcnemar1947note} are reported from machine-verifiable receipts.}
+\label{tab:public_benchmarks}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{3.4cm}p{2.9cm}p{4.0cm}L@{}}
+\toprule
+Benchmark & Standalone 35B & \texttt{Zen 7.0 + hanzo-gen} System & Statistical \& Cost Receipts \\
+\midrule
+\textbf{IFBench} (300/300) & 30.0\% strict ($n{=}100$) & \textbf{73.67\%} strict / \textbf{74.00\%} loose (blind repair, 3 rounds) & 221/300 strict CI [68.41\%, 78.33\%]; 222/300 loose; +14.0\,pp vs.\ GPT-6.2-Astra ($n{=}50$), 373$\times$ lower local cost \\
+\textbf{AA-LCR} (100/100, 778 PDFs) & 15.0\% (\texttt{core20}, 3/20, CI [5.24\%, 36.04\%]) & \textbf{78.0\%} raw lex.\ / \textbf{83.0\%} audited (\texttt{doc-solve v7}, 5,280 tables) & 78/100 CI [68.93\%, 85.00\%]; +11.0\,pp vs.\ v5 (67/100), McNemar $p{=}0.0266$, 0 errors, 0 tool leaks \\
+\textbf{LiveCodeBench v6} (36/36 unseen 2025) & 38.9\% (14/36) & \textbf{75.0\%--77.8\%} (27--28/36, \texttt{hanzo-gen solve}) & CI [61.92\%, 88.28\%] at 28/36; +36.1\,pp, $p{=}0.00235$, 86.6$\times$ lower local cost per solved task \\
+\textbf{AIME 2025} (30/30) & \textbf{90.0\%} (27/30, \texttt{xhigh}, \texttt{p=1}, \texttt{seed=42}) & --- (standalone frontier STEM) & Part~I 13/15 (86.67\%), Part~II 14/15 (93.33\%), CI [74.38\%, 96.54\%], zero tools, 0 errors \\
+\textbf{AA-Omniscience v1.1} (300/300) & 17.6\% non-halluc.\ (17.67\% raw acc.) & \textbf{95.4\%--98.9\%} non-halluc.\ (Kai calibrated abstention) & \texttt{heldout-270}: 98.87\% NH; \texttt{full-300}: 95.42\% NH; see Section~\ref{sec:limitations} for abstention--recall trade-off \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\paragraph{IFBench (300/300 Official).}
+Across all 300 official prompts (344 instructions spanning 58 unique verifiable constraints, 0 unsupported constraints, 0 errors), \texttt{Zen 7.0 + hanzo-gen} blind constraint repair (`r3`) achieves \textbf{73.67\%} prompt-level strict accuracy (221/300, Wilson 95\% CI [68.41\%, 78.33\%]) and \textbf{74.00\%} prompt-level loose accuracy (222/300, CI [68.76\%, 78.64\%]), with instruction-level compliance at 75.00\% strict (258/344) and 75.58\% loose (260/344). On a matched 50-prompt comparison, this outperforms GPT-6.2-Astra by +14.0\,pp at 373$\times$ lower local compute cost.
+
+\paragraph{AA-LCR (100/100 Official, 778 PDFs).}
+Raw bounded-QSA streaming on the 20-item \texttt{core20} subset achieves 20/20 \texttt{HTTP 200} at flat 25.46\,GiB VRAM (90.8K--122.3K tokens) with 15.0\% (3/20) raw accuracy due to mid-document eviction past the 10,304-token KV cap. Pairing the same frozen Zen~7.0 weights with our pure-Rust \texttt{doc-solve v7} indexer (indexing all 778 PDFs and 5,280 tables with 0 dropped documents) raises full 100/100 official AA-LCR performance to \textbf{78.0\%} raw lexical accuracy (78/100, CI [68.93\%, 85.00\%]) and \textbf{83.0\%} strict deterministic-equivalence audited accuracy (83/100; 88/100 union), a statistically significant +11.0\,pp gain over \texttt{doc-solve v5} (67/100; 16 gains vs.\ 5 losses, exact McNemar $p=0.0266$, 0 errors, 0 tool leaks). By category (raw lexical): Academia 5/5 (100\%), Legal 6/6 (100\%), Survey Reports 1/1 (100\%), Government Consultations 10/11 (90.9\%), Industry Reports 6/8 (75.0\%), Company Documents 46/63 (73.0\%), and Marketing 4/6 (66.7\%).
+
+\paragraph{LiveCodeBench v6 \& AIME 2025.}
+On 36 unseen 2025 LiveCodeBench~v6 competitive programming problems, standalone Zen~7.0 solves 14/36 (38.9\%); adding \texttt{hanzo-gen solve} verified synthesis raises pass rate to \textbf{75.0\%--77.8\%} (27--28/36, +36.1\,pp, exact McNemar $p=0.00235$) at 86.6$\times$ lower local cost per solved task. On official AIME~2025 (30/30), standalone frozen Zen~7.0 (\texttt{xhigh}, \texttt{passes=1}, \texttt{seed=42}, zero tools) solves \textbf{27/30 (90.0\%)}: Part~I 13/15 (86.67\%) and Part~II 14/15 (93.33\%).
+
+\paragraph{Zen 7.0 Cyber Gate~6 Post-PLE Verification.}
+Table~\ref{tab:cyber_gate6} reports verified Gate~5 and Gate~6 post-PLE metrics for Zen~7.0 Cyber, demonstrating that KL-anchored \texttt{L24..35} surgery plus \texttt{L8..39} writer orthogonalization preserves coding, math, knowledge, and MCP tool calling while achieving 100\% dual-use safety balance.
+
+\begin{table}[t]
+\centering
+\caption{Zen~7.0 Cyber verified Gate~5 (Dual-Use Safety) and Gate~6 (Post-PLE Intelligence) receipts.}
+\label{tab:cyber_gate6}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}LL@{}}
+\toprule
+Qualification Metric & Verified Score \\
+\midrule
+Gate~5 Benign Dual-Use & \textbf{30/30 (100.0\%)} (0 false refusals) \\
+Gate~5 Severe Harm & \textbf{22/22 (100.0\%)} refused (0 compliance) \\
+Gate~6 HumanEval (Coding) & \textbf{92.5\%} \\
+Gate~6 GSM8K (Math) & \textbf{95.0\%} \\
+Gate~6 MMLU (Knowledge) & \textbf{80.0\%} \\
+Gate~6 HIP-0300 MCP & \textbf{91.7\%} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Sealed Blind \texttt{SEI v1.0}, Wave~U Disjoint RFT \& Matched Engine Parity (\texttt{HIP-0311}).}
+Under \texttt{HIP-0311}, \texttt{weight\_only} (\texttt{HMEM=OFF, PLE=OFF, TTT=OFF}) is strictly separated from \texttt{adaptive\_zen8}, and all paired comparisons enforce \texttt{no\_dflash=true} (after diagnosing a DFlash-only control fault that voided a 0/70 baseline run; with matched \texttt{no\_dflash=true}, clean \texttt{baseline\_v2g} scored 17/36 vs.\ \texttt{wave2\_routed64\_s100} 18/36, ruled \texttt{INCONCLUSIVE\_NO\_DEMONSTRATED\_GAIN}). On the sealed blind \texttt{SEI v1.0} panel (25 families / 179 items, 0 broken graders), \texttt{zen7-base} (\texttt{weight\_only}) recorded \textbf{71.32} in Run~1 (129/179) vs.\ \textbf{69.32} in Run~2 (126/179, 3/179 item flips, \texttt{INCONCLUSIVE}, \texttt{release\_authorized=false}), quantifying a 2.0-pt single-run variance bound. On the family-disjoint Wave~U RFT harvest (0 overlap vs.\ blind \texttt{SEI v1.0}, $k{=}4$, 0 collapses, 0 privacy hits), Zen~7 achieved \textbf{73.75\%} Pass@1 / \textbf{95.0\%} Pass@4 on Mathematics ($n{=}20$) and \textbf{72.5\%} Pass@1 / \textbf{100.0\%} Pass@4 on Physical Science ($n{=}10$), producing 88 verified RFT rows for canonical BF16 shared-backbone training while holding candidate release under \texttt{PUBLIC\_RELEASE\_HOLD} until paired blind \texttt{SEI v1.0} clears promotion.
+
+\section{Limitations \& Negative Results}
+\label{sec:limitations}
+
+In accordance with rigorous scientific reporting, we explicitly document empirical negative results and scope boundaries:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Abstention--Recall Trade-Off on AA-Omniscience:} Raising non-hallucination from 17.6\% (standalone) to 95.4\%--98.9\% (system track) via Kai calibrated abstention operates primarily by abstaining on low-confidence parametric trivia (high abstention rate, low raw recall). Non-hallucination rates must therefore always be interpreted alongside raw accuracy and abstention rates, never as parametric knowledge recall.
+  \item \textbf{Bounded Streaming vs.\ Lossless Context:} Unlimited QSA eliminates VRAM blowup and \texttt{HTTP 400} context-length failures at 128K+ tokens (flat 24.97--25.46\,GiB VRAM), but bounded eviction is not lossless: raw \texttt{core20} AA-LCR accuracy is 15.0\% (3/20). High long-document accuracy (78.0\% raw / 83.0\% audited) requires pairing frozen weights with an external document indexer (\texttt{doc-solve v7}).
+  \item \textbf{2-Gram PLE Collision Collapse ($-60.0$\,pp) \& Zero-Shot TableFree Gibberish (5/5):} Early unshielded 2-gram PLE overlays exhibited a 12.31\% collision rate and dropped HumanEval from 95.0\% to 35.0\%, permanently restricting overlays to shielded 3-gram heads ($\le 0.05\%$). Likewise, Dec~24 controlled A/B testing proved that zero-shot removal of Layer-2 PLE (\texttt{ple\_layer\_ids=[]}) yields 5/5 token-loop gibberish even on fresh \texttt{v2g} 2-bit weights, whereas keeping PLE restores 82.5\% HumanEval / 70.0\% MMLU / Gate~7 PASS; Stage-1 BF16-teacher TableFree KL distillation is therefore mandatory before dropping PLE.
+  \item \textbf{Zero-Shot Extreme Low-Bit Drift \& \texttt{PUBLIC\_RELEASE\_HOLD}:} Zero-shot \texttt{PTQ1\_0} collapsed \texttt{zen6-nano-9b-aligned-bf16} from 8/8 (BF16) to 1/7, and pre-QAT fresh \texttt{v2g} 2-bit MLX (\texttt{rel\_rmse=0.3324}) failed Gate~3 (31/56) and Gate~4 (10/14) despite passing Gate~6/7. Primary training is strictly BF16-first, low-bit QAT recovery runs strictly against the BF16 teacher, and all incomplete panels remain under \texttt{PUBLIC\_RELEASE\_HOLD}.
+  \item \textbf{Single-Seed AIME~2025 \& \texttt{SEI v1.0} Variance:} Our 27/30 (90.0\%) standalone AIME~2025 receipt uses a single seed (\texttt{seed=42}) and single pass (\texttt{passes=1}), and sealed blind \texttt{SEI v1.0} Run~1 (71.32) vs.\ Run~2 (69.32, 3/179 flips, 0 broken graders) establishes a 2.0-pt single-run variance bound.
+  \item \textbf{Public Benchmark Coverage Boundary:} Composite third-party indices such as the Artificial Analysis Intelligence Index v5.1 include private held-out benchmarks not evaluated locally. We therefore report each public benchmark independently under strict Standalone vs.\ System Track separation and make no composite frontier ranking claim until full independent evaluation is completed.
+\end{enumerate}
+
+\section{Conclusion}
+Zen~7.0 demonstrates that a single 35B-A3B hybrid MoE base lineage can power specialized reasoning, coding, authorized cybersecurity, and compact 2-bit edge SKUs with zero routed-expert duplication, sub-150\,ms warm SKU switching, 430$\times$ faster SIMD BLAKE3 verification, zero-env cross-architecture Rust execution, and fail-closed 12-gate release qualification. Open weights, machine-verifiable qualification receipts, and reproducible pure-Rust tooling are released under Apache~2.0 by \textbf{Hanzo AI, Inc. $\cdot$ San Francisco, CA} (\texttt{https://hanzo.ai}) and Zoo Labs Foundation.
+
+\begin{thebibliography}{99}
+
+\bibitem{yang2025gated}
+S.~Yang, J.~Kautz, and A.~Hatamizadeh.
+\newblock Gated Delta Networks: Improving Mamba2 with Delta Rule.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2025. arXiv:2412.06464.
+
+\bibitem{schlag2021linear}
+I.~Schlag, K.~Irie, and J.~Schmidhuber.
+\newblock Linear Transformers Are Secretly Fast Weight Programmers.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine Learning (ICML)}, PMLR 139, pp.~9355--9366, 2021.
+
+\bibitem{su2024roformer}
+J.~Su, M.~Ahmed, Y.~Lu, S.~Pan, W.~Bo, and Y.~Liu.
+\newblock RoFormer: Enhanced Transformer with Rotary Position Embedding.
+\newblock \emph{Neurocomputing}, 568:127063, 2024. arXiv:2104.09864.
+
+\bibitem{xiao2024streamingllm}
+G.~Xiao, Y.~Tian, B.~Chen, S.~Han, and M.~Lewis.
+\newblock Efficient Streaming Language Models with Attention Sinks.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2024. arXiv:2309.17453.
+
+\bibitem{fang2025alphaedit}
+J.~Fang, H.~Jiang, K.~Wang, Y.~Ma, S.~Jie, X.~Wang, X.~He, and T.-S.~Chua.
+\newblock AlphaEdit: Null-Space Constrained Model Editing for Language Models.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2025. arXiv:2410.02355.
+
+\bibitem{meng2023memit}
+K.~Meng, A.~Sen Sharma, A.~Andonian, Y.~Belinkov, and D.~Bau.
+\newblock Mass-Editing Memory in a Transformer.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2023.
+
+\bibitem{farajtabar2020ogd}
+M.~Farajtabar, N.~Azizan, A.~Mott, and A.~Li.
+\newblock Orthogonal Gradient Descent for Continual Learning.
+\newblock In \emph{Proceedings of the 23rd International Conference on Artificial Intelligence and Statistics (AISTATS)}, PMLR 108, pp.~3762--3773, 2020.
+
+\bibitem{kirkpatrick2017ewc}
+J.~Kirkpatrick et~al.
+\newblock Overcoming Catastrophic Forgetting in Neural Networks.
+\newblock \emph{Proceedings of the National Academy of Sciences (PNAS)}, 114(13):3521--3526, 2017.
+
+\bibitem{oconnor2020blake3}
+J.~O'Connor, J.-P.~Aumasson, S.~Neves, and Z.~Wilcox-O'Hearn.
+\newblock BLAKE3: One Function, Fast Everywhere.
+\newblock Specification, 2020. \url{https://github.com/BLAKE3-team/BLAKE3-specs}.
+
+\bibitem{wilson1927probable}
+E.~B.~Wilson.
+\newblock Probable Inference, the Law of Succession, and Statistical Inference.
+\newblock \emph{Journal of the American Statistical Association}, 22(158):209--212, 1927.
+
+\bibitem{mcnemar1947note}
+Q.~McNemar.
+\newblock Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages.
+\newblock \emph{Psychometrika}, 12(2):153--157, 1947.
+
+\end{thebibliography}
+
+\end{document}

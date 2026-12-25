@@ -1,0 +1,212 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\sloppy
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Zen 2: Compact Specialization, MoDE v2 Edge Distillation, Multimodal Guardrails, and Early Alignment Findings},
+  pdfauthor={Antje Worring, Zach Kelling, Hanzo AI Research}
+}
+
+\title{\textbf{Zen 2: Compact Specialization, MoDE v2 Edge Distillation, Multimodal Guardrails, and Early Alignment Findings}}
+
+\author{
+  Antje Worring\thanks{CEO, Hanzo AI, Inc. Contact: \texttt{research@hanzo.ai}.} \quad
+  Zach Kelling\thanks{Founding CTO, Hanzo AI, Inc.} \quad
+  Hanzo AI Research \& Zoo Labs Foundation \\
+  \textit{Hanzo AI, Inc. $\cdot$ San Francisco, CA} \\
+  \texttt{https://hanzo.ai} \quad \texttt{https://zoo.ngo} \quad \texttt{research@hanzo.ai}
+}
+
+\date{November 2025}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present \textbf{Zen 2}, the second generation of the Zen open-weight model family from \textbf{Hanzo AI, Inc.} and the \textbf{Zoo Labs Foundation}. Building atop the Zen~1 pre-norm GQA + RoPE decoder architecture, Zen~2 standardizes the open-weight family on permissive \textbf{Apache-2.0} licensing and expands from text-only checkpoints into a specialized multi-capability suite: \texttt{Zen2-Nano 0.6B} (distilled edge coding, $\approx$250\,MB INT4 footprint), \texttt{Zen2-Omni 7B} (multimodal foundation), \texttt{Zen2-VL 72B} (vision-language reasoning), \texttt{Zen2-Embedding 7B} (contrastive dense retrieval), and \texttt{Zen2-Guard 8B} (dedicated content-safety moderation). On standalone comparative evaluations, \texttt{Zen2-Nano 0.6B} improves HumanEval by \textbf{+11.5\,pp} over \texttt{Zen1-Nano} (22.6\% $\to$ \textbf{34.1\%}), while specialist models establish strong multimodal and safety baselines: \texttt{Zen2-VL 72B} reaches \textbf{67.8\%} MMMU, \textbf{88.9\%} MMBench, \textbf{92.1\%} DocVQA, and \textbf{65.4\%} MathVista; \texttt{Zen2-Embedding 7B} achieves \textbf{70.1} MTEB-56 and \textbf{54.1} BEIR; and \texttt{Zen2-Guard 8B} reaches \textbf{98.4\%} ToxiGen and \textbf{91.7\%} WildGuard. We also analyze early post-training neutrality findings on 7B text weights showing that standard SFT fails to eliminate deep residual bias directions---motivating future research on subspace-projected alignment.
+\end{abstract}
+
+\section{Introduction}
+Zen~1 established that a single pre-norm GQA + RoPE architecture scales from 0.6B to 480B parameters, yet production deployments immediately exposed four capabilities that an unspecialized text decoder cannot serve efficiently alone: (i)~sub-300\,MB edge coding models, (ii)~high-resolution document and chart vision-language reasoning, (iii)~high-recall dense semantic retrieval embeddings, and (iv)~low-latency safety moderation decoupled from generative decoding.
+
+\textbf{Zen 2} addresses these requirements through \textbf{compact specialization} on top of an Apache-2.0 GQA backbone (MoDE~v2). Simultaneously, evaluating Zen~2's 7B text checkpoint reveals a fundamental alignment limitation: surface instruction tuning leaves deep pretrained geopolitical refusal circuits intact, motivating subspace-projected alignment methods in future work.
+
+\section{Advancements Over Zen 1}
+\label{sec:advancements}
+Zen~2 introduces five concrete advancements over Zen~1:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Unified Apache-2.0 Open-Weight Spine:} Transitions the core family to permissive Apache-2.0 licensing across text, vision, retrieval, and moderation checkpoints.
+  \item \textbf{MoDE v2 Edge Distillation (\texttt{Zen2-Nano 0.6B}):} Replaces standalone 0.6B pretraining with temperature-scaled teacher logit distillation, lifting HumanEval by \textbf{+11.5\,pp} (22.6\% $\to$ \textbf{34.1\%}) inside a $\approx$250\,MB INT4 footprint.
+  \item \textbf{Vision-Language Tower (\texttt{Zen2-VL 72B}):} Couples a Vision Transformer encoder and cross-modal projector with a 72B GQA language backbone, reaching \textbf{92.1\%} DocVQA, \textbf{88.9\%} MMBench, and \textbf{67.8\%} MMMU.
+  \item \textbf{Contrastive Semantic Retrieval (\texttt{Zen2-Embedding 7B}):} Introduces symmetric InfoNCE representation learning for RAG pipelines (\textbf{70.1} MTEB-56, \textbf{54.1} BEIR).
+  \item \textbf{Decoupled Safety Classification (\texttt{Zen2-Guard 8B}):} Isolates prompt/response moderation into a dedicated classifier reaching \textbf{98.4\%} ToxiGen and \textbf{91.7\%} WildGuard without degrading generative fluency.
+\end{enumerate}
+
+\section{Zen 2 Specialist Architecture}
+\label{sec:arch}
+
+Figure~\ref{fig:zen2_arch} illustrates how Zen~2 specializes a shared Apache-2.0 GQA spine across edge, vision-language, retrieval, and moderation heads.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.36cm and 0.25cm,
+  root/.style={rectangle, draw=blue!60!black, fill=blue!7, rounded corners=2pt, align=center, font=\scriptsize, minimum width=6.6cm, minimum height=0.58cm},
+  leaf/.style={rectangle, draw=teal!60!black, fill=teal!6, rounded corners=2pt, align=center, font=\scriptsize, minimum width=3.15cm, minimum height=0.78cm},
+  arrow/.style={-{Stealth[length=2mm]}, thick, draw=black!75}
+]
+  \node[root] (base) {\textbf{Zen 2 Unified Apache-2.0 GQA Backbone (MoDE v2)}\\[-1pt]\tiny Shared Pre-Norm RMSNorm + SwiGLU + GQA + Extended-Base RoPE};
+  \node[leaf, below left=0.5cm and -1.65cm of base] (nano) {\textbf{Zen2-Nano (0.6B)}\\[-1pt]Distilled Edge Decoder\\[-1pt]\tiny $\approx$250\,MB INT4 $\cdot$ 34.1\% HE};
+  \node[leaf, below right=0.5cm and -1.65cm of base] (vl) {\textbf{Zen2-VL (72B) / Omni (7B)}\\[-1pt]ViT + Cross-Modal Projector\\[-1pt]\tiny 92.1\% DocVQA $\cdot$ 67.8\% MMMU};
+  \node[leaf, below=0.38cm of nano] (emb) {\textbf{Zen2-Embedding (7B)}\\[-1pt]InfoNCE Contrastive Pooling\\[-1pt]\tiny 70.1 MTEB-56 $\cdot$ 54.1 BEIR};
+  \node[leaf, below=0.38cm of vl] (guard) {\textbf{Zen2-Guard (8B)}\\[-1pt]Multi-Policy Safety Head\\[-1pt]\tiny 98.4\% ToxiGen $\cdot$ 91.7\% WildGuard};
+
+  \draw[arrow] (base.south) -- ++(0,-0.2) -| (nano.north);
+  \draw[arrow] (base.south) -- ++(0,-0.2) -| (vl.north);
+  \draw[arrow] (nano.south) -- (emb.north);
+  \draw[arrow] (vl.south) -- (guard.north);
+\end{tikzpicture}%
+}
+\caption{Zen~2 specialist topology fanning a shared Apache-2.0 GQA backbone into edge distillation, vision-language reasoning, contrastive embeddings, and decoupled safety classification.}
+\label{fig:zen2_arch}
+\end{figure}
+
+\subsection{MoDE v2 Edge Knowledge Distillation}
+To lift code generation accuracy inside a 0.6B dense parameter budget (\texttt{Zen2-Nano}), training minimizes a convex blend of cross-entropy and temperature-scaled forward KL divergence~\cite{hinton2015distilling} against a larger Zen MoDE teacher $p_{\text{teach}}$:
+\begin{equation}
+  \mathcal{L}_{\text{distill}} = (1 - \lambda)\,\mathcal{L}_{\text{CE}}(y, p_s) + \lambda \tau^2\, D_{\mathrm{KL}}\!\left(p_{\text{teach}}^{(\tau)} \,\|\, p_s^{(\tau)}\right).
+\end{equation}
+Soft teacher targets preserve probability mass over syntactically valid code continuations, accounting for the $+11.5$\,pp HumanEval gain over Zen~1's 0.6B baseline.
+
+\subsection{Contrastive Embeddings and Decoupled Moderation}
+\texttt{Zen2-Embedding 7B} optimizes symmetric InfoNCE~\cite{oord2018cpc} with in-batch and hard negatives:
+\begin{align}
+  \mathcal{L}_{\text{InfoNCE}} &= -\log \frac{s(q, d^+)}{s(q, d^+) + \sum_{j=1}^{N} s(q, d_j^-)}, \\
+  s(q, d) &= \exp\!\left(\frac{\mathrm{sim}(q, d)}{\tau}\right).
+\end{align}
+Separately, \texttt{Zen2-Guard 8B} classifies prompt and completion risk across toxicity, prompt injection, and severe-harm taxonomies so policy boundaries evolve independently of base language weights.
+
+\section{Training Regimes \& Early Neutrality Findings}
+\label{sec:neutrality}
+
+Evaluating Zen~2's early 7B text model surfaced two technical findings that directly influenced subsequent training pipelines:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Limits of Surface SFT for Neutrality:} Standard instruction tuning left latent geopolitical censorship reflexes active in mid-to-late residual layers (failing sensitive historical/political neutrality probes at 18/20), demonstrating that durable neutrality requires explicit orthogonal gradient projection rather than SFT alone.
+  \item \textbf{Distillation Distribution Balance:} Concentrating teacher rollouts on code and short reasoning lifted \texttt{Zen2-Nano} HumanEval ($+11.5$\,pp) and MBPP (40.5\%) while slightly reducing broad arithmetic/knowledge retention relative to \texttt{Zen1-Nano}, showing that sub-billion distillation requires balanced multi-domain sampling.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Zen~2 architectural trade-offs across specialist towers.}
+\label{tab:zen2_tradeoffs}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}lLL@{}}
+\toprule
+Design Axis & Zen 2 Implementation & Empirical Takeaway \\
+\midrule
+Edge Coding (0.6B) & MoDE v2 logit distillation & $+11.5$\,pp HE; needs broader math mix \\
+Vision-Language & 72B GQA + ViT projector & Strong DocVQA (92.1\%), separate from audio \\
+Dense Retrieval & 7B InfoNCE pooling & 70.1 MTEB-56; fixed output dim \\
+Safety Guard & Standalone 8B classifier & 98.4\% ToxiGen; decoupled latency \\
+Multi-Tower Serving & 4 independent memory pools & Motivates unified multimodal backbones \& shared-parameter serving \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Empirical Results}
+\label{sec:benchmarks}
+
+Table~\ref{tab:zen2_bench} reports standalone (weight-only) Zen~2 benchmark scores alongside exact deltas against matched Zen~1 tiers.
+
+\begin{table*}[t]
+\centering
+\caption{Zen~2 standalone (weight-only) benchmarks and direct advancements over Zen~1.}
+\label{tab:zen2_bench}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}llccL@{}}
+\toprule
+Zen 2 Specialist SKU & Benchmark Suite & Zen 2 Score & $\Delta$ vs.\ Zen 1 & Experimental Notes \\
+\midrule
+\textbf{Zen2-Nano (0.6B)} & HumanEval & \textbf{34.1\%} & \textbf{+11.5\,pp} & vs.\ Zen1-Nano 22.6\% ($\approx$250\,MB INT4 class) \\
+\textbf{Zen2-Nano (0.6B)} & GSM8K / MMLU / MATH & 44.6\% / 43.7\% / 15.7\% & $-17.4$ / $-8.0$\,pp & ARC-C 59.3\%, MBPP 40.5\%, LCB (legacy) 18.7\% \\
+\textbf{Zen2-VL (72B)} & MMMU / MMBench & \textbf{67.8\%} / \textbf{88.9\%} & New modality & Vision-language reasoning baseline \\
+\textbf{Zen2-VL (72B)} & DocVQA / MathVista & \textbf{92.1\%} / \textbf{65.4\%} & New modality & Document OCR \& visual math \\
+\textbf{Zen2-Embedding (7B)} & MTEB-56 / BEIR & \textbf{70.1} / \textbf{54.1} & New modality & Dense semantic retrieval \\
+\textbf{Zen2-Guard (8B)} & ToxiGen / WildGuard & \textbf{98.4\%} / \textbf{91.7\%} & New modality & Dedicated safety moderation \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Limitations \& Future Work}
+\label{sec:limitations}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Unbalanced Edge Distillation:} \texttt{Zen2-Nano 0.6B} gains $+11.5$\,pp on HumanEval while losing ground on GSM8K and MMLU, pointing toward balanced multi-domain distillation budgets for sub-billion models.
+  \item \textbf{Absent Audio \& Streaming Video:} Vision, retrieval, and moderation run as separate towers without native ASR, TTS, or temporal video attention---gaps to address via unified streaming multimodal architectures and dedicated speech/media checkpoints.
+  \item \textbf{Surface-SFT Neutrality Ceiling:} Residual bias in 7B text weights demonstrates that durable neutrality requires subspace-projected alignment rather than standard SFT alone.
+\end{enumerate}
+
+\section{Conclusion}
+Zen~2 moves the Zen open-weight lineage onto Apache-2.0 and establishes production specialist baselines across edge coding (\texttt{34.1\%} HumanEval in $\approx$250\,MB), document vision (\texttt{92.1\%} DocVQA), semantic retrieval (\texttt{70.1} MTEB-56), and safety classification (\texttt{98.4\%} ToxiGen), forming a modular foundation for future unified multimodal and long-context scaling.
+
+\begin{thebibliography}{99}
+
+\bibitem{hinton2015distilling}
+G.~Hinton, O.~Vinyals, and J.~Dean.
+\newblock Distilling the Knowledge in a Neural Network.
+\newblock \emph{arXiv preprint arXiv:1503.02531}, 2015.
+
+\bibitem{oord2018cpc}
+A.~van~den~Oord, Y.~Li, and O.~Vinyals.
+\newblock Representation Learning with Contrastive Predictive Coding.
+\newblock \emph{arXiv preprint arXiv:1807.03748}, 2018.
+
+\bibitem{ainslie2023gqa}
+J.~Ainslie, J.~Lee-Thorp, M.~de~Jong, Y.~Zemlyanskiy, F.~Lebr{\'o}n, and S.~Sanghai.
+\newblock GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints.
+\newblock In \emph{Proceedings of EMNLP}, pp.~4895--4901, 2023.
+
+\bibitem{su2024roformer}
+J.~Su, M.~Ahmed, Y.~Lu, S.~Pan, W.~Bo, and Y.~Liu.
+\newblock RoFormer: Enhanced Transformer with Rotary Position Embedding.
+\newblock \emph{Neurocomputing}, 568:127063, 2024.
+
+\bibitem{dosovitskiy2021vit}
+A.~Dosovitskiy et~al.
+\newblock An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2021.
+
+\bibitem{muennighoff2023mteb}
+N.~Muennighoff, N.~Tazi, L.~Magne, and N.~Reimers.
+\newblock MTEB: Massive Text Embedding Benchmark.
+\newblock In \emph{Proceedings of EACL}, pp.~2014--2037, 2023.
+
+\bibitem{han2024wildguard}
+S.~Han et~al.
+\newblock WildGuard: Open One-Stop Moderation Tools for Safety Risks, Jailbreaks, and Refusals of LLMs.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2024.
+
+\bibitem{hartvigsen2022toxigen}
+T.~Hartvigsen, S.~Gabriel, H.~Palangi, M.~Sap, D.~Ray, and E.~Kamar.
+\newblock ToxiGen: A Large-Scale Machine-Generated Dataset for Adversarial and Implicit Hate Speech Detection.
+\newblock In \emph{Proceedings of ACL}, pp.~3309--3326, 2022.
+
+\end{thebibliography}
+
+\end{document}

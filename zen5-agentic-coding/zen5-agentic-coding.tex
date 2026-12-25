@@ -1,0 +1,205 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\sloppy
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Zen 5: Ultra-Sparse Agentic Coding, MoE++ Zero-Compute Routing, Asymmetric Single-Node Quantization, and BF16-First Training},
+  pdfauthor={Antje Worring, Zach Kelling, Hanzo AI Research}
+}
+
+\title{\textbf{Zen 5: Ultra-Sparse Agentic Coding, MoE++ Zero-Compute Routing, Asymmetric Single-Node Quantization, and BF16-First Training}}
+
+\author{
+  Antje Worring\thanks{CEO, Hanzo AI, Inc. Contact: \texttt{research@hanzo.ai}.} \quad
+  Zach Kelling\thanks{Founding CTO, Hanzo AI, Inc.} \quad
+  Hanzo AI Research \& Zoo Labs Foundation \\
+  \textit{Hanzo AI, Inc. $\cdot$ San Francisco, CA} \\
+  \texttt{https://hanzo.ai} \quad \texttt{https://zoo.ngo} \quad \texttt{research@hanzo.ai}
+}
+
+\date{May 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present \textbf{Zen 5}, the fifth generation of the Zen open-weight language model family from \textbf{Hanzo AI, Inc.} and the \textbf{Zoo Labs Foundation}. Responding directly to Zen~4's multi-GPU hardware floor and nine-SKU fragmentation, Zen~5 consolidates around \textbf{ultra-sparse Mixture-of-Experts routing} paired with hybrid linear/full attention: \texttt{Zen5-Flash 4B} ($<100$\,ms TTFT edge), \texttt{Zen5 Default 35B-A3B} (establishing a compact 3B-active MoE envelope for local workstations), \texttt{Zen5-Coder 80B-A3B}, \texttt{Zen5-Mini 230B-A10B} (agentic SWE specialist), and \texttt{Zen5-Pro 284B-A37B} (compressed via asymmetric \texttt{IQ2\_XXS-imatrix} GGUF to \textbf{81\,GB}, fitting a single 128\,GB unified-memory workstation or 80\,GB H100). Architecturally, Zen~5 introduces \textbf{MoE++ zero-computation experts} and \textbf{ReMoE ReLU routing} atop a heterogeneous cross-architecture MoDE pool ($\approx 3.1\text{T}$ total parameters, 394M trainable router parameters) spanning active tiers from T0 (0.8B) to T4 (100B+). On agentic evaluations, \texttt{Zen5-Mini 230B-A10B} advances SWE-bench Verified by \textbf{+9.0\,pp} over \texttt{Zen4-Coder-Pro} (71.2\% $\to$ \textbf{80.2\%}) and reaches \textbf{76.3\%} on BrowseComp while activating only 10B parameters per token. Zen~5's post-training experiments also established a key methodological principle: primary capability and alignment updates must execute on canonical 16-bit BF16 weights before fresh quantization rather than adapting directly atop quantized checkpoints.
+\end{abstract}
+
+\section{Introduction}
+Zen~4 demonstrated that 72B--1T sparse models could surpass 70\% SWE-bench Verified and 84\% AIME~2025, yet exposed two bottlenecks for autonomous software engineering: (i)~multi-turn agentic loops execute dozens of edit-compile-test steps per issue, making 18B--96B active-parameter decode costly on local workstations, and (ii)~maintaining nine divergent Zen~4 SKUs diluted kernel and quantization engineering.
+
+\textbf{Zen 5} re-architected the family around \textbf{agentic software engineering at minimal active FLOPs}. By introducing the \texttt{35B-A3B} active-parameter envelope, MoE++ zero-computation experts, ReMoE ReLU sparsity, and \texttt{IQ2\_XXS-imatrix} asymmetric routed-MoE quantization, Zen~5 brought frontier repository-level coding (\textbf{80.2\%} SWE-bench Verified) and web-grounded agentic browsing (\textbf{76.3\%} BrowseComp) into single-node budgets.
+
+\section{Advancements Over Zen 4}
+\label{sec:advancements}
+Zen~5 delivers five structural advancements over Zen~4:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Ultra-Sparse Active Compute (\texttt{35B-A3B} \& \texttt{230B-A10B}):} Cuts active parameter ratio from 25\% (\texttt{Zen4-Coder-Pro 72B-A18B}) to \textbf{4.3\%} (\texttt{Zen5-Mini 230B-A10B}) and \textbf{8.6\%} (\texttt{Zen5 35B-A3B}), while lifting SWE-bench Verified by \textbf{+9.0\,pp} (71.2\% $\to$ \textbf{80.2\%}).
+  \item \textbf{Hybrid Linear + Full Attention Pool:} Moves beyond Zen~4's discrete HHA anchor selection by combining Lightning/Gated Linear Attention recurrence with periodic full-attention layers for smoother long-context scaling.
+  \item \textbf{MoE++ Zero-Computation Experts \& ReMoE ReLU Routing:} Routes trivial syntactic tokens (punctuation, boilerplate imports, whitespace) through zero-FLOP copy/constant experts~\cite{jin2024moepp} and replaces rigid top-$k$ softmax with differentiable ReLU gating~\cite{wang2025remoe}.
+  \item \textbf{Single-Node Asymmetric MoE Quantization:} Compresses \texttt{Zen5-Pro 284B-A37B} to an \textbf{81\,GB} \texttt{IQ2\_XXS-imatrix} GGUF (preserving dense attention/norms at higher precision while quantizing routed MoE weights aggressively), fitting a single 128\,GB Apple Silicon / DGX Spark / H100 node.
+  \item \textbf{Execution-Verified Agentic Tool Loops:} Integrates multi-turn shell, git, filesystem, and browser verification loops (\textbf{76.3\%} BrowseComp) for closed-loop software engineering.
+\end{enumerate}
+
+\section{Zen 5 Architecture: MoE++ \& Execution-Verified Agent Loops}
+\label{sec:arch}
+
+Figure~\ref{fig:zen5_arch} illustrates Zen~5's dynamic ReMoE / MoE++ routing topology coupled with execution-verified software engineering loops. Table~\ref{tab:zen5_tiers} summarizes the Zen~5 family specifications and verified agentic benchmarks.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.34cm and 0.24cm,
+  box/.style={rectangle, draw=blue!60!black, fill=blue!7, rounded corners=2pt, align=center, font=\scriptsize, minimum width=6.6cm, minimum height=0.58cm},
+  sub/.style={rectangle, draw=teal!65!black, fill=teal!6, rounded corners=2pt, align=center, font=\scriptsize, minimum width=2.05cm, minimum height=0.82cm},
+  loopb/.style={rectangle, draw=orange!70!black, fill=orange!7, rounded corners=2pt, align=center, font=\scriptsize, minimum width=6.6cm, minimum height=0.58cm},
+  arrow/.style={-{Stealth[length=2mm]}, thick, draw=black!75}
+]
+  \node[box] (in) {\textbf{Hybrid Linear + Full Attention Trunk (32K--1M Context)}\\[-1pt]\tiny Active Tiers: \texttt{4B} Flash $\cdot$ \texttt{35B-A3B} Default $\cdot$ \texttt{80B-A3B} Coder $\cdot$ \texttt{230B-A10B} Mini $\cdot$ \texttt{284B-A37B} Pro};
+  \node[box, below=0.32cm of in] (rtr) {\textbf{ReMoE ReLU Router + MoE++ Zero-Compute Gating}\\[-1pt]\tiny $g_i(h) = \mathrm{ReLU}(W_r h + b_r)_i$ ($\approx 394\text{M}$ trainable router across $\sim 3.1\text{T}$ pool)};
+
+  \node[sub, below left=0.45cm and -2.1cm of rtr] (zero) {\textbf{Zero-FLOP}\\[-1pt]Copy / Const.\\[-1pt]\tiny Trivial tokens};
+  \node[sub, below=0.45cm of rtr] (exp) {\textbf{Routed Experts}\\[-1pt]\texttt{3B--37B} Active\\[-1pt]\tiny Code / Math / Web};
+  \node[sub, below right=0.45cm and -2.1cm of rtr] (quant) {\textbf{Asym. Quant}\\[-1pt]\texttt{IQ2\_XXS-imatrix}\\[-1pt]\tiny 284B $\to$ 81\,GB};
+
+  \node[loopb, below=1.55cm of rtr] (agent) {\textbf{Execution-Verified Agentic Tool Loop (Shell / Git / Browser / Tests)}\\[-1pt]\tiny \texttt{Zen5-Mini 230B-A10B}: \textbf{80.2\%} SWE-bench Verified $\cdot$ \textbf{76.3\%} BrowseComp};
+
+  \draw[arrow] (in) -- (rtr);
+  \draw[arrow] (rtr.south) -- ++(0,-0.18) -| (zero.north);
+  \draw[arrow] (rtr) -- (exp);
+  \draw[arrow] (rtr.south) -- ++(0,-0.18) -| (quant.north);
+  \draw[arrow] (zero.south) -- ++(0,-0.18) -| (agent.north);
+  \draw[arrow] (exp.south) -- (agent.north);
+  \draw[arrow] (quant.south) -- ++(0,-0.18) -| (agent.north);
+\end{tikzpicture}%
+}
+\caption{Zen~5 ultra-sparse MoE++ and ReMoE routing architecture integrated with execution-verified software engineering and browsing loops.}
+\label{fig:zen5_arch}
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\caption{Zen~5 multi-tier architecture, active compute, context, memory footprint, and standalone benchmarks.}
+\label{tab:zen5_tiers}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}lcccLL@{}}
+\toprule
+Zen 5 SKU & Total / Active & Context & Footprint / Latency & Verified Benchmarks & Primary Workload \\
+\midrule
+\textbf{Zen5-Flash} & 4B / 4B dense & 32K & $<100$\,ms TTFT & --- & Edge triage \& fast completion \\
+\textbf{Zen5 Default} & 35B / 3B MoE & 256K & Apache-2.0 blueprint & --- & Everyday local coding \& agents \\
+\textbf{Zen5-Coder} & 80B / 3B MoE & 256K & 148.41\,GiB GGUF & --- & Multi-file repository engineering \\
+\textbf{Zen5-Mini} & 230B / 10B MoE & 192K & 128.84\,GiB GGUF & \textbf{SWE-Bench V: 80.2\%}; \textbf{BrowseComp: 76.3\%} & Autonomous SWE \& web research \\
+\textbf{Zen5-Pro} & 284B / 37B MoE & 1M & \textbf{81\,GB} \texttt{IQ2\_XXS-imatrix} & --- & Single-node 1M architecture synthesis \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{ReMoE ReLU Routing and MoE++ Zero-Compute Experts}
+Standard top-$k$ softmax routing invokes fixed expert compute regardless of token complexity. Zen~5 combines ReLU-activated dynamic sparsity with an $L_1$ sparsity regularizer~\cite{wang2025remoe} and zero-computation experts $\mathcal{E}_0$ (zero, copy, and constant projections)~\cite{jin2024moepp}:
+\begin{align}
+  g_i(h_t) &= \mathrm{ReLU}\!\left((W_r h_t)_i + b_i\right), \\
+  y_t &= \sum_{i \in \mathcal{E}_{\text{FFN}}} g_i(h_t)\,\mathrm{FFN}_i(h_t) + \sum_{j \in \mathcal{E}_0} g_j(h_t)\, \phi_j(h_t), \\
+  \mathcal{L}_{\text{route}} &= \mathcal{L}_{\text{task}} + \lambda_1 \frac{1}{T}\sum_{t=1}^T \sum_{i \in \mathcal{E}_{\text{FFN}}} g_i(h_t).
+\end{align}
+Syntactically predictable tokens route mass onto $\mathcal{E}_0$, reducing average active FLOPs while allocating greater dynamic expert capacity to algorithmic synthesis and multi-file refactoring tokens.
+
+\subsection{Asymmetric Importance-Matrix MoE Quantization}
+Compressing \texttt{Zen5-Pro 284B-A37B} into a single 128\,GB unified-memory workstation or 80\,GB GPU preserves dense attention projections, router gates, embeddings, and norms at high precision while applying importance-weighted low-bit quantization (\texttt{IQ2\_XXS-imatrix}) to routed experts:
+\begin{equation}
+  \min_{\hat{W}_e} \sum_{x \in \mathcal{D}_{\text{cal}}} \left\| \left(W_e - \hat{W}_e\right) x \right\|_2^2 \approx \mathrm{tr}\!\left((W_e - \hat{W}_e)\, H_{\text{cal}}\, (W_e - \hat{W}_e)^\top\right),
+\end{equation}
+where $H_{\text{cal}} = \mathbb{E}[x x^\top]$ is the activation covariance over calibration trajectories. This asymmetric strategy reduces \texttt{Zen5-Pro} to \textbf{81\,GB}, demonstrating that preserving dense projections at higher precision unlocks single-node deployment of ultra-sparse MoE checkpoints.
+
+\section{Heterogeneous MoDE Compute Ladder \& Tool Loop}
+\label{sec:mode_ladder}
+Zen~5 also specified a cross-architecture MoDE routing pool totaling approximately \textbf{3.1\,T parameters} orchestrated by a \textbf{394\,M-parameter router} across five active compute tiers (Table~\ref{tab:zen5_mode_tiers}).
+
+\begin{table}[t]
+\centering
+\caption{Zen~5 heterogeneous MoDE compute ladder (T0--T4).}
+\label{tab:zen5_mode_tiers}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}lcL@{}}
+\toprule
+Tier & Active Params & Primary Workload \& Latency Role \\
+\midrule
+\textbf{T0 (Edge)} & 0.8B--4B & Fast syntax completion, triage, $<100$\,ms TTFT (\texttt{Zen5-Flash}) \\
+\textbf{T1 (Default)} & 3B (\texttt{35B-A3B}) & Everyday local coding, 256K context \\
+\textbf{T2 (Coder)} & 3B (\texttt{80B-A3B}) & Deep codebase refactoring, 256K multi-file diffs \\
+\textbf{T3 (Agentic)} & 10B (\texttt{230B-A10B}) & Multi-turn SWE tickets (\textbf{80.2\%} SWE-V) \& browsing (\textbf{76.3\%}) \\
+\textbf{T4 (Frontier)} & 37B--100B+ & Long-horizon 1M architecture synthesis (\texttt{Zen5-Pro 284B}, 81\,GB) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Inside autonomous engineering loops, \texttt{Zen5-Mini 230B-A10B} interacts with a deterministic sandbox through edit, shell-test, git-diff, and browser primitives. Post-training reinforces closed-loop error localization---reading compiler diagnostics and failing test traces to converge on minimal passing patches inside reproducible verification harnesses.
+
+\section{Training Methodology: BF16-First Alignment Principle}
+\label{sec:bf16}
+Post-training experiments across Zen~5 checkpoints surfaced a critical empirical finding for quantized model deployment: adapting primary capability or alignment weights directly atop 4-bit quantized checkpoints fits updates to format-specific quantization noise, causing behavioral regressions when re-exported to BF16, NVFP4, or GGUF. This result establishes our \textbf{16-bit BF16-first training principle} for quantized model releases: primary training runs strictly on canonical 16-bit BF16 weights, and every serving format is quantized fresh from BF16 (reserving quantized training strictly for BF16-teacher QAT recovery on extreme low-bit formats).
+
+\section{Limitations \& Future Work}
+\label{sec:limitations}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Partial Core Benchmark Coverage:} While \texttt{Zen5-Mini 230B-A10B} achieves verified 80.2\% SWE-bench Verified and 76.3\% BrowseComp, uniform standalone HumanEval, GSM8K, and MMLU sweeps remain to be completed across all five Zen~5 SKUs.
+  \item \textbf{Uniform Hybrid Recurrence \& Multi-Million Context:} Standardizing every layer stack onto a uniform linear-recurrent + full-attention ratio with sparse KV indexing and native speculative drafting represents a promising path to multi-million-token context at higher decode speeds.
+  \item \textbf{Extreme Low-Bit QAT Recovery:} Extending asymmetric 2-bit MoE compression down to dense edge models (\texttt{0.8B--9B}) exposes sharp zero-shot low-bit collapse, motivating systematic BF16-teacher QAT recovery below 4 bits.
+\end{enumerate}
+
+\section{Conclusion}
+Zen~5 establishes the ultra-sparse agentic paradigm---proving that 10B-active routing reaches \textbf{80.2\%} SWE-bench Verified and \textbf{76.3\%} BrowseComp, pioneering the \texttt{35B-A3B} active envelope and 81\,GB single-node asymmetric MoE compression, and crystallizing the 16-bit BF16-first training principle for future open-weight releases.
+
+\begin{thebibliography}{99}
+
+\bibitem{jin2024moepp}
+P.~Jin et~al.
+\newblock MoE++: Accelerating Mixture-of-Experts Methods with Zero-Computation Experts.
+\newblock \emph{arXiv preprint arXiv:2410.07348}, 2024.
+
+\bibitem{wang2025remoe}
+Z.~Wang et~al.
+\newblock ReMoE: Fully Differentiable Mixture-of-Experts with ReLU Routing.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2025.
+
+\bibitem{jimenez2024swebench}
+C.~E.~Jimenez et~al.
+\newblock SWE-bench: Can Language Models Resolve Real-World GitHub Issues?
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2024.
+
+\bibitem{wei2025browsecomp}
+J.~Wei et~al.
+\newblock BrowseComp: A Simple Yet Challenging Benchmark for Browsing Agents.
+\newblock \emph{arXiv preprint arXiv:2504.12516}, 2025.
+
+\bibitem{frantar2023gptq}
+E.~Frantar, S.~Ashkboos, T.~Hoefler, and D.~Alistarh.
+\newblock GPTQ: Accurate Post-Training Quantization for Generative Pre-Trained Transformers.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2023.
+
+\bibitem{yang2025gated}
+S.~Yang, J.~Kautz, and A.~Hatamizadeh.
+\newblock Gated Delta Networks: Improving Mamba2 with Delta Rule.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2025.
+
+\end{thebibliography}
+
+\end{document}

@@ -23,6 +23,7 @@
 | **2025-12-15** | Zoo 3.0 Launch | GPU-native L1 graduation -- Quasar 3.0 substrate, Zoo DEX (V2/V3 native, V4 = Lux DEX precompile), Zoo AI Desktop, zoo-bot, Zoo Bridge, F-Chain FHE + Z-Chain ZKP privacy, NFT migration program; activation 2025-12-25 |
 | **2025-10-31** | Zoo 3.0 Full Post-Quantum Stack | Full PQ era -- every signature, every commitment, every proof in Corona + ML-DSA-65 + BLS schemes. Triple-cert inheritance from Lux Quasar 3.0 (LP-020). DAO migration, Bridge re-keying, NFT Liquidity PQ, zLLM PQ commitments. Spec freeze 2025-10-31 (founder's anniversary) |
 | **2026-02-14** | Zoo 4.0 Launch (renamed from 3.0 Launch directory) | GPU-native sovereign L1 -- graduation from Lux L2 application to sovereign L1 with own validator set, Quasar 4.0 cert finality, GPU-Residency Invariant. Spec freeze 2026-01-15. Activation alongside Lux Quasar 4.0 |
+| **2026-12-24** | Zen 1 → Zen 8 Chronological Technical Report Series (8 Papers) | Complete open-weight architecture progression co-developed by Zoo Labs Foundation and Hanzo AI, spanning dense GQA (`Zen 1`), compact specialization (`Zen 2`), streaming multimodal omni (`Zen 3`), HHA 1M context & RLVR (`Zen 4`), ultra-sparse MoE++ (`Zen 5`), 3:1 Gated DeltaNet + 10M D-LSA + STE ternary QAT (`Zen 6`), `35B-A3B` trust-region specialist surgery + pure-Rust serving (`Zen 7`), and Titans TTT-MLP upcycling + NVMe-`mmap` `HPLE` (`Zen 8` Research Preview). Mirrored across [papers.zoo.ngo](https://papers.zoo.ngo), [papers.zenlm.org](https://papers.zenlm.org), and [papers.hanzo.ai](https://papers.hanzo.ai) |
 
 **Key fact**: Zoo's October 2021 whitepaper describes a GUI-based conversational AI interface backed by large language models with blockchain-persistent memory. OpenAI's ChatGPT launched November 30, 2022. That is a 13-month gap. The Experience Ledger's content-addressable semantic memory predates both mainstream vector databases (2023) and ChatGPT's conversation memory feature (February 2024).
 
@@ -53,6 +54,19 @@
 |-------|------|-------------------|
 | Zoo Conservation × Education | `zoo-conservation-mission/zoo-conservation-mission.tex` | §5 Sustainability, §6 Non-Profits, §7 Foundation |
 | Zoo Cute AI Assistant, AR App, and Metaverse Companion | `zoo-ar-metaverse/zoo-ar-metaverse.tex` | §21 Cute AI, §22 AR App, §23 Metaverse |
+
+### Zen 1 → Zen 8 Chronological Technical Report Series (Co-Developed with Hanzo AI)
+
+| # | Generation | Paper | PDF | Path |
+| :---: | :--- | :--- | :---: | :--- |
+| **01** | **Zen 1** | Open-Weight Dense and Sparse MoDE Foundation Models Across Six Scaling Tiers | [PDF](pdfs/zen1-foundation.pdf) | `zen1-foundation/zen1-foundation.tex` |
+| **02** | **Zen 2** | Compact Specialization, MoDE v2 Edge Distillation, Multimodal Guardrails, and Early Alignment Findings | [PDF](pdfs/zen2-specialization.pdf) | `zen2-specialization/zen2-specialization.tex` |
+| **03** | **Zen 3** | Unified Multimodal Omni, Speech (ASR/TTS), High-Resolution Vision, and 128K Long-Context Scaling | [PDF](pdfs/zen3-multimodal-omni.pdf) | `zen3-multimodal-omni/zen3-multimodal-omni.tex` |
+| **04** | **Zen 4** | Frontier Reasoning, Hierarchical Hybrid Attention to 1M Context, and Sparse Trillion-Parameter Scaling | [PDF](pdfs/zen4-frontier-reasoning.pdf) | `zen4-frontier-reasoning/zen4-frontier-reasoning.tex` |
+| **05** | **Zen 5** | Ultra-Sparse Agentic Coding, MoE++ Zero-Compute Routing, Asymmetric Single-Node Quantization, and BF16-First Training | [PDF](pdfs/zen5-agentic-coding.pdf) | `zen5-agentic-coding/zen5-agentic-coding.tex` |
+| **06** | **Zen 6** | Hybrid 3:1 Gated DeltaNet Linear Attention, Hierarchical Latent Sparse Attention to 10M Context, DFlash2 Drafting, and STE Ternary QAT | [PDF](pdfs/zen6-hybrid-gdn-ternary.pdf) | `zen6-hybrid-gdn-ternary/zen6-hybrid-gdn-ternary.tex` |
+| **07** | **Zen 7** | Zen 7.0: Hybrid Sparse MoE Architecture, Trust-Region Specialist Surgery, Unified-Memory Rust Execution, and 12-Gate Release Qualification | [PDF](pdfs/zen7-technical-report.pdf) | `zen7-technical-report/zen7-technical-report.tex` |
+| **08** | **Zen 8** | Zen 8: Architecture-Native Titans TTT-MLP Upcycling with Query-Conditioned Gating and Kai-Gated QSA Eviction Absorption Across Metal, ROCm, and CUDA | [PDF](pdfs/zen8-adaptive-intelligence.pdf) | `zen8-adaptive-intelligence/zen8-adaptive-intelligence.tex` |
 
 ### AI Research
 
@@ -193,7 +207,7 @@
 
 ---
 
-**Total**: 81 papers
+**Total**: 89 papers
 
 ---
 

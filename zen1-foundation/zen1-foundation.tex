@@ -1,0 +1,263 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\sloppy
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Zen 1: Open-Weight Dense and Sparse MoDE Foundation Models Across Six Scaling Tiers},
+  pdfauthor={Antje Worring, Zach Kelling, Hanzo AI Research}
+}
+
+\title{\textbf{Zen 1: Open-Weight Dense and Sparse MoDE Foundation Models Across Six Scaling Tiers}}
+
+\author{
+  Antje Worring\thanks{CEO, Hanzo AI, Inc. Contact: \texttt{research@hanzo.ai}.} \quad
+  Zach Kelling\thanks{Founding CTO, Hanzo AI, Inc.} \quad
+  Hanzo AI Research \& Zoo Labs Foundation \\
+  \textit{Hanzo AI, Inc. $\cdot$ San Francisco, CA} \\
+  \texttt{https://hanzo.ai} \quad \texttt{https://zoo.ngo} \quad \texttt{research@hanzo.ai}
+}
+
+\date{September 2025}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present \textbf{Zen 1}, the inaugural generation of the Zen open-weight language model family developed jointly by \textbf{Hanzo AI, Inc.} and the \textbf{Zoo Labs Foundation}. Designed to establish a unified open-weight foundation spanning edge devices through multi-GPU clusters, Zen~1 covers six scaling tiers from compact dense checkpoints (\texttt{Zen-Nano 0.6B}, \texttt{Zen-Eco 4B}, \texttt{Zen-Base 7.2B}, and \texttt{Zen-Code 14.4B}) to sparse Mixture-of-Domain-Experts (MoDE) architectures (\texttt{Zen-Next 80B-A3B} and \texttt{Zen-Max 480B-A48B}). Across every dense and sparse tier, Zen~1 standardizes pre-norm RMSNorm transformer blocks, SwiGLU feed-forward projections, Grouped-Query Attention (GQA), and extended-base Rotary Position Embeddings (RoPE, $\theta \in [10^6, 2\times 10^6]$) supporting contexts from 32K up to 200K tokens. On standalone evaluations, \texttt{Zen-Base 7.2B} reaches \textbf{71.2\%} HumanEval, \textbf{78.9\%} GSM8K, and \textbf{72.3\%} MMLU at 87\,tok/s (BF16) and 156\,tok/s (INT4 GPTQ, 4.6\,GB); \texttt{Zen-Next 80B-A3B} reaches \textbf{84.6\%} HumanEval, \textbf{92.1\%} GSM8K, and \textbf{87.3\%} MMLU while activating only 3B parameters per token; and \texttt{Zen-Max 480B-A48B} achieves \textbf{92.7\%} MMLU, \textbf{96.2\%} GSM8K, \textbf{78.2\%} GPQA Diamond, and \textbf{66.7\%} pass@1 on AIME~2024 (\textbf{91.3\%} HumanEval on \texttt{Zen-Coder 480B}). We detail Zen~1's architecture, training pipeline, quantization scaling, and open engineering limitations.
+\end{abstract}
+
+\section{Introduction}
+High-capability reasoning and software engineering models originally emerged behind opaque, centrally metered endpoints, leaving developers and researchers unable to inspect weights, control inference latency, or run reproducible workflows locally. \textbf{Zen 1} inaugurates the Zen LM research program (\texttt{https://zenlm.org}) between \textbf{Hanzo AI, Inc.} and the \textbf{Zoo Labs Foundation} to deliver a full-spectrum open-weight family sharing one decoder grammar from 300\,MB mobile footprints (\texttt{Zen-Nano 0.6B}) to 480B-parameter sparse clusters (\texttt{Zen-Max 480B-A48B}).
+
+\section{Foundational Design Objectives}
+\label{sec:motivation}
+Zen~1 was engineered around three structural principles:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{KV-Cache Compression via GQA:} Standard Multi-Head Attention scales KV memory linearly with query heads, saturating decode bandwidth. Zen~1 adopts Grouped-Query Attention (GQA)~\cite{ainslie2023gqa} across flagship tiers (32 query heads sharing 8 KV heads in \texttt{Zen-Base 7.2B}, cutting KV footprint $4\times$).
+  \item \textbf{Decoupling Capacity from Active FLOPs:} Dense scaling couples decode cost linearly to total parameters. Zen~1 introduces sparse Mixture-of-Experts (MoE) and Mixture-of-Domain-Experts (MoDE)~\cite{shazeer2017moe,fedus2022switch} at 80B (3B active) and 480B (48B active), scaling parametric knowledge independently of per-token compute.
+  \item \textbf{Unified Cross-Scale Decoder Grammar:} All six tiers share pre-norm RMSNorm, SwiGLU, GQA, and extended-base RoPE so downstream runtimes, quantizers, and evaluation pipelines operate uniformly across edge and datacenter hardware.
+\end{enumerate}
+
+\section{Zen 1 Architecture}
+\label{sec:arch}
+
+Figure~\ref{fig:zen1_arch} shows the canonical Zen~1 decoder block across dense and sparse tiers, and Table~\ref{tab:zen1_tiers} details the full six-tier specification.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.38cm and 0.45cm,
+  box/.style={rectangle, draw=blue!55!black, fill=blue!5, rounded corners=2pt, align=center, font=\scriptsize, minimum width=4.8cm, minimum height=0.52cm},
+  sbox/.style={rectangle, draw=teal!60!black, fill=teal!6, rounded corners=2pt, align=center, font=\scriptsize, minimum width=3.1cm, minimum height=0.72cm},
+  arrow/.style={-{Stealth[length=2mm]}, thick, draw=black!75}
+]
+  \node[box] (in) {Token Embeddings ($x_t \in \mathbb{R}^D$)};
+  \node[box, below=of in] (rms1) {Pre-Norm RMSNorm ($\epsilon = 10^{-6}$)};
+  \node[box, below=of rms1] (gqa) {Full GQA + RoPE ($\theta \in [10^6, 2\times 10^6]$)\\[-1pt]\tiny 32Q/8KV (\texttt{7.2B}) $\cdot$ Context 32K--200K};
+  \node[box, below=of gqa] (res1) {Residual Add + Pre-Norm RMSNorm};
+  \node[sbox, below left=0.45cm and -1.55cm of res1] (dense) {\textbf{Dense Tiers (0.6B--14.4B)}\\[-1pt]SwiGLU FFN\\[-1pt]\tiny \texttt{Nano / Eco / Base / Code}};
+  \node[sbox, below right=0.45cm and -1.55cm of res1] (moe) {\textbf{Sparse MoDE (80B / 480B)}\\[-1pt]Top-$k$ Router ($k{=}8$) + 2 Shared\\[-1pt]\tiny 128 Experts (\texttt{Zen-Max 480B})};
+  \node[box, below=1.48cm of res1] (out) {Residual Add $\to$ Final RMSNorm $\to$ LM Head};
+
+  \draw[arrow] (in) -- (rms1);
+  \draw[arrow] (rms1) -- (gqa);
+  \draw[arrow] (gqa) -- (res1);
+  \draw[arrow] (res1) -- (dense);
+  \draw[arrow] (res1) -- (moe);
+  \draw[arrow] (dense) -- (out);
+  \draw[arrow] (moe) -- (out);
+\end{tikzpicture}%
+}
+\caption{Zen~1 pre-norm decoder architecture. Dense tiers (\texttt{0.6B--14.4B}) and sparse MoDE tiers (\texttt{80B-A3B}, \texttt{480B-A48B}) share identical RMSNorm + Full GQA + RoPE attention blocks and diverge in the feed-forward sublayer.}
+\label{fig:zen1_arch}
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\caption{Zen~1 multi-tier architectural, context, memory footprint, and serving throughput specifications.}
+\label{tab:zen1_tiers}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}lcccLL@{}}
+\toprule
+Tier / SKU & Total / Active & Structure & Context & Footprint (BF16 / Quant) & Measured Throughput \\
+\midrule
+\textbf{Zen-Nano} & 0.6B / 0.6B & Dense GQA & 32K & 1.2\,GB / 300\,MB (4-bit) & 80--100\,tok/s \\
+\textbf{Zen-Eco} & 4.0B / 4.0B & Dense GQA & 32K & 8.0\,GB / 2.0\,GB & --- \\
+\textbf{Zen-Base} & 7.2B / 7.2B & 32L, $D{=}4096$, 32Q/8KV & 32K & 14.8\,GB BF16 / 4.6\,GB INT4 & 87\,tok/s (BF16), 156\,tok/s (INT4), 24--42\,ms TTFT \\
+\textbf{Zen-Code} & 14.4B / 14.4B & 40L Dense GQA & 64K & --- & --- \\
+\textbf{Zen-Omni} & 30B / 3B & Sparse MM-MoE & 64K & --- & --- \\
+\textbf{Zen-Next} & 80B / 3B & Sparse MoE & 128K & 1.5--6.0\,GB active footprint & 60--80\,tok/s \\
+\textbf{Zen-Max / Coder} & 480B / 48B & 96L (80 MoE, 128E top-8 + 2 sh.) & 200K & 17.5--70\,GB (Coder tiers) & 28\,tok/s (8$\times$A100 TP8, $b{=}1$) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Pre-Norm RMSNorm and SwiGLU Sublayers}
+Every Zen~1 block applies Root Mean Square Layer Normalization~\cite{zhang2019rmsnorm} before both attention and feed-forward projections:
+\begin{equation}
+  \mathrm{RMSNorm}(x) = \frac{x}{\sqrt{\frac{1}{D}\sum_{i=1}^{D} x_i^2 + \epsilon}} \odot g,
+\end{equation}
+improving BF16 gradient stability across 32-layer to 96-layer depths. Dense feed-forward sublayers use gated SwiGLU projections~\cite{shazeer2020glu}:
+\begin{equation}
+  \mathrm{FFN}_{\text{SwiGLU}}(h) = W_{\text{down}}\!\left(\mathrm{SiLU}(W_{\text{gate}} h) \odot W_{\text{up}} h\right).
+\end{equation}
+
+\subsection{Grouped-Query Attention and Extended-Base RoPE}
+Queries $Q \in \mathbb{R}^{T \times H_q \times d_h}$ share grouped key/value heads $K, V \in \mathbb{R}^{T \times H_{kv} \times d_h}$ with Rotary Position Embeddings~\cite{su2024roformer}:
+\begin{align}
+  \mathrm{RoPE}(x_m, m)_{2j:2j+1} &= R_{\Theta, m}^{(j)}\, x_{m, 2j:2j+1}, \\
+  \Theta_j &= \theta^{-2j/d_h}, \quad \theta \in [10^6, 2\times 10^6].
+\end{align}
+Increasing $\theta$ enabled context windows from 32K (\texttt{Zen-Base}) through 128K (\texttt{Zen-Next}) to 200K tokens (\texttt{Zen-Max}). Because every layer executes quadratic full attention ($\mathcal{O}(T^2)$ prefill, $\mathcal{O}(T L H_{kv} d_h)$ KV memory), KV capacity remains the primary long-context ceiling for future architectural work.
+
+\subsection{Sparse Mixture-of-Domain-Experts (MoDE)}
+In \texttt{Zen-Max 480B-A48B} (96 layers, 80 sparse MoE layers), each hidden state $h_t \in \mathbb{R}^D$ routes across $E{=}128$ routed experts via linear gate $W_r \in \mathbb{R}^{E \times D}$, selecting top-$k{=}8$ experts alongside $E_s{=}2$ always-active shared experts:
+\begin{align}
+  y_t &= \sum_{s=1}^{E_s} \mathrm{FFN}^{\text{sh}}_s(h_t)
+       + \sum_{i \in \mathcal{T}_k(h_t)} p_i(h_t)\,\mathrm{FFN}_i(h_t), \\
+  p_i(h_t) &= \frac{\exp((W_r h_t)_i)}{\sum_{j \in \mathcal{T}_k(h_t)} \exp((W_r h_t)_j)},
+\end{align}
+stabilized with auxiliary load-balancing loss~\cite{fedus2022switch} so shared experts capture cross-domain syntax while routed experts specialize across code, mathematics, and science.
+
+\section{Training, Quantization \& Serving Performance}
+\label{sec:training}
+
+Zen~1 established a three-stage post-training pipeline:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Supervised Instruction Tuning (SFT):} Curated instruction following, multi-turn dialogue, and repository-level coding trajectories.
+  \item \textbf{Direct Preference Optimization (DPO):} Pairwise preference alignment~\cite{rafailov2023dpo} tuning response conciseness, formatting accuracy, and instruction adherence.
+  \item \textbf{INT4 Post-Training Quantization:} GPTQ~\cite{frantar2023gptq} and 4-bit MLX exports compressing \texttt{Zen-Base 7.2B} from 14.8\,GB (BF16) to 4.6\,GB INT4, yielding a $1.79\times$ single-stream decode speedup (Table~\ref{tab:zen1_perf}).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Zen~1 serving efficiency and bandwidth scaling profile.}
+\label{tab:zen1_perf}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}lLL@{}}
+\toprule
+Metric / Regime & Measured Value & Architectural Implication \\
+\midrule
+Base 7.2B BF16 ($b{=}1$) & 87\,tok/s (14.8\,GB) & Memory-bandwidth bound \\
+Base 7.2B INT4 ($b{=}1$) & 156\,tok/s (4.6\,GB) & $1.79\times$ speedup via W4A16 \\
+Base 7.2B Batched ($b{=}32$) & 2,840--4,910\,tok/s & GQA 32Q/8KV ($4\times$ KV cut) \\
+Base 7.2B TTFT (1K) & 24--42\,ms & Single-GPU workstation class \\
+Next 80B-A3B ($b{=}1$) & 60--80\,tok/s & 3B active decouples FLOPs \\
+Max 480B-A48B (TP8) & 28\,tok/s (8$\times$A100) & Cluster-scale sparse frontier \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Empirical Results}
+\label{sec:benchmarks}
+
+Table~\ref{tab:zen1_bench} summarizes standalone (weight-only) benchmark results across the Zen~1 scaling ladder.
+
+\begin{table*}[t]
+\centering
+\caption{Zen~1 standalone (weight-only) benchmark results across dense and sparse MoDE tiers.}
+\label{tab:zen1_bench}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}lccccccL@{}}
+\toprule
+Zen 1 SKU & HumanEval & GSM8K & MMLU & GPQA Diam. & MATH & AIME 2024 & Additional Measured Results \\
+\midrule
+\textbf{Zen-Nano (0.6B)} & 22.6\% & 62.0\% & 51.7\% & --- & --- & --- & 300\,MB INT4 edge footprint \\
+\textbf{Zen-Eco (4B)} & 35.2\% & 74.8\% & 62.3\% & --- & --- & --- & 2--8\,GB workstation/edge tier \\
+\textbf{Zen-Base (7.2B)} & 71.2\% & 78.9\% & 72.3\% & --- & --- & --- & 87\,tok/s BF16 / 156\,tok/s INT4 \\
+\textbf{Zen-Code (14.4B)} & 87.2\% & --- & --- & --- & --- & --- & SWE-bench V: 28.4\%; LCB (3mo): 54.2\% \\
+\textbf{Zen-32B-Code} & --- & --- & --- & --- & --- & --- & SWE-bench Verified: 34.8\% \\
+\textbf{Zen-Next (80B-A3B)} & 84.6\% & 92.1\% & 87.3\% & --- & --- & --- & 3B active; 128K context; 60--80\,tok/s \\
+\textbf{Zen-Max (480B-A48B)} & 91.3\%* & \textbf{96.2\%} & \textbf{92.7\%} & \textbf{78.2\%} & \textbf{89.3\%} & \textbf{66.7\%} (p@1) & AIME24 p@32: 93.3\%; *91.3\% on Coder 480B \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\paragraph{Key Scaling Findings.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Sparse MoE Compute Advantage:} \texttt{Zen-Next 80B-A3B} outperformed dense \texttt{Zen-Base 7.2B} by $+13.4$\,pp on HumanEval (71.2\% $\to$ 84.6\%), $+13.2$\,pp on GSM8K (78.9\% $\to$ 92.1\%), and $+15.0$\,pp on MMLU (72.3\% $\to$ 87.3\%) while activating less than half the parameters per token (3B vs.\ 7.2B).
+  \item \textbf{Frontier Scale Unlock:} Scaling sparse MoDE routing to 480B total / 48B active (\texttt{Zen-Max}) reached 78.2\% GPQA Diamond, 89.3\% MATH, and 66.7\% pass@1 on AIME~2024 (93.3\% pass@32), validating sparse expert specialization at cluster scale.
+  \item \textbf{Sub-Billion Capacity Floor:} At 0.6B dense scale (\texttt{Zen-Nano}), HumanEval remained at 22.6\%, demonstrating that standalone small-model training leaves substantial room for teacher-to-edge distillation.
+\end{enumerate}
+
+\section{Limitations \& Future Work}
+\label{sec:limitations}
+
+Zen~1's empirical evaluation exposes four technical ceilings that define our immediate research agenda:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Single-Modality Scope:} Production applications require dedicated vision-language (\texttt{VL}), dense semantic retrieval (\texttt{Embedding}), and low-latency safety moderation (\texttt{Guard}) models beyond text-only checkpoints.
+  \item \textbf{Sub-Billion Distillation Deficit:} \texttt{Zen-Nano 0.6B} trails larger tiers sharply on code synthesis (22.6\% HumanEval), pointing toward teacher-to-edge logit distillation for compact models.
+  \item \textbf{Quadratic Full-Attention Memory Scaling:} Uniform full GQA across every layer constrains single-GPU long-context deployments, motivating sub-quadratic hybrid and recurrent attention mechanisms.
+  \item \textbf{Unified Cross-Scale Serving Runtime:} Operating 0.6B edge models alongside 480B sparse clusters across disparate third-party runtimes highlights the value of a single native serving engine spanning edge and cluster hardware.
+\end{enumerate}
+
+\section{Conclusion}
+Zen~1 establishes the unified pre-norm RMSNorm + SwiGLU + GQA + extended-base RoPE foundation of the Zen open-weight family across six scaling tiers (\texttt{0.6B} to \texttt{480B-A48B}), proving that 3B-active sparse MoE outperforms 7.2B dense checkpoints and laying an extensible baseline for multimodal specialization, edge distillation, and long-context scaling.
+
+\begin{thebibliography}{99}
+
+\bibitem{vaswani2017attention}
+A.~Vaswani, N.~Shazeer, N.~Parmar, J.~Uszkoreit, L.~Jones, A.~N.~Gomez, \L.~Kaiser, and I.~Polosukhin.
+\newblock Attention Is All You Need.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~30, 2017.
+
+\bibitem{ainslie2023gqa}
+J.~Ainslie, J.~Lee-Thorp, M.~de~Jong, Y.~Zemlyanskiy, F.~Lebr{\'o}n, and S.~Sanghai.
+\newblock GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints.
+\newblock In \emph{Proceedings of EMNLP}, pp.~4895--4901, 2023.
+
+\bibitem{su2024roformer}
+J.~Su, M.~Ahmed, Y.~Lu, S.~Pan, W.~Bo, and Y.~Liu.
+\newblock RoFormer: Enhanced Transformer with Rotary Position Embedding.
+\newblock \emph{Neurocomputing}, 568:127063, 2024. arXiv:2104.09864.
+
+\bibitem{zhang2019rmsnorm}
+B.~Zhang and R.~Sennrich.
+\newblock Root Mean Square Layer Normalization.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~32, 2019.
+
+\bibitem{shazeer2020glu}
+N.~Shazeer.
+\newblock GLU Variants Improve Transformer.
+\newblock \emph{arXiv preprint arXiv:2002.05202}, 2020.
+
+\bibitem{shazeer2017moe}
+N.~Shazeer, A.~Mirhoseini, K.~Maziarz, A.~Davis, Q.~Le, G.~Hinton, and J.~Dean.
+\newblock Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2017.
+
+\bibitem{fedus2022switch}
+W.~Fedus, B.~Zoph, and N.~Shazeer.
+\newblock Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity.
+\newblock \emph{Journal of Machine Learning Research}, 23(120):1--39, 2022.
+
+\bibitem{rafailov2023dpo}
+R.~Rafailov, A.~Sharma, E.~Mitchell, S.~Ermon, C.~D.~Manning, and C.~Finn.
+\newblock Direct Preference Optimization: Your Language Model is Secretly a Reward Model.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~36, 2023.
+
+\bibitem{frantar2023gptq}
+E.~Frantar, S.~Ashkboos, T.~Hoefler, and D.~Alistarh.
+\newblock GPTQ: Accurate Post-Training Quantization for Generative Pre-Trained Transformers.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2023.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,140 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\title{\textbf{Zen 8: Architecture-Native Titans TTT-MLP Upcycling with Query-Conditioned Gating and Kai-Gated QSA Eviction Absorption Across Metal, ROCm, and CUDA}}
+
+\author{
+  Antje Worring\thanks{CEO, Hanzo AI, Inc. Corresponding email: \texttt{research@hanzo.ai}. Zen 1--8 Technical Report Series (Paper 08 of 08, Research Preview).} \quad
+  Zach Kelling\thanks{Founding CTO, Hanzo AI, Inc.} \quad
+  Hanzo AI Research \\
+  \textit{Hanzo AI, Inc.} \\
+  San Francisco, CA \\
+  \texttt{https://hanzo.ai} \quad \texttt{research@hanzo.ai}
+}
+
+\date{December 24, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present \textbf{Zen 8}, an architecture-native \textbf{Titans TTT-MLP upcycling} protocol built directly atop frozen \textbf{Zen 7 (\texttt{35B-A3B})} slow weights with zero LoRA tensors and bit-exact \texttt{0.0} Step-0 identity. Zen 8 combines: (i) causal next-state predictive TTT-MLP ($f(k_t; W)\to v_{t+1}$) with orthogonal initialization ($W_Q=W_K$, $W_O=W_V^\top$, $\gamma_{\text{TTT}}=0$); (ii) a \textbf{Query-Conditioned Readout Gate} $\gamma_{\text{ttt}}(q)$ with RMS-bounded readout that eliminates streaming perplexity overhead (1.453/1.416/1.432 matching Zen 7 1.454/1.417/1.434 at $32\times/64\times/128\times W$, routine/needle gate ratio 0.01/3.02); (iii) an unsupervised \textbf{Kai Cross-Half Epistemic Generalization Gate} ($\Delta_{\text{gen}}$) with sparse $\text{softplus}(6z)/6$ + NLMS updates that rejects \textbf{560/560 (100\%)} random distractors while sustaining \textbf{100\%/92\%/92\% (Metal)} and \textbf{100\%/92\%/96\% (ROCm)} unseen out-of-window recall (\texttt{26eca34}); and (iv) verified \textbf{3-way Metal/ROCm/CUDA \texttt{sm\_121} parity} in Rust \texttt{hanzo-ml} after fixing ROCm \texttt{utanh\_*} and parallel compile races (\texttt{hanzoai/ml@3c8a5e937}, $<1.2\times 10^{-7}$ F32 parity). At exact Zen 7 35B scale ($D=2048$, \texttt{303bd03}, \texttt{17acc68}), native \texttt{hanzo-ml} reaches \textbf{18,839.3 tok/s} forward (\textbf{3,771.2 tok/s} train step) on \texttt{dgx} NVIDIA Blackwell GB10 CUDA (\texttt{sciop\_07cc9946}) with \textbf{$6.00\times 10^{-8}$ 3-way diff} against Metal and ROCm. Grounded in real frozen \texttt{Zen7-35B-A3B} BF16 weights on \texttt{dgx} CUDA (\texttt{17acc68}, \texttt{sciop\_d3357588}), 10-layer QSA overlay training reduces held-out 4-domain NLL from \textbf{19.45 $\to$ 4.45} (PPL 85.83) in \textbf{$<5.9$ GiB VRAM} with \textbf{0.0 frozen base drift} (\texttt{sha256:f50a0a65...}), explicitly noting that the 30 intermediate GDN+MoE layers were omitted to stay under 6 GiB.
+\end{abstract}
+
+\section{Introduction}
+Mutating Zen 7's dense \texttt{shared\_expert.*} or \texttt{ple.*} layers collapses live generation (13.3\% $\to$ 0.0\%), whereas bounded QSA sliding windows evict unpromoted long-range tokens. Zen 8 upcycles frozen Zen 7 weights in-place via parallel nonlinear fast-weight memories~\cite{schmidhuber1991learning,sun2024ttt,behrouz2025titans} that absorb high-epistemic-gain QSA evictions in constant 40.23 MiB fast state across all 10 QSA layers.
+
+\section{Mathematical Formulation}
+
+\subsection{Causal Predictive TTT-MLP and Orthogonal Identity Init}
+Using sparse smooth activation $\phi_\beta(z) = \beta^{-1}\log(1+e^{\beta z})$ ($\beta=6.0$, $\phi'_\beta(z)=\sigma(\beta z)$), each TTT-MLP head $f(x; W) = W_2 \phi_\beta(W_1 x + b_1) + b_2$ updates on causal next-state pairs $(k_t \to v_{t+1})$ via Titans momentum + NLMS scaling~\cite{behrouz2025titans,sun2024ttt}:
+\begin{align}
+g_c &= \nabla_W \left[\frac{1}{2C}\sum_{t\in c}\|f(k_t; W_{c-1}) - v_{t+1}\|_2^2\right], \\
+M_c &= \eta_c M_{c-1} - \frac{\theta_c}{\|k_t\|_2^2 + \varepsilon}\,\sigma(\|g_c\|_2 - \tau_c)\,g_c, \\
+W_c &= (1-\alpha_c)W_{c-1} + M_c.
+\end{align}
+Initializing $W_Q = W_K$ (orthonormal), $W_O = W_V^\top$, and $\gamma_{\text{TTT}} = 0$ guarantees exact \texttt{0.0} Step-0 Zen 7 identity while aligning query/key subspaces at Step 1.
+
+\subsection{Query-Conditioned Readout and Unsupervised Kai Gate}
+To eliminate streaming perplexity interference, Zen 8 v2 (\texttt{26eca34}) bounds readout magnitude and gates activation by normalized query $\hat{u}_t$ and raw readout norm $r_t = \|y_{\text{raw}}(q_t)\|_2$:
+\begin{align}
+y_{\text{bnd}}(q_t) &= \frac{y_{\text{raw}}(q_t)}{\sqrt{\text{mean}(y_{\text{raw}}(q_t)^2) + 0.25}}, \\
+\gamma_{\text{ttt}}(q_t) &= \sigma(W_g \hat{u}_t + b_g + w_r r_t)\,(\gamma_{\max}\tanh(\gamma_{\text{TTT}})).
+\end{align}
+When a chunk evicts from Zone~2 of \texttt{QSA-SW}, Kai short-circuits low-NLL filler with zero FLOPs and otherwise runs a strictly unsupervised 1-step cross-half NLMS probe ($\mathcal{H}_1 \to \mathcal{H}_2$):
+\begin{equation}
+\Delta_{\text{gen}} = \frac{\text{MSE}(\mathcal{H}_2; W) - \text{MSE}(\mathcal{H}_2; W')}{\text{MSE}(\mathcal{H}_2; W) + 10^{-6}}.
+\end{equation}
+Structured needles yield $\Delta_{\text{gen}} \gg 0.20$ and update $W$; aleatoric random distractors yield $\Delta_{\text{gen}} \le 0.05$ and are rejected with exact $\Delta W = 0$.
+
+\section{Cross-Backend Parity, Engine Kernels, and 35B Receipts}
+Fixing \texttt{unary.hip} (\texttt{utan\_*} $\to$ \texttt{utanh\_*}) and parallel \texttt{.fatbin} compilation races in \texttt{hanzoai/ml@3c8a5e937} achieved 7/7 passing ROCm test suites on AMD \texttt{gfx1151} with $<1.2\times 10^{-7}$ F32 parity. In \texttt{hanzoai/engine}, three native M1/M2 hardware kernel suites also landed: \texttt{TttEvictionAbsorber} + \texttt{LatentWorkspaceMvcc} (\texttt{51aae06b}: 131/131 tests, FD err $6.3\times 10^{-12}$, $0.708\text{--}2.125\;\mu\text{s}$ rollback, 1M tokens 0 B growth, $\cos=0.9721$), Apple Metal \texttt{indexed\_moe.metal} (\texttt{8ba722e6}: dense + MLX \texttt{Q4\_G64} + SwiGLU, \texttt{xcrun metal} 0 warnings, 159/159 tests), and AMD ROCm \texttt{moe.hip.cpp} (\texttt{0e313cf5}: Wave32 \texttt{gfx1151} + Wave64 CDNA + warp-safe \texttt{cmp}/\texttt{max}, \texttt{clang++ -Werror} 0 warnings, 187/187 tests).
+
+\begin{table*}[t]
+\centering
+\caption{Five-trial multi-horizon OOW needle recall and distractor rejection across Metal (\texttt{isis}, \texttt{sciop\_e0fca908}) and ROCm (\texttt{evo}, \texttt{sciop\_ace6bbb8}) (\texttt{lab/zen8-rs@26eca34}, $W=64$, $T\in\{2048,4096,8192\}$).}
+\label{tab:zen8_ablation}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Arm ($W=64$, 5 trials/horizon)} & \textbf{PPL ($32/64/128\times W$)} & \textbf{Metal Recall} & \textbf{ROCm Recall} & \textbf{Distractors Rej.} \\
+\midrule
+\texttt{naive\_sliding\_no\_sink} & 2.178 / 2.116 / 2.140 & 0.0 / 0.0 / 0.0\% & 0.0 / 0.0 / 0.0\% & N/A \\
+\texttt{zen7\_hack\_qsa\_sink\_window} & 1.454 / 1.417 / 1.434 & 0.0 / 8.0 / 0.0\% & 0.0 / 8.0 / 0.0\% & N/A \\
+\texttt{linear\_gdn\_only} & 1.291 / 1.269 / 1.277 & 0.0 / 4.0 / 8.0\% & 0.0 / 4.0 / 8.0\% & N/A \\
+\texttt{zen8\_v2\_ungated\_ablation} & 1.433 / 1.403 / 1.407 & 66.7 / 52.0 / 32.0\% & 66.7 / 48.0 / 36.0\% & 0 / 560 (0.0\%) \\
+\textbf{\texttt{zen8\_v2\_query\_gated\_qsa\_ttt}} & \textbf{1.453 / 1.416 / 1.432} & \textbf{100 / 92 / 92\%} & \textbf{100 / 92 / 96\%} & \textbf{560 / 560 (100\%)} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Three-way cross-backend parity at exact Zen 7 35B dimensions ($D=2048$, $S=64$, \texttt{303bd03}, \texttt{17acc68}): Metal (\texttt{isis}, \texttt{sciop\_5175496d}), ROCm (\texttt{evo}, \texttt{sciop\_17829a90}), and NVIDIA Blackwell GB10 CUDA \texttt{sm\_121} (\texttt{dgx}, \texttt{sciop\_07cc9946}, ledger \texttt{55e7b736}).}
+\label{tab:zen8_3way_parity}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Metric ($D=2048$)} & \textbf{Metal (\texttt{isis})} & \textbf{ROCm (\texttt{evo})} & \textbf{CUDA \texttt{sm\_121} (\texttt{dgx})} & \textbf{3-Way Diff} \\
+\midrule
+Step-0 identity / RoPE 100M err & 0.0 / $4.77\times 10^{-7}$ & 0.0 / $4.77\times 10^{-7}$ & \textbf{0.0 / $4.77\times 10^{-7}$} & \textbf{0.00e+00} \\
+Post-step first-16 / main / aux diff & ref & ref & verified (25/25 grads) & \textbf{6.00e-08} / 0.0 / 1.00e-07 \\
+Forward latency (tok/s) & 65.06 ms (983.7) & 7.47 ms (8,564.9) & \textbf{3.40 ms (18,839.3)} & 19.2$\times$ / 2.2$\times$ \\
+Eviction / Backward / Train (tok/s) & 40.61 / 259.1 / 364.8 ms (175.5) & 3.31 / 38.8 / 49.6 ms (1,290.5) & \textbf{1.07 / 12.5 / 17.0 ms (3,771.2)} & 21.5$\times$ / 2.9$\times$ \\
+Kai $\Delta_{\text{gen}}$ (struct vs.\ noise) & +0.5878 vs.\ -0.0049 & +0.5878 vs.\ -0.0049 & \textbf{+0.5878 vs.\ -0.0049} & \textbf{0.00e+00} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Real \texttt{Zen7-35B-A3B} BF16 weight-grounded 10-layer QSA CUDA overlay training on \texttt{dgx} GB10 (\texttt{17acc68}, \texttt{sciop\_d3357588}, \texttt{HMEM=OFF}, 0 LoRA, 150 steps, peak 5,689.2 MiB alloc / 5,852.0 MiB reserved [$<5.9$ GiB], 0.0 frozen base drift [\texttt{5cc72264}], trained overlay \texttt{sha256:f50a0a65}). Honest scope: 30 intermediate GDN+MoE layers omitted to stay $<6$ GiB.}
+\label{tab:zen8_cuda_overlay}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Held-Out Dev Domain (40 probs / 7,640 tok)} & \textbf{Train Split} & \textbf{NLL Before} & \textbf{NLL After} & \textbf{$\Delta$ NLL} & \textbf{PPL After} \\
+\midrule
+\texttt{tool\_calling} & 600 & 19.8737 & \textbf{1.5208} & -18.3529 & \textbf{4.58} \\
+\texttt{phd\_science} & 285 & 20.0828 & \textbf{3.8465} & -16.2362 & \textbf{46.83} \\
+\texttt{olympiad\_math} & 97 & 19.1334 & \textbf{4.4480} & -14.6854 & \textbf{85.46} \\
+\texttt{competitive\_code} (100\% unseen) & \textbf{0} & 18.7012 & \textbf{7.9943} & -10.7070 & 2,963.90 \\
+\midrule
+\textbf{Overall Weighted / Macro (160 probs / 30,560 tok)} & \textbf{982} & \textbf{19.4478} & \textbf{4.4524} & \textbf{-14.9954} & \textbf{85.83} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+At exact Zen 7 35B scale ($D=2048$, Table~\ref{tab:zen8_3way_parity}, \texttt{303bd03}, \texttt{17acc68}), native \texttt{hanzo-ml} achieves \textbf{18,839.3 tok/s} forward (3.40 ms) and \textbf{3,771.2 tok/s} full train step (16.97 ms) on \texttt{dgx} NVIDIA GB10 CUDA (\texttt{sciop\_07cc9946}), matching ROCm (\texttt{8,564.9 tok/s}) and Metal (\texttt{983.7 tok/s}) to \texttt{0.0} Step-0 identity and \textbf{$6.00\times 10^{-8}$ 3-way post-step diff}. Grounded in 73 real frozen BF16 tensors (1.29B params) of \texttt{Zen7-35B-A3B} on \texttt{dgx} CUDA (Table~\ref{tab:zen8_cuda_overlay}, \texttt{sciop\_d3357588}), 10-layer QSA overlay training (250/250 non-zero grads, 0 LoRA, \texttt{HMEM=OFF}, peak 5,689.2 MiB alloc / 5,852.0 MiB reserved, 0.0 frozen base drift \texttt{5cc72264}, checkpoint \texttt{sha256:f50a0a65}) reduces held-out 4-domain NLL from \textbf{19.45 $\to$ 4.45} (PPL 85.83), including $-10.71$ NLL on 100\%-unseen \texttt{competitive\_code}, alongside our earlier \textbf{-17.6\%} real-trace RLVR proof (\texttt{29bffe65}, \texttt{6e3fe4c5}).
+
+\section{Limitations \& Negative Results}
+\begin{enumerate}
+  \item \textbf{\texttt{zen8\_horizon} Negative Gate (\texttt{3cc30dd4}):} Naive \texttt{replay\_loss} preserved 6/6 retention only by degrading \texttt{new\_of\_24} acquisition across 12 seeds, failing simultaneous plasticity+retention promotion.
+  \item \textbf{10-Layer CUDA Scope vs.\ Full 40-Layer 35B Training:} While \texttt{17acc68} verifies real BF16 weight-grounded 10-QSA CUDA overlay training ($19.45 \to 4.45$ NLL in $<5.9$ GiB, 0.0 base drift), the 30 intermediate GDN+MoE layers were omitted to stay under 6 GiB (explaining the high Step-0 NLL of 19.45; Layer 3 post-training aleatoric $\Delta_{\text{gen}}=0.2166$ also slightly exceeded 0.20 while Layer 39 rejected at 0.1705). Full 40-layer multi-epoch BF16 coupling on DGX GB10 (\texttt{p1e $\to$ zen8-v2}) remains pending execution.
+  \item \textbf{Finite Fast-Weight Capacity:} 40.23 MiB F32 TTT-MLP fast weights perform bounded-capacity associative consolidation rather than lossless full KV storage.
+  \item \textbf{Frontier Honesty Gate:} Zen 8 freezes Zen 7's dense surfaces after the 13.3\% $\to$ 0.0\% dense-edit falsification; Hanzo cannot claim \#1 frontier AI lab until full Artificial Analysis v5.1 coverage is verified.
+\end{enumerate}
+
+\section{Conclusion}
+Zen 8 demonstrates exact-identity, zero-LoRA Titans TTT-MLP upcycling with query-conditioned gating and unsupervised Kai epistemic eviction absorption verified with $6.00\times 10^{-8}$ 3-way parity across Metal, ROCm, and NVIDIA CUDA \texttt{sm\_121} at exact 35B dimensions ($D=2048$), plus real BF16 weight-grounded 10-layer CUDA overlay training in $<5.9$ GiB VRAM.
+
+\bibliographystyle{plain}
+\bibliography{../references}
+\end{document}

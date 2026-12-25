@@ -1,0 +1,207 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\sloppy
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Zen 4: Frontier Reasoning, Hierarchical Hybrid Attention to 1M Context, and Sparse Trillion-Parameter Scaling},
+  pdfauthor={Antje Worring, Zach Kelling, Hanzo AI Research}
+}
+
+\title{\textbf{Zen 4: Frontier Reasoning, Hierarchical Hybrid Attention to 1M Context, and Sparse Trillion-Parameter Scaling}}
+
+\author{
+  Antje Worring\thanks{CEO, Hanzo AI, Inc. Contact: \texttt{research@hanzo.ai}.} \quad
+  Zach Kelling\thanks{Founding CTO, Hanzo AI, Inc.} \quad
+  Hanzo AI Research \& Zoo Labs Foundation \\
+  \textit{Hanzo AI, Inc. $\cdot$ San Francisco, CA} \\
+  \texttt{https://hanzo.ai} \quad \texttt{https://zoo.ngo} \quad \texttt{research@hanzo.ai}
+}
+
+\date{February 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present \textbf{Zen 4}, the fourth generation of the Zen language model family from \textbf{Hanzo AI, Inc.} and the \textbf{Zoo Labs Foundation}, spanning compact workstation tiers (\texttt{Zen4-Mini 4.1B}, \texttt{Zen4 14.3B}), extended-deliberation reasoning (\texttt{Zen4-Pro 72.7B}, \texttt{Zen4-Thinking 72.7B}), repository-scale coding specialists (\texttt{Zen4-Coder-Flash 8B}, \texttt{Zen4-Coder 32B-A8B}, \texttt{Zen4-Coder-Pro 72B-A18B}), and sparse trillion-parameter scaling (\texttt{Zen4-Max 480B-A48B}, \texttt{Zen4-Ultra 1.02T-A96B}). Directly solving Zen~3's 34\,GB 128K KV-cache wall, Zen~4 introduces \textbf{Hierarchical Hybrid Attention (HHA)}---combining a 4,096-token local sliding window with 512 global anchor tokens per layer and RoPE $\theta=5\times 10^6$---slashing 128K KV cache by \textbf{$-76\%$} (34\,GB $\to$ \textbf{8.1\,GB}), cutting forward FLOPs by \textbf{$-40\%$} (28.6T $\to$ 17.2T), accelerating A100 FP16 throughput by \textbf{$+48\%$} (2,840 $\to$ \textbf{4,210\,tok/s}), and unlocking \textbf{1,048,576-token (1M)} context (\textbf{91.7\%} NIAH-1M, \textbf{87.3\%} RULER-128K). On standalone evaluations, \texttt{Zen4 14.3B} advances over \texttt{Zen3 14B} by \textbf{+8.1\,pp} HumanEval (80.2\% $\to$ \textbf{88.3\%}), \textbf{+6.3\,pp} MMLU (79.1\% $\to$ \textbf{85.4\%}), and \textbf{+8.1\,pp} GPQA Diamond (59.3\% $\to$ \textbf{67.4\%}); \texttt{Zen4-Thinking 72B} reaches \textbf{84.2\%} AIME~2025, \textbf{84.7\%} GPQA Diamond, and \textbf{93.7\%} MATH Level-5; \texttt{Zen4-Coder-Pro 72B-A18B} achieves \textbf{71.2\%} SWE-bench Verified and \textbf{96.8\%} HumanEval; and \texttt{Zen4-Ultra 1.02T-A96B} achieves \textbf{95.2\%} MMLU. We also analyze the systems trade-offs of serving nine dense, thinking, coder, and trillion-parameter sparse tiers across heterogeneous hardware.
+\end{abstract}
+
+\section{Introduction}
+Zen~3 established a strong multimodal and 14B 128K baseline, yet its uniform Full-GQA decoder encountered three hard ceilings: (i)~34\,GB KV cache at 128K tokens barred 1M-token contexts on single GPUs, (ii)~single-pass decoding plateaued below 60\% on graduate science (GPQA Diamond), and (iii)~code synthesis remained below 40\% SWE-bench Verified.
+
+\textbf{Zen 4} breaks all three ceilings simultaneously through \textbf{Hierarchical Hybrid Attention (HHA)}, \textbf{verifiable-reward thinking}, and \textbf{trillion-parameter sparse MoDE scaling} (\texttt{1.02T-A96B}). At the same time, operating nine distinct dense, thinking, coder, and trillion-parameter sparse tiers highlights a clear systems trade-off: multi-SKU fragmentation dilutes kernel and quantization engineering, pointing toward tighter backbone consolidation in future releases.
+
+\section{Advancements Over Zen 3}
+\label{sec:advancements}
+Zen~4 achieves five quantifiable leaps over Zen~3:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Hierarchical Hybrid Attention (HHA) to 1M Context:} Replaces uniform full attention with 4,096-token local windows plus 512 global anchors per layer and RoPE $\theta=5\times 10^6$, cutting 14B 128K KV cache by \textbf{$-76\%$} (34\,GB $\to$ 8.1\,GB), 32K TTFT by \textbf{$-42\%$} (890\,ms $\to$ 520\,ms), forward FLOPs by \textbf{$-40\%$} (28.6T $\to$ 17.2T), and lifting A100 FP16 throughput by \textbf{$+48\%$} (2,840 $\to$ 4,210\,tok/s) while reaching 91.7\% NIAH at 1M tokens.
+  \item \textbf{Iso-Scale 14B Intelligence Jump:} At matched 14B scale (\texttt{48L, D=5120, 40Q/8KV}), \texttt{Zen4 14.3B} outperforms \texttt{Zen3 14B} by \textbf{+8.1\,pp} HumanEval (88.3\%), \textbf{+4.8\,pp} GSM8K (93.7\%), \textbf{+6.3\,pp} MMLU (85.4\%), \textbf{+6.4\,pp} MATH (81.2\%), \textbf{+8.1\,pp} GPQA Diamond (67.4\%), and \textbf{+6.7\,pp} IFEval (83.1\%).
+  \item \textbf{Extended Thinking \& Verifiable RL (\texttt{Zen4-Thinking 72B}):} Introduces explicit internal reasoning trajectories trained with verifiable mathematical and scientific rewards, achieving \textbf{84.2\%} AIME~2025, \textbf{87.5\%} AIME~2024, \textbf{84.7\%} GPQA Diamond, and \textbf{93.7\%} MATH Level-5.
+  \item \textbf{Repository-Scale Sparse Coding (\texttt{Zen4-Coder-Pro 72B-A18B}):} Elevates SWE-bench Verified from 34.8\% (Zen~1) to \textbf{71.2\%} with \textbf{96.8\%} HumanEval and \textbf{91.4\%} competition LiveCodeBench.
+  \item \textbf{Trillion-Parameter Sparse Frontier (\texttt{Zen4-Ultra 1.02T-A96B}):} Scales MoDE routing to 1.02T total / 96B active parameters (48,000\,tok/s prefill, 420\,tok/s decode on 8$\times$H100 NVL), reaching \textbf{95.2\%} MMLU and \textbf{92.7\%} IFEval.
+\end{enumerate}
+
+\section{Zen 4 Architecture: Hierarchical Hybrid Attention \& Sparse Scaling}
+\label{sec:arch}
+
+Figure~\ref{fig:zen4_hha} contrasts Zen~3's quadratic full-GQA KV footprint against Zen~4's HHA attention mask and global anchor routing.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.34cm and 0.28cm,
+  box/.style={rectangle, draw=blue!60!black, fill=blue!7, rounded corners=2pt, align=center, font=\scriptsize, minimum width=6.5cm, minimum height=0.58cm},
+  sub/.style={rectangle, draw=teal!65!black, fill=teal!6, rounded corners=2pt, align=center, font=\scriptsize, minimum width=3.1cm, minimum height=0.82cm},
+  stat/.style={rectangle, draw=orange!70!black, fill=orange!7, rounded corners=2pt, align=center, font=\scriptsize, minimum width=6.5cm, minimum height=0.55cm},
+  arrow/.style={-{Stealth[length=2mm]}, thick, draw=black!75}
+]
+  \node[box] (in) {\textbf{Input Sequence up to 1,048,576 Tokens (RoPE $\theta = 5\times 10^6$)}\\[-1pt]\tiny 48L, $D{=}5120$, 40Q/8KV GQA (\texttt{Zen4 14.3B})};
+  \node[sub, below left=0.45cm and -1.62cm of in] (loc) {\textbf{Local Sliding Window}\\[-1pt]$W_{\text{loc}} = 4{,}096$ tokens\\[-1pt]\tiny Exact syntactic \& code locality};
+  \node[sub, below right=0.45cm and -1.62cm of in] (glob) {\textbf{Global Anchor Tokens}\\[-1pt]$G_{\text{anc}} = 512$ anchors/layer\\[-1pt]\tiny Salience-selected long-range recall};
+  \node[box, below=1.55cm of in] (merge) {\textbf{Hierarchical Hybrid Attention (HHA) Fusion}\\[-1pt]\tiny $\mathcal{S}_t = [t{-}4096,\,t] \cup \mathcal{A}_l$ ($|\mathcal{A}_l| = 512$)};
+  \node[stat, below=0.35cm of merge] (gain) {\textbf{Measured Impact vs.\ Zen 3 (14B @ 128K):}\\[-1pt]KV: 34\,GB $\to$ \textbf{8.1\,GB (-76\%)} $\cdot$ 28.4\,GB @ 1M $\cdot$ \textbf{+48\% tok/s}};
+
+  \draw[arrow] (in.south) -- ++(0,-0.18) -| (loc.north);
+  \draw[arrow] (in.south) -- ++(0,-0.18) -| (glob.north);
+  \draw[arrow] (loc.south) -- ++(0,-0.18) -| (merge.north);
+  \draw[arrow] (glob.south) -- ++(0,-0.18) -| (merge.north);
+  \draw[arrow] (merge) -- (gain);
+\end{tikzpicture}%
+}
+\caption{Zen~4 Hierarchical Hybrid Attention (HHA). Restricting per-token attention keys to a 4,096-token local window plus 512 global anchors reduces 128K KV cache by $-76\%$ and unlocks 1M-token context in 28.4\,GB KV memory.}
+\label{fig:zen4_hha}
+\end{figure}
+
+\subsection{Mathematical Formulation of HHA}
+For token position $t$ at layer $l$, HHA defines an active key-value index set $\mathcal{S}_l(t) = \{t - W_{\text{loc}} + 1, \dots, t\} \cup \mathcal{A}_l$, where $W_{\text{loc}}=4{,}096$ and $\mathcal{A}_l$ ($|\mathcal{A}_l| \le 512$) retains high-salience anchor keys selected by cumulative attention mass~\cite{beltagy2020longformer,zhang2023h2o}:
+\begin{equation}
+  \mathrm{HHA}_l(q_t, K, V) = \sum_{j \in \mathcal{S}_l(t)} \frac{\exp\!\left(\frac{q_t^\top k_j}{\sqrt{d_h}}\right)}{\sum_{u \in \mathcal{S}_l(t)} \exp\!\left(\frac{q_t^\top k_u}{\sqrt{d_h}}\right)}\, v_j.
+\end{equation}
+Because $|\mathcal{S}_l(t)| \le 4{,}608$ is bounded independently of sequence length $T$, per-layer attention compute scales as $\mathcal{O}(T \cdot (W_{\text{loc}} + G_{\text{anc}}))$, reducing 14B forward FLOPs/token from 28.6T (Zen~3) to 17.2T ($-40\%$) while achieving 98.4\% NIAH at 128K, 96.1\% at 512K, 91.7\% at 1M, and 87.3\% on RULER-128K~\cite{hsieh2024ruler}.
+
+\subsection{Hybrid Thinking \& Sparse MoDE Scaling}
+\texttt{Zen4-Thinking 72.7B} introduces verifiable outcome-based reinforcement learning (RLVR)~\cite{shao2024deepseekmath} over explicit chain-of-thought trajectories:
+\begin{equation}
+  \mathcal{J}_{\text{RLVR}}(\theta) = \mathbb{E}_{x,\{y_i\}}\!\left[\frac{1}{G}\sum_{i=1}^G \hat{A}_i \log \pi_\theta(y_i \mid x) - \beta D_{\mathrm{KL}}(\pi_\theta \,\|\, \pi_{\text{ref}})\right],
+\end{equation}
+where $\hat{A}_i$ is group-normalized verifiable reward from symbolic mathematical graders and execution test suites. Simultaneously, \texttt{Zen4-Coder 32B-A8B}, \texttt{Zen4-Coder-Pro 72B-A18B}, \texttt{Zen4-Max 480B-A48B}, and \texttt{Zen4-Ultra 1.02T-A96B} scale sparse MoDE expert pools up to 1.02T total parameters (96B active).
+
+\begin{table*}[t]
+\centering
+\caption{Zen~4 multi-tier footprint, context, throughput, and standalone (weight-only) benchmarks. Paired \texttt{hanzo-gen} minimal 10-task Python result for \texttt{zen4-mini}: \textbf{10/10 (100\%, 84.4\,s)}.}
+\label{tab:zen4_bench}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}lcccccccL@{}}
+\toprule
+Zen 4 SKU & Context & HumanEval & GSM8K & MMLU & GPQA & AIME25 & SWE-V & Speed / Footprint / Other \\
+\midrule
+\textbf{Zen4-Mini (4.1B)} & 32K & 74.3\% & 81.2\% & 71.8\% & --- & --- & --- & 1,200\,tok/s INT4; IFEval 78.4\%; \texttt{hanzo-gen} 10/10 \\
+\textbf{Zen4 (14.3B)} & \textbf{1M} & \textbf{88.3\%} & \textbf{93.7\%} & \textbf{85.4\%} & 67.4\% & --- & --- & 4,210\,tok/s A100; \textbf{87.3\%} RULER-128K; 91.7\% NIAH-1M \\
+\textbf{Zen4-Pro (72.7B)} & 128K & 93.2\% & \textbf{96.8\%} & 91.8\% & 74.3\% & --- & 48.7\% & MATH 87.6\%; IFEval 88.4\% \\
+\textbf{Zen4-Thinking (72.7B)} & 128K & --- & --- & --- & \textbf{84.7\%} & \textbf{84.2\%} & --- & AIME24 87.5\%; MATH-L5 93.7\%; LCB-comp 88.2\% \\
+\textbf{Zen4-Coder-Flash (8B)} & 128K & 84.3\% & --- & --- & --- & --- & --- & 1,200\,tok/s ($b{=}1$, 28\,ms P95) / 3,800 ($b{=}8$) \\
+\textbf{Zen4-Coder (32B-A8B)} & 128K & 95.2\% & --- & --- & --- & --- & 61.2\% & 480\,tok/s FP8 / 650 INT4; LCB-comp 88.7\% \\
+\textbf{Zen4-Coder-Pro (72B-A18B)} & 128K & \textbf{96.8\%} & --- & --- & --- & --- & \textbf{71.2\%} & 310\,tok/s FP8 / 420 INT4; LCB-comp 91.4\% \\
+\textbf{Zen4-Max (480B-A48B)} & 128K & 94.7\% & --- & 93.4\% & 79.8\% & --- & --- & AIME24 81.4\%; MATH 90.1\%; IFEval 89.1\% \\
+\textbf{Zen4-Ultra (1.02T-A96B)} & 256K & 96.1\% & --- & \textbf{95.2\%} & 82.4\% & --- & 54.2\% & 48K prefill / 420 decode (8$\times$H100); IFEval 92.7\% \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Deployment \& Architectural Roadmap}
+\label{sec:collapse}
+Operating nine separate dense, thinking, coder, and 1T sparse architectures in parallel highlights an important systems scaling lesson: kernel tuning, low-bit quantization, and multi-architecture serving scale far more effectively when diverse capabilities share a smaller set of ultra-sparse backbones. Going forward, carrying HHA's long-context efficiency and RLVR reasoning into more tightly unified, lower-active-parameter MoE topologies is a central engineering priority for reducing multi-GPU deployment costs.
+
+\begin{table}[t]
+\centering
+\caption{Zen~3 vs.\ Zen~4 iso-scale 14B efficiency and long-context progression.}
+\label{tab:zen4_iso}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}lccc@{}}
+\toprule
+Metric (14B Dense) & Zen 3 (14B) & Zen 4 (14.3B) & Delta \\
+\midrule
+Max Context & 128K & \textbf{1,048,576 (1M)} & $8\times$ \\
+KV Cache @ 128K & 34.0\,GB & \textbf{8.1\,GB} & \textbf{$-76\%$} \\
+TTFT @ 32K & 890\,ms & \textbf{520\,ms} & \textbf{$-42\%$} \\
+Forward FLOPs/tok & 28.6T & \textbf{17.2T} & \textbf{$-40\%$} \\
+A100 FP16 Decode & 2,840\,tok/s & \textbf{4,210\,tok/s} & \textbf{$+48\%$} \\
+HumanEval / MMLU & 80.2\% / 79.1\% & \textbf{88.3\% / 85.4\%} & \textbf{+8.1 / +6.3\,pp} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Limitations \& Future Work}
+\label{sec:limitations}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Discrete Anchor Selection vs.\ Continuous Recurrence:} HHA's 512 global anchors sharply reduce KV cache ($-76\%$) but still depend on discrete anchor retention rather than continuous fast-weight recurrent state across 1M+ tokens.
+  \item \textbf{Multi-GPU Floor for Frontier SWE Coding:} Achieving 71.2\% SWE-bench Verified requires \texttt{Zen4-Coder-Pro 72B-A18B} (2--8$\times$H100), motivating ultra-sparse lower-active-parameter MoE routing and single-node asymmetric compression for local agentic coding.
+  \item \textbf{Backbone Consolidation:} Unifying dense, reasoning, and coding tiers onto fewer shared sparse backbones will concentrate kernel optimization and simplify deployment across consumer and cluster silicon.
+\end{enumerate}
+
+\section{Conclusion}
+Zen~4 breaks the 128K KV-cache ceiling through Hierarchical Hybrid Attention ($-76\%$ KV cache, $+48\%$ throughput, 1M context) while advancing RLVR reasoning (\textbf{84.2\%} AIME~2025, \textbf{84.7\%} GPQA Diamond) and sparse software engineering (\textbf{71.2\%} SWE-bench Verified), establishing HHA and verifiable-reward training as core pillars for future ultra-sparse agentic models.
+
+\begin{thebibliography}{99}
+
+\bibitem{beltagy2020longformer}
+I.~Beltagy, M.~E.~Peters, and A.~Cohan.
+\newblock Longformer: The Long-Document Transformer.
+\newblock \emph{arXiv preprint arXiv:2004.05150}, 2020.
+
+\bibitem{zhang2023h2o}
+Z.~Zhang et~al.
+\newblock H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~36, 2023.
+
+\bibitem{hsieh2024ruler}
+C.-P.~Hsieh et~al.
+\newblock RULER: What's the Real Context Size of Your Long-Context Language Models?
+\newblock In \emph{First Conference on Language Modeling (COLM)}, 2024.
+
+\bibitem{shao2024deepseekmath}
+Z.~Shao et~al.
+\newblock DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models.
+\newblock \emph{arXiv preprint arXiv:2402.03300}, 2024.
+
+\bibitem{jimenez2024swebench}
+C.~E.~Jimenez et~al.
+\newblock SWE-bench: Can Language Models Resolve Real-World GitHub Issues?
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2024.
+
+\bibitem{rein2024gpqa}
+D.~Rein et~al.
+\newblock GPQA: A Graduate-Level Google-Proof Q\&A Benchmark.
+\newblock In \emph{First Conference on Language Modeling (COLM)}, 2024.
+
+\bibitem{su2024roformer}
+J.~Su et~al.
+\newblock RoFormer: Enhanced Transformer with Rotary Position Embedding.
+\newblock \emph{Neurocomputing}, 568:127063, 2024.
+
+\bibitem{zhou2023ifeval}
+J.~Zhou et~al.
+\newblock Instruction-Following Evaluation for Large Language Models.
+\newblock \emph{arXiv preprint arXiv:2311.07911}, 2023.
+
+\end{thebibliography}
+
+\end{document}

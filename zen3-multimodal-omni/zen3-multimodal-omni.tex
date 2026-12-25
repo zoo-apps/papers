@@ -1,0 +1,214 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\sloppy
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Zen 3: Unified Multimodal Omni, Speech (ASR/TTS), High-Resolution Vision, and 128K Long-Context Scaling},
+  pdfauthor={Antje Worring, Zach Kelling, Hanzo AI Research}
+}
+
+\title{\textbf{Zen 3: Unified Multimodal Omni, Speech (ASR/TTS), High-Resolution Vision, and 128K Long-Context Scaling}}
+
+\author{
+  Antje Worring\thanks{CEO, Hanzo AI, Inc. Contact: \texttt{research@hanzo.ai}.} \quad
+  Zach Kelling\thanks{Founding CTO, Hanzo AI, Inc.} \quad
+  Hanzo AI Research \& Zoo Labs Foundation \\
+  \textit{Hanzo AI, Inc. $\cdot$ San Francisco, CA} \\
+  \texttt{https://hanzo.ai} \quad \texttt{https://zoo.ngo} \quad \texttt{research@hanzo.ai}
+}
+
+\date{January 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present \textbf{Zen 3}, the third generation of the Zen open-weight model family from \textbf{Hanzo AI, Inc.} and the \textbf{Zoo Labs Foundation}. Advancing directly beyond Zen~2's decoupled specialist towers, Zen~3 consolidates 128K-context dense text reasoning (\texttt{Zen3 14B}), balanced sub-250\,MB edge distillation (\texttt{Zen3-Nano 0.6B}, 248\,MB INT4 RAM, 2,800\,tok/s on Apple A16 Bionic), unified streaming audio-video-text perception (\texttt{Zen3-Omni 7B} with Temporal Sparse Attention and streaming CTC), upgraded vision-language perception (\texttt{Zen3-VL 72B} + 6B vision encoder), high-dimensional dense retrieval (\texttt{Zen3-Embedding 7B}, 7680-d DSO), high-throughput safety moderation (\texttt{Zen3-Guard 8B}, 15,200\,req/s at 2.1\,ms P50), and 11 dedicated speech and visual media models (\texttt{zen3-asr}, \texttt{zen3-tts}, \texttt{zen3-image}, \texttt{zen3-guard}). Across every matched Zen~2 benchmark, Zen~3 delivers broad empirical gains: \texttt{Zen3-Nano 0.6B} improves HumanEval by \textbf{+8.6\,pp} (34.1\% $\to$ \textbf{42.7\%}), GSM8K by \textbf{+7.8\,pp} (44.6\% $\to$ \textbf{52.4\%}), and MMLU by \textbf{+3.6\,pp} (43.7\% $\to$ \textbf{47.3\%}); \texttt{Zen3-VL 72B} lifts MMMU by \textbf{+4.3\,pp} (67.8\% $\to$ \textbf{72.1\%}), DocVQA to \textbf{94.8\%}, and MathVista by \textbf{+6.4\,pp} (65.4\% $\to$ \textbf{71.8\%}); \texttt{Zen3-Embedding 7B} lifts MTEB-56 by \textbf{+4.2} (70.1 $\to$ \textbf{74.3}); and \texttt{Zen3-Guard 8B} reaches \textbf{99.2\%} ToxiGen and \textbf{94.3\%} WildGuard. Meanwhile, \texttt{Zen3 14B} achieves \textbf{80.2\%} HumanEval, \textbf{88.9\%} GSM8K, \textbf{79.1\%} MMLU, \textbf{59.3\%} GPQA Diamond, and \textbf{76.4\%} IFEval at 2,840\,tok/s (A100 FP16)---while exposing a 34\,GB KV-cache wall at 128K context that defines the central efficiency bottleneck for sub-quadratic long-context attention.
+\end{abstract}
+
+\section{Introduction}
+Zen~2 validated specialized vision-language, embedding, and moderation models, but left two technical limitations unresolved: (i)~real-time speech (ASR/TTS), streaming video-audio comprehension, and visual generation were absent from the core suite, and (ii)~Zen~2's distilled 0.6B edge model traded arithmetic and broad knowledge for coding gains.
+
+\textbf{Zen 3} resolves both gaps by uniting streaming multimodal perception with a balanced 14B 128K-context dense flagship and 11 dedicated speech and visual generation checkpoints. Simultaneously, extending full Grouped-Query Attention to 128K tokens on \texttt{Zen3 14B} quantified a sharp hardware boundary---a \textbf{34\,GB FP16 KV cache} and \textbf{890\,ms TTFT at 32K}---that defines the primary memory-efficiency bottleneck for future sub-quadratic long-context attention architectures.
+
+\section{Advancements Over Zen 2}
+\label{sec:advancements}
+Zen~3 introduces five verifiable upgrades over Zen~2:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Unified Streaming Omni (\texttt{Zen3-Omni 7B}):} Combines cross-modal audio-vision-text fusion with \emph{Temporal Sparse Attention} for video frames and streaming Connectionist Temporal Classification (CTC) audio encoders, sustaining 4,200\,tok/s text-only (18\,ms TTFT) and 2,800\,tok/s all-modality throughput (270\,ms TTFT) with 74.3\% AV-QA accuracy.
+  \item \textbf{Full Speech \& Visual Media Suite (11 Models):} Adds dedicated ASR (\texttt{zen3-asr}, \texttt{0.6B}, forced aligner), TTS (\texttt{zen3-tts}, \texttt{0.6B}, custom-voice, voice-design), Image (\texttt{zen3-image}, fast, distilled SSD), and \texttt{zen3-guard}.
+  \item \textbf{Balanced Edge Distillation (\texttt{Zen3-Nano 0.6B}):} Eliminates Zen~2's code-vs-math trade-off, lifting HumanEval ($+8.6$\,pp), GSM8K ($+7.8$\,pp), MMLU ($+3.6$\,pp), MATH ($+4.4$\,pp), and legacy LiveCodeBench ($+7.4$\,pp) simultaneously in 248\,MB INT4 RAM at 2,800\,tok/s (0.36\,ms/tok on Apple A16 Bionic).
+  \item \textbf{6B Vision Encoder \& 7680-d DSO Embeddings:} Upgrades \texttt{Zen3-VL 72B} ($+4.3$\,pp MMMU, $+6.4$\,pp MathVista, 94.8\% DocVQA, 89.2\% ChartQA) and \texttt{Zen3-Embedding 7B} with 7680-d Dimensionality-Scalable Optimization ($+4.2$ MTEB-56, $+3.7$ BEIR, 81.2 MIRACL).
+  \item \textbf{14B 128K Dense Flagship (\texttt{Zen3 14B}):} Establishes a strong 14B dense reasoning baseline (80.2\% HumanEval, 88.9\% GSM8K, 79.1\% MMLU, 59.3\% GPQA Diamond, 76.4\% IFEval).
+\end{enumerate}
+
+\section{Zen 3 Multimodal \& Long-Context Architecture}
+\label{sec:arch}
+
+Figure~\ref{fig:zen3_arch} illustrates Zen~3's unified multimodal ingestion and Temporal Sparse Attention pipeline alongside the 14B 128K decoder trunk.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.34cm and 0.22cm,
+  enc/.style={rectangle, draw=teal!65!black, fill=teal!6, rounded corners=2pt, align=center, font=\scriptsize, minimum width=2.05cm, minimum height=0.68cm},
+  core/.style={rectangle, draw=blue!60!black, fill=blue!7, rounded corners=2pt, align=center, font=\scriptsize, minimum width=6.6cm, minimum height=0.62cm},
+  outb/.style={rectangle, draw=violet!65!black, fill=violet!6, rounded corners=2pt, align=center, font=\scriptsize, minimum width=3.15cm, minimum height=0.68cm},
+  arrow/.style={-{Stealth[length=2mm]}, thick, draw=black!75}
+]
+  \node[enc] (txt) {\textbf{Text / Code}\\[-1pt]\tiny 128K Tokens};
+  \node[enc, right=0.22cm of txt] (vis) {\textbf{6B Vision ViT}\\[-1pt]\tiny Dynamic Res. / Video};
+  \node[enc, right=0.22cm of vis] (aud) {\textbf{Streaming CTC}\\[-1pt]\tiny ASR / Audio Frames};
+
+  \node[core, below=0.45cm of vis] (fuse) {\textbf{Cross-Modal Projector \& Temporal Sparse Attention}\\[-1pt]\tiny Strided Inter-Frame Keyframe Routing + Local Intra-Frame GQA};
+  \node[core, below=0.34cm of fuse] (trunk) {\textbf{Zen 3 Full-GQA Decoder Trunk (14B / 7B Omni / 72B VL)}\\[-1pt]\tiny 28.6T FLOPs/tok (14B) $\cdot$ 34\,GB KV @ 128K (FP16)};
+
+  \node[outb, below left=0.45cm and -1.65cm of trunk] (gen) {\textbf{Text / Code / TTS / Image}\\[-1pt]\tiny 2,840\,tok/s (14B) $\cdot$ 4,200 (Omni)};
+  \node[outb, below right=0.45cm and -1.65cm of trunk] (aux) {\textbf{7680-d DSO / Guard 8B}\\[-1pt]\tiny 74.3 MTEB $\cdot$ 15,200\,req/s Guard};
+
+  \draw[arrow] (txt.south) -- ++(0,-0.18) -| (fuse.north);
+  \draw[arrow] (vis.south) -- (fuse.north);
+  \draw[arrow] (aud.south) -- ++(0,-0.18) -| (fuse.north);
+  \draw[arrow] (fuse) -- (trunk);
+  \draw[arrow] (trunk.south) -- ++(0,-0.18) -| (gen.north);
+  \draw[arrow] (trunk.south) -- ++(0,-0.18) -| (aux.north);
+\end{tikzpicture}%
+}
+\caption{Zen~3 multimodal architecture uniting text, 6B high-resolution vision, and streaming CTC audio through Temporal Sparse Attention into the Full-GQA trunk and downstream retrieval/moderation heads.}
+\label{fig:zen3_arch}
+\end{figure}
+
+\subsection{Temporal Sparse Attention in \texttt{Zen3-Omni 7B}}
+Processing multi-second video alongside audio streams under full 3D self-attention incurs $\mathcal{O}((F \cdot P)^2)$ cost for $F$ frames of $P$ spatial patches. \texttt{Zen3-Omni 7B} factors attention into local intra-frame windows $\mathcal{N}(t)$ plus strided temporal keyframes $\mathcal{K}_t$:
+\begin{equation}
+  \mathrm{Attn}_{\text{TS}}(q_t, K, V) = \mathrm{softmax}\!\left(\frac{q_t K_{\mathcal{N}(t) \cup \mathcal{K}_t}^\top}{\sqrt{d_h}}\right) V_{\mathcal{N}(t) \cup \mathcal{K}_t},
+\end{equation}
+sustaining 270\,ms all-modality TTFT at 2,800\,tok/s while retaining 74.3\% AV-QA accuracy.
+
+\subsection{7680-d Dimensionality-Scalable Optimization (DSO)}
+\texttt{Zen3-Embedding 7B} trains Matryoshka-style prefix projections~\cite{kusupati2022matryoshka} up to 7680 dimensions:
+\begin{equation}
+  \mathcal{L}_{\text{DSO}} = \sum_{m \in \mathcal{M}} w_m\, \mathcal{L}_{\text{InfoNCE}}\!\left(h_{1:m}^{(q)}, h_{1:m}^{(d^+)}, \{h_{1:m}^{(d_j^-)}\}\right),
+\end{equation}
+enabling downstream vector indices to trade recall vs.\ memory footprint smoothly without re-encoding documents, lifting BEIR from 54.1 to \textbf{57.8} and reaching \textbf{81.2} on multilingual MIRACL.
+
+\subsection{Modality Portfolio Overview}
+Table~\ref{tab:zen3_media} catalogs Zen~3's dedicated speech and visual media models that operate alongside the generative text/Omni backbone.
+
+\begin{table}[t]
+\centering
+\caption{Zen~3 dedicated speech, vision, and moderation utility portfolio.}
+\label{tab:zen3_media}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}lcL@{}}
+\toprule
+Modality Family & Checkpoints & Primary Capability \\
+\midrule
+\textbf{Speech ASR} & 3 & \texttt{zen3-asr}, \texttt{0.6B} edge ASR, forced timestamp aligner \\
+\textbf{Speech TTS} & 4 & \texttt{zen3-tts}, \texttt{0.6B}, custom-voice cloning, voice-design \\
+\textbf{Image Gen.} & 3 & \texttt{zen3-image}, fast step-distilled, SSD compact generator \\
+\textbf{Safety Guard} & 1 & \texttt{zen3-guard} (15,200\,req/s, 2.1\,ms P50 on A100) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Empirical Results}
+\label{sec:benchmarks}
+
+Table~\ref{tab:zen3_deltas} presents standalone (weight-only) Zen~3 benchmarks alongside exact deltas over Zen~2 across every matched tier.
+
+\begin{table*}[t]
+\centering
+\caption{Zen~3 standalone (weight-only) benchmarks and direct advancements over Zen~2.}
+\label{tab:zen3_deltas}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}llccL@{}}
+\toprule
+Zen 3 SKU & Benchmark Suite & Zen 3 Score & $\Delta$ vs.\ Zen 2 & Latency / Footprint \\
+\midrule
+\textbf{Zen3 14B (Dense)} & HumanEval / GSM8K / MMLU & \textbf{80.2\%} / \textbf{88.9\%} / \textbf{79.1\%} & New 14B flagship & 2,840\,tok/s (A100 FP16); 28.6T FLOPs/tok \\
+\textbf{Zen3 14B (Dense)} & MATH / GPQA / IFEval / HellaSwag & 74.8\% / 59.3\% / 76.4\% / 85.3\% & New 14B flagship & 34\,GB KV @ 128K; 890\,ms TTFT @ 32K \\
+\textbf{Zen3-Nano (0.6B)} & HumanEval / GSM8K / MMLU & \textbf{42.7\%} / \textbf{52.4\%} / \textbf{47.3\%} & \textbf{+8.6 / +7.8 / +3.6\,pp} & 248\,MB INT4 RAM; 2,800\,tok/s (A16, 0.36\,ms/tok) \\
+\textbf{Zen3-Nano (0.6B)} & MATH / LCB (legacy) / HellaSwag & 20.1\% / 26.1\% / 70.8\% & \textbf{+4.4 / +7.4\,pp} & Balanced MoDE distillation \\
+\textbf{Zen3-VL (72B + 6B)} & MMMU / MMBench / DocVQA & \textbf{72.1\%} / \textbf{91.3\%} / \textbf{94.8\%} & \textbf{+4.3 / +2.4 / +2.7\,pp} & High-res 6B vision encoder \\
+\textbf{Zen3-VL (72B + 6B)} & MathVista / ChartQA & \textbf{71.8\%} / \textbf{89.2\%} & \textbf{+6.4\,pp} / New & Visual math \& chart extraction \\
+\textbf{Zen3-Omni (7B)} & Audio-Visual QA (AV-QA) & \textbf{74.3\%} & New benchmark & 4,200\,tok/s text (18\,ms) / 2,800\,tok/s omni \\
+\textbf{Zen3-Embedding (7B)} & MTEB-56 / BEIR / MIRACL & \textbf{74.3} / \textbf{57.8} / \textbf{81.2} & \textbf{+4.2 / +3.7} / New & 7680-d DSO embeddings \\
+\textbf{Zen3-Guard (8B)} & ToxiGen / WildGuard & \textbf{99.2\%} / \textbf{94.3\%} & \textbf{+0.8 / +2.6\,pp} & 15,200\,req/s (A100, 2.1\,ms P50) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Limitations \& Future Work}
+\label{sec:limitations}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{34\,GB KV-Cache Wall at 128K Context:} Full GQA across all layers of \texttt{Zen3 14B} requires 34\,GB of FP16 KV cache at 128K tokens (890\,ms TTFT at 32K, 28.6T FLOPs/tok), blocking single-GPU 1M-token context and motivating sub-quadratic hybrid local-global attention.
+  \item \textbf{Single-Pass Reasoning Ceiling:} Without test-time chain-of-thought reinforcement learning, \texttt{Zen3 14B} plateaus at 59.3\% GPQA Diamond and 74.8\% MATH.
+  \item \textbf{Repository-Scale Coding Gap:} Zen~3 lacks sparse coding specialists capable of exceeding 70\% SWE-bench Verified, defining a primary target for future sparse coding and reasoning architectures.
+\end{enumerate}
+
+\section{Conclusion}
+Zen~3 delivers across-the-board advances over Zen~2 in edge distillation (\texttt{Zen3-Nano}, 2,800\,tok/s in 248\,MB), high-resolution vision (\texttt{94.8\%} DocVQA, \texttt{72.1\%} MMMU), streaming audio-video (\texttt{Zen3-Omni 7B}), 7680-d DSO retrieval (\texttt{74.3} MTEB-56), and 15,200\,req/s moderation (\texttt{99.2\%} ToxiGen), alongside a 14B 128K flagship that quantifies the 34\,GB KV-cache ceiling for future long-context work.
+
+\begin{thebibliography}{99}
+
+\bibitem{kusupati2022matryoshka}
+A.~Kusupati et~al.
+\newblock Matryoshka Representation Learning.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~35, 2022.
+
+\bibitem{graves2006ctc}
+A.~Graves, S.~Fern{\'a}ndez, F.~Gomez, and J.~Schmidhuber.
+\newblock Connectionist Temporal Classification: Labelling Unsegmented Sequence Data with Recurrent Neural Networks.
+\newblock In \emph{Proceedings of ICML}, pp.~369--376, 2006.
+
+\bibitem{ainslie2023gqa}
+J.~Ainslie et~al.
+\newblock GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints.
+\newblock In \emph{Proceedings of EMNLP}, pp.~4895--4901, 2023.
+
+\bibitem{zhou2023ifeval}
+J.~Zhou et~al.
+\newblock Instruction-Following Evaluation for Large Language Models.
+\newblock \emph{arXiv preprint arXiv:2311.07911}, 2023.
+
+\bibitem{yue2024mmmu}
+X.~Yue et~al.
+\newblock MMMU: A Massive Multi-Discipline Multimodal Understanding and Reasoning Benchmark for Expert AGI.
+\newblock In \emph{Proceedings of CVPR}, 2024.
+
+\bibitem{lu2024mathvista}
+P.~Lu et~al.
+\newblock MathVista: Evaluating Mathematical Reasoning of Foundation Models in Visual Contexts.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2024.
+
+\bibitem{rein2024gpqa}
+D.~Rein et~al.
+\newblock GPQA: A Graduate-Level Google-Proof Q\&A Benchmark.
+\newblock In \emph{First Conference on Language Modeling (COLM)}, 2024.
+
+\bibitem{muennighoff2023mteb}
+N.~Muennighoff, N.~Tazi, L.~Magne, and N.~Reimers.
+\newblock MTEB: Massive Text Embedding Benchmark.
+\newblock In \emph{Proceedings of EACL}, pp.~2014--2037, 2023.
+
+\end{thebibliography}
+
+\end{document}
