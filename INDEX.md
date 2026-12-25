@@ -35,9 +35,9 @@
 
 | Paper | Path | Authors |
 |-------|------|---------|
-| Zoo Whitepaper | `zoo-whitepaper/zoo-whitepaper.tex` | Antje Worring, Zach Kelling |
-| Zoo Foundation Mission | `zoo-foundation-mission/zoo-foundation-mission.tex` | Antje Worring, Zach Kelling |
-| Zoo Experience Ledger | `zoo-experience-ledger/zoo-experience-ledger.tex` | Antje Worring, Zach Kelling |
+| Zoo Whitepaper | `zoo-whitepaper/zoo-whitepaper.tex` | Antje Worring, Zoo Labs Foundation |
+| Zoo Foundation Mission | `zoo-foundation-mission/zoo-foundation-mission.tex` | Antje Worring, Zoo Labs Foundation |
+| Zoo Experience Ledger | `zoo-experience-ledger/zoo-experience-ledger.tex` | Antje Worring, Zoo Labs Foundation |
 | **Zoo 2021 Original Whitepaper** (gitbook reconstruction) | `zoo-2021-original-whitepaper/zoo-2021-original-whitepaper.tex` | Antje Worring |
 | -- Element 1: Open AI Protocol | `zoo-2021-original-whitepaper/elements/01-open-ai-protocol.tex` | Antje Worring |
 | -- Element 2: Endangered Species Conservation | `zoo-2021-original-whitepaper/elements/02-endangered-species-conservation.tex` | Antje Worring |
@@ -261,7 +261,7 @@ The following five planks landed across the paper corpus on 2025-12-15:
 
 1. **Updated team** — see `zips/team.md` (canonical) and the `01-team` section
    of `zoo-2025-securities-and-dao`. Founder: Antje Worring. Chief Scientist:
-   Zach Kelling.
+   Zoo Labs Foundation Research.
 2. **$113 trillion digital-securities slide** — `zoo-2025-securities-and-dao` §2;
    per-LLM chains §11.1; original whitepaper §10 update.
 3. **Quantum-secure settlement** — `zoo-2025-securities-and-dao` §3;

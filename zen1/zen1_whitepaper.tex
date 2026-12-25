@@ -1,0 +1,596 @@
+\newif\ifarxiv
+\arxivfalse % Set \arxivtrue for standalone arXiv upload (omits Zen/Hanzo cover)
+
+\documentclass[11pt,letterpaper]{article}
+
+\ifarxiv
+  \usepackage[margin=0.9in,headheight=15pt]{geometry}
+  \usepackage{tikz}
+  \usepackage{xcolor}
+  \usepackage{graphicx}
+\else
+  \IfFileExists{../shared/hanzocover.sty}{%
+    \usepackage{../shared/hanzocover}
+    \geometry{margin=0.9in,headheight=15pt}
+  }{%
+    \usepackage[margin=0.9in,headheight=15pt]{geometry}
+    \usepackage{tikz}
+    \usepackage{xcolor}
+    \usepackage{graphicx}
+  }
+\fi
+
+\makeatletter
+\providecommand{\hanzosubtitle}[1]{\gdef\@hanzosubtitle{#1}}
+\providecommand{\hanzocoverauthor}[1]{\gdef\@hanzocoverauthor{#1}}
+\@ifundefined{@hanzosubtitle}{\def\@hanzosubtitle{}}{}
+\@ifundefined{@hanzocoverauthor}{\def\@hanzocoverauthor{}}{}
+\@ifundefined{hanzocoverpage}{%
+  \newcommand{\hanzocoverpage}{%
+    \newgeometry{margin=0pt}
+    \thispagestyle{empty}
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[black] (current page.south west) rectangle (current page.north east);
+      \node[anchor=north west] at ([xshift=1.4cm,yshift=-1.2cm]current page.north west) {%
+        \begin{tikzpicture}[scale=0.014]
+          \fill[white] (44.5,44.6) rectangle (66.7,67);
+          \fill[white] (44.5,0) rectangle (66.7,22.3);
+          \fill[white] (0,44.6) rectangle (22.2,67);
+          \fill[white] (0,0) rectangle (22.2,22.3);
+          \fill[white] (0,22.3) -- (22.2,44.6) -- (66.7,44.6) -- (44.5,22.3) -- cycle;
+        \end{tikzpicture}%
+      };
+      \node[white, font=\fontsize{22}{28}\selectfont\bfseries,
+            text width=13.8cm, align=center] (hzc-title)
+        at ([yshift=1.4cm]current page.center)
+        {\tolerance=9999\emergencystretch=2em\hyphenpenalty=10000\exhyphenpenalty=10000\@title};
+      \ifx\@hanzosubtitle\@empty
+        \coordinate (hzc-aftertitle) at ([yshift=-0.75cm]hzc-title.south);
+      \else
+        \node[white!65, font=\fontsize{10.5}{14.5}\selectfont,
+              text width=13.0cm, align=center, anchor=north] (hzc-sub)
+          at ([yshift=-0.45cm]hzc-title.south)
+          {\tolerance=9999\emergencystretch=2em\hyphenpenalty=10000\exhyphenpenalty=10000\@hanzosubtitle};
+        \coordinate (hzc-aftertitle) at ([yshift=-0.75cm]hzc-sub.south);
+      \fi
+      \draw[white!30, line width=0.4pt]
+        ([xshift=-3.2cm]hzc-aftertitle) -- ([xshift=3.2cm]hzc-aftertitle);
+      \node[white!85, font=\fontsize{10.5}{13}\selectfont, anchor=north] (hzc-auth)
+        at ([yshift=-0.65cm]hzc-aftertitle)
+        {\@hanzocoverauthor};
+      \node[white!52, font=\fontsize{8.5}{11}\selectfont, anchor=north] (hzc-org)
+        at ([yshift=-0.28cm]hzc-auth.south)
+        {Zen LM Technical Report Series};
+      \node[white!38, font=\fontsize{8}{10.5}\selectfont, anchor=north]
+        at ([yshift=-0.35cm]hzc-org.south)
+        {\@date};
+      \node[white!24, font=\fontsize{6.5}{8}\selectfont, anchor=south west]
+        at ([xshift=1.4cm,yshift=1cm]current page.south west)
+        {Zen LM \quad$\cdot$\quad Hanzo AI \quad$\cdot$\quad Zoo Labs Foundation};
+      \node[white!24, font=\fontsize{6.5}{8}\selectfont, anchor=south east]
+        at ([xshift=-1.4cm,yshift=1cm]current page.south east)
+        {RESEARCH};
+    \end{tikzpicture}
+    \restoregeometry
+    \newpage
+  }%
+}{}
+\makeatother
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+\definecolor{ink}{HTML}{000000}
+\definecolor{slate}{HTML}{334155}
+\definecolor{slateMid}{HTML}{475569}
+\definecolor{muted}{HTML}{64748B}
+\definecolor{slateLight}{HTML}{94A3B8}
+\definecolor{borderGray}{HTML}{CBD5E1}
+\definecolor{softBg}{HTML}{F8FAFC}
+\definecolor{rowAlt}{HTML}{F1F5F9}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ink,
+  urlcolor=slate,
+  citecolor=slate,
+  pdftitle={Zen 1: First-Generation Open Edge, Reasoning, Agent, and Omni Models},
+  pdfauthor={Zen LM Research, Hanzo AI, Zoo Labs Foundation}
+}
+
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted}\textsc{Zen 1: First-Generation Open Models}}
+\fancyhead[R]{\footnotesize\color{muted}\textsc{Zen LM Research}}
+\fancyfoot[C]{\footnotesize\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{borderGray}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{Zen 1: First-Generation Open Edge, Reasoning, Agent, and Omni Models}
+\hanzosubtitle{Architectural Specifications, Multi-Runtime Quantization, and Open-Weight Lineage Across Sixteen Genesis Releases}
+\hanzocoverauthor{Zen LM Research $\cdot$ Hanzo AI $\cdot$ Zoo Labs Foundation}
+\author{Zen LM Research, Hanzo AI, and Zoo Labs Foundation}
+\date{September 2025}
+
+\begin{document}
+
+\ifarxiv\else
+  \pagenumbering{roman}
+  \hanzocoverpage
+  \pagenumbering{arabic}
+  \setcounter{page}{1}
+\fi
+
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{ink} Zen 1: First-Generation Open Edge, Reasoning, Agent, and Omni Models\par}
+  \vspace{4pt}
+  {\large\color{slate} Architectural Specifications, Multi-Runtime Quantization, and Open-Weight Lineage Across Sixteen Genesis Releases\par}
+  \vspace{10pt}
+  {\normalsize Zen LM Research \quad$\cdot$\quad Hanzo AI \quad$\cdot$\quad Zoo Labs Foundation\par}
+  \vspace{2pt}
+  {\small\color{muted} \texttt{research@hanzo.ai} \quad$\cdot$\quad \texttt{https://zenlm.org} \quad$\cdot$\quad \texttt{https://huggingface.co/zenlm}\par}
+  \vspace{2pt}
+  {\small\color{muted} September 2025\par}
+\end{center}
+\vspace{6pt}
+
+\begin{abstract}
+Deploying open-weight neural models across heterogeneous hardware---from memory-constrained laptops to multi-GPU inference clusters---requires consistent architectural interfaces, permissive licensing, and synchronized runtime formats. We present the technical specification and architectural audit of Zen~1, the first-generation open-weight release series published jointly by Zoo Labs Foundation (\code{zooai/*}) and Zen~LM (\code{zenlm/*}) between September~12 and October~1, 2025. Zen~1 spans sixteen public repositories covering dense edge language models ($0.60\text{B}$ and $4.02\text{B}$ parameters), reasoning and tool-calling agents, a $31.72\text{B}$ dense reasoning model, a $35.26\text{B}$ Thinker--Talker sparse Mixture-of-Experts (MoE) omni-modal system, $235.67\text{B}$ ($22\text{B}$ active) vision-language design models, a $480.15\text{B}$ sparse MoE code model distributed in quantized GGUF shards, a $5.00\text{B}$ text-and-image-to-video diffusion transformer, and a $20.43\text{B}$ multimodal image-editing transformer. We document exact parameter counts, grouped-query attention (GQA) geometry, context-window scaling, analytical key--value (KV) cache bounds, and disk footprints across Safetensors, GGUF, and Apple Silicon MLX formats. Because first-generation repositories did not archive standardized multi-trial benchmark ledgers, we report architectural measurements and artifact audits without retrospective accuracy claims, identifying incomplete genesis uploads and establishing the baseline bridged by Zen~2 through Zen~7.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+
+Open-weight model ecosystems frequently fragment along runtime and licensing boundaries: research checkpoints ship exclusively in 16-bit Safetensors, desktop runtimes depend on ad-hoc community quantization passes, and specialized capabilities such as tool calling, multimodal editing, and video synthesis adopt incompatible chat templates or restrictive research-only terms. The Zen~1 series was launched in September 2025 by Zoo Labs Foundation and Hanzo AI under the Zen~LM catalog to establish a unified Apache-2.0 open-weight baseline spanning sub-billion edge models through frontier-scale sparse Mixture-of-Experts (MoE) systems.
+
+This technical report presents a primary-source architectural specification of all sixteen Zen~1 repositories published on Hugging Face between September~12 and October~1, 2025. Every parameter count, layer depth, hidden dimension, attention-head count, vocabulary size, context window, and artifact byte size reported here is extracted directly from archived \code{config.json} manifests, Safetensors tensor indices, and GGUF binary headers in the public repositories~\cite{zen1hf2025}.
+
+\subsection{Research Questions}
+
+This report examines three engineering questions raised by the first-generation Zen release wave:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{RQ1 (Scale and Modality Spanning):} How does a single generation of Apache-2.0 open-weight checkpoints span three orders of magnitude in total parameter count---from $0.60\text{B}$ dense edge decoders to $480.15\text{B}$ sparse MoE coding models---while standardizing tokenization, XML tool-calling schemas, and reasoning delimiters?
+  \item \emph{RQ2 (Analytical Memory and Quantization Trade-offs):} What are the exact weight-storage and key--value (KV) cache memory footprints induced by the shipped Zen~1 dense GQA and sparse MoE geometries across FP16/BF16, GGUF (\code{Q2\_K} through \code{Q8\_0}), and 4-bit MLX formats?
+  \item \emph{RQ3 (Genesis Artifact Integrity and Lineage):} Which packaging and metadata gaps surfaced during the transition from early \code{zooai/*} genesis uploads to the \code{zenlm/*} namespace, and how did those findings inform release engineering across Zen~2 through Zen~7?
+\end{enumerate}
+
+\subsection{Primary Contributions}
+
+Consistent with an architectural lineage record, this report provides three contributions:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{Complete sixteen-repository specification:} We consolidate exact layer geometry, parameter totals, context limits, quantization metadata, and release dates across all four \code{zooai/*} genesis repositories and twelve \code{zenlm/*} core Zen~1 repositories.
+  \item \emph{Closed-form memory and compression analysis:} We compute exact per-token KV-cache bounds and weight-storage compression percentages from shipped tensor metadata, comparing GGUF and 4-bit affine MLX serializations against 16-bit references.
+  \item \emph{Artifact audit and generational bridge:} We document repository-level packaging discrepancies observed in the September--October 2025 uploads---including partial genesis shards, metadata stubs, and naming divergences---without claiming unmeasured retrospective benchmark scores, and map each Zen~1 track into Zen~2 through Zen~7.
+\end{itemize}
+
+% ============================================================================
+\section{Genesis Lineage and Release Architecture}
+\label{sec:lineage}
+% ============================================================================
+
+Zen~1 unfolded across two publication waves separated by thirteen days. The genesis wave on September~12, 2025 originated in the Zoo Labs Foundation (\code{zooai}) namespace with three repositories targeting Apple Silicon edge inference (\code{zooai/nano-1}), large sharded checkpoint staging (\code{zooai/eco-1}), and software engineering (\code{zooai/coder-1}), completed on October~1, 2025 by the full multi-quantization coding distribution (\code{zooai/coder-1-gguf}). Between September~25 and September~29, 2025, twelve repositories were published in the dedicated \code{zenlm} namespace establishing five canonical capability tracks: Nano (sub-billion edge), Eco and Agent ($4.02\text{B}$ general, reasoning, and tool-calling), Omni ($30\text{B}$-class multimodal and dense reasoning), Designer ($235.67\text{B}$ sparse MoE vision-language), and Generative Visual Media (\code{zen-director} and \code{zen-image-edit}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  tier/.style={draw=borderGray, fill=softBg, rounded corners=2pt, inner sep=5pt},
+  box/.style={draw=ink, fill=white, rounded corners=1.5pt, minimum height=0.72cm, align=center, inner xsep=4pt, inner ysep=3pt},
+  primary/.style={draw=ink, line width=0.9pt, fill=ink, text=white, rounded corners=1.5pt, minimum height=0.72cm, align=center, inner xsep=4pt, inner ysep=3pt},
+  mutedbox/.style={draw=slateMid, fill=rowAlt, rounded corners=1.5pt, minimum height=0.72cm, align=center, inner xsep=4pt, inner ysep=3pt},
+  arr/.style={-{Latex[length=1.8mm]}, draw=slate, line width=0.6pt}
+]
+  % Genesis column
+  \node[mutedbox, text width=3.55cm] (g1) {\code{zooai/nano-1}\\4.02B MLX 4-bit (\code{g=128})};
+  \node[mutedbox, text width=3.55cm, below=0.26cm of g1] (g2) {\code{zooai/eco-1}\\Archival 38/41 shards};
+  \node[mutedbox, text width=3.55cm, below=0.26cm of g2] (g3) {\code{zooai/coder-1} + \code{-gguf}\\480.15B MoE (56 shards)};
+
+  % Edge & Agent column
+  \node[primary, text width=3.85cm, right=0.75cm of g1] (e1) {\code{zen-nano-0.6b}\\0.60B $\cdot$ 28L $\cdot$ 40K ctx};
+  \node[box, text width=3.85cm, below=0.26cm of e1] (e2) {\code{zen-eco-4b-\{inst,think\}}\\4.02B $\cdot$ 36L $\cdot$ 256K ctx};
+  \node[box, text width=3.85cm, below=0.26cm of e2] (e3) {\code{zen-agent-4b}\\+ \code{-gguf} \& \code{-mlx} builds};
+
+  % Multimodal & Frontier column
+  \node[box, text width=4.15cm, right=0.75cm of e1] (m1) {\code{zen-omni-30b-\{inst,think\}}\\35.26B MoE / 31.72B Dense};
+  \node[primary, text width=4.15cm, below=0.26cm of m1] (m2) {\code{zen-designer-235b-a22b}\\235.67B / 22B active MoE VL};
+  \node[box, text width=4.15cm, below=0.26cm of m2] (m3) {\code{zen-director} (5.00B TI2V)\\\code{zen-image-edit} (20.43B MMDiT)};
+
+  % Group labels
+  \node[above=0.14cm of g1, font=\scriptsize\scshape, text=slate] (lg) {Zoo Genesis (Sep 12--Oct 1)};
+  \node[above=0.14cm of e1, font=\scriptsize\scshape, text=ink] (le) {Edge \& Agent (0.6B--4B)};
+  \node[above=0.14cm of m1, font=\scriptsize\scshape, text=ink] (lm) {Omni, MoE VL \& Media};
+
+  % Background frames
+  \begin{scope}[on background layer]
+    \node[tier, fit=(g1)(g3)(lg)] {};
+    \node[tier, fit=(e1)(e3)(le)] {};
+    \node[tier, fit=(m1)(m3)(lm)] {};
+  \end{scope}
+
+  % Connections
+  \draw[arr] (g1.east) -- (e1.west);
+  \draw[arr] (g1.east) -- (e2.west);
+  \draw[arr] (g2.east) -- (e2.west);
+  \draw[arr] (g3.east) -- (e3.west);
+  \draw[arr] (e2.east) -- (m1.west);
+  \draw[arr] (e3.east) -- (m2.west);
+\end{tikzpicture}
+\caption{Taxonomy of the sixteen Zen~1 repositories spanning the Zoo Labs Foundation genesis wave (left) and the Zen~LM core tracks (center and right), answering RQ1. Solid black nodes mark the minimum-footprint edge anchor and the flagship sparse MoE multimodal checkpoint.}
+\label{fig:zen1-taxonomy}
+\end{figure}
+
+Figure~\ref{fig:zen1-taxonomy} shows how the Zoo genesis wave fed directly into the structured \code{zenlm/*} release taxonomy, organizing checkpoints along explicit parameter and modality tiers rather than a single monolithic architecture.
+
+\subsection{Licensing and Provenance Governance}
+
+Fifteen of the sixteen Zen~1 repositories carry the Apache License~2.0, permitting commercial deployment, derivative quantization, and private fine-tuning without non-commercial restrictions. The sole metadata omission is the archival staging repository \code{zooai/eco-1}, which lacks a license header and README card. Across the Apache-2.0 Zen~1 catalog, checkpoints combine post-training adaptation (identity alignment, XML tool-calling formatting, reasoning templates, and multi-runtime quantization) with curated Apache-2.0 architectural foundations; repository-level \code{LICENSE} and \code{NOTICE} manifests on Hugging Face retain full legal attribution for every redistributed or fine-tuned weight set. None of the sixteen Zen~1 checkpoints claims from-scratch pretraining.
+
+% ============================================================================
+\section{Complete Inventory of Zen 1 Releases}
+\label{sec:inventory}
+% ============================================================================
+
+Table~\ref{tab:zen1-inventory} lists all sixteen Hugging Face repositories in the Zen~1 series with exact repository identifiers, Hub creation dates, licenses, total parameter counts from Safetensors or GGUF metadata, architectural class, nominal context window, and published serialization formats.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabularx}{\textwidth}{@{}l c l r l r L@{}}
+\toprule
+\textbf{Hugging Face Repository} & \textbf{Date} & \textbf{Lic.} & \textbf{Params} & \textbf{Topology} & \textbf{Context} & \textbf{Published Formats} \\
+\midrule
+\code{zooai/nano-1} & 2025-09-12 & Ap-2.0 & 4.02B & Dense GQA (36L) & 65,536 & MLX 4-bit (\code{g=128}) \\
+\code{zooai/eco-1} & 2025-09-12 & Unspec. & n/a & Archival shards & n/a & 38/41 Safetensors (162.6\,GB idx) \\
+\code{zooai/coder-1} & 2025-09-12 & Ap-2.0 & n/a & MoE GGUF (part.) & n/a & 5/32 \code{Q4\_K\_M} shards \\
+\code{zooai/coder-1-gguf} & 2025-10-01 & Ap-2.0 & 480.15B & Sparse MoE & 262,144 & 24 \code{Q3\_K\_M} + 32 \code{Q4\_K\_M} \\
+\midrule
+\code{zenlm/zen-nano-0.6b} & 2025-09-26 & Ap-2.0 & 0.60B & Dense GQA (28L) & 40,960 & BF16, 8 GGUFs, MLX 4-bit \\
+\code{zenlm/zen-eco-4b-instruct} & 2025-09-25 & Ap-2.0 & 4.02B & Dense GQA (36L) & 262,144 & FP16, F16 GGUF, MLX, LoRA \\
+\code{zenlm/zen-eco-4b-thinking} & 2025-09-28 & Ap-2.0 & 4.02B & Dense GQA (36L) & 262,144 & FP16, F16 GGUF, MLX \\
+\code{zenlm/zen-agent-4b} & 2025-09-28 & Ap-2.0 & 4.02B & Dense GQA (36L) & 262,144 & FP16, 3 GGUFs, MLX \\
+\code{zenlm/zen-eco-4b-agent-gguf} & 2025-09-29 & Ap-2.0 & 4.02B/3.09B & Dense GQA (GGUF) & 262K/32K & 4B F16/Q2\_K; 3B Q4--F16 \\
+\code{zenlm/zen-eco-4b-agent-mlx} & 2025-09-29 & Ap-2.0 & 4.02B & Dense GQA (36L) & 40,960 & MLX 4-bit (\code{g=64}) \\
+\midrule
+\code{zenlm/zen-omni-30b-instruct} & 2025-09-25 & Ap-2.0 & 35.26B & Thinker--Talker MoE & 65,536 & 15 BF16 Safetensors \\
+\code{zenlm/zen-omni-30b-thinking} & 2025-09-29 & Ap-2.0 & 31.72B & Dense GQA (64L) & 32,768 & 16 BF16 Safetensors \\
+\code{zenlm/zen-designer-235b-a22b-inst.} & 2025-09-25 & Ap-2.0 & 235.67B & MoE VL (22B act.) & 131,072 & 96 BF16 Safetensors \\
+\code{zenlm/zen-designer-235b-a22b-think.} & 2025-09-25 & Ap-2.0 & 235.67B & MoE VL (22B act.) & 131,072 & 96 BF16 Safetensors \\
+\code{zenlm/zen-director} & 2025-09-29 & Ap-2.0 & 5.00B & TI2V Spatiotemp. DiT & 512 txt & 3 FP32 Safetensors \\
+\code{zenlm/zen-image-edit} & 2025-09-25 & Ap-2.0 & 20.43B & 60L MMDiT Editor & 32,768 & 10 BF16 Safetensors \\
+\bottomrule
+\end{tabularx}
+\caption{Complete inventory of all sixteen Zen~1 repositories published on Hugging Face between September~12 and October~1, 2025. Suffixes \code{-instruct} and \code{-thinking} are abbreviated on the two 235B rows for column fit. Parameter totals reflect Safetensors or GGUF header metadata.}
+\label{tab:zen1-inventory}
+\end{table}
+
+% ============================================================================
+\section{Architectural Specifications Across Model Tracks}
+\label{sec:arch}
+% ============================================================================
+
+To establish exact computational and memory envelopes without approximation, Table~\ref{tab:zen1-geom} extracts transformer backbone dimensions directly from each repository's \code{config.json} for all text, omni-modal, and vision-language checkpoints that expose explicit layer definitions.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}L r r r c r r c r@{}}
+\toprule
+\textbf{Model Track} & \textbf{$L$} & \textbf{$d_{\text{model}}$} & \textbf{$d_{\text{ffn}}$} & \textbf{$n_q / n_{kv}$} & \textbf{$d_h$} & \textbf{Vocab $V$} & \textbf{Tied} & \textbf{RoPE $\theta$} \\
+\midrule
+\code{zen-nano-0.6b} & 28 & 1,024 & 3,072 & 16 / 8 & 128 & 151,936 & Yes & $1\times 10^6$ \\
+\code{zooai/nano-1} (MLX 4B) & 36 & 2,560 & 9,728 & 32 / 8 & 128 & 151,936 & Yes & $1\times 10^6$ \\
+\code{zen-eco-4b-\{inst,think\}} & 36 & 2,560 & 9,728 & 32 / 8 & 128 & 151,936 & Yes & $5\times 10^6$ \\
+\code{zen-agent-4b} & 36 & 2,560 & 9,728 & 32 / 8 & 128 & 151,936 & Yes & $5\times 10^6$ \\
+\code{zen-omni-30b-instruct} (Thinker) & 48 & 2,048 & 768 (MoE) & 32 / 4 & 128 & 152,064 & No & $1\times 10^6$ \\
+\code{zen-omni-30b-instruct} (Talker) & 20 & 1,024 & 384 (MoE) & 16 / 2 & 128 & 3,072 & No & $1\times 10^6$ \\
+\code{zen-omni-30b-thinking} (Dense) & 64 & 5,120 & 27,648 & 40 / 8 & 128 & 152,064 & No & $1\times 10^6$ \\
+\code{zen-designer-235b-a22b} (Text) & 80 & 8,192 & Sparse MoE & 64 / 8 & 128 & 151,936 & No & $1\times 10^6$ \\
+\code{zen-image-edit} (Cond. Enc.) & 32 & 3,584 & Dense & --- & --- & 151,936 & No & --- \\
+\bottomrule
+\end{tabularx}
+\caption{Transformer backbone specifications extracted from Zen~1 \code{config.json} manifests. Dash entries (\textemdash) denote fields omitted from top-level configuration JSON. In \code{zen-omni-30b-instruct}, the Thinker activates 8 of 128 experts per token and the Talker activates 6 of 128 experts per token.}
+\label{tab:zen1-geom}
+\end{table}
+
+\subsection{Edge and Agentic Dense Models (0.60B and 4.02B)}
+
+The entry tier of Zen~1 is anchored by \code{zenlm/zen-nano-0.6b} ($596{,}049{,}920$ parameters) and the $4.02\text{B}$ dense family ($4{,}022{,}468{,}096$ parameters across \code{zooai/nano-1}, \code{zen-eco-4b-instruct}, \code{zen-eco-4b-thinking}, \code{zen-agent-4b}, and \code{zen-eco-4b-agent-mlx}). All dense Zen~1 decoders share four structural invariants: RMSNorm pre-normalization, SwiGLU gated feed-forward layers, Rotary Position Embeddings (RoPE)~\cite{su2024roformer}, and Grouped-Query Attention (GQA)~\cite{ainslie2023gqa} with fixed head dimension $d_h = 128$ and tied input/output embeddings over a $151{,}936$-token byte-level BPE vocabulary.
+
+Weight tying has a material parameter impact at sub-5B scales. For \code{zen-nano-0.6b}, the $151{,}936 \times 1{,}024$ embedding table represents $155.58\text{M}$ parameters ($26.1\%$ of total model weights); untied embeddings would expand total size by $26.1\%$ without adding hidden depth. At $4.02\text{B}$, the shared $151{,}936 \times 2{,}560$ table consumes $388.96\text{M}$ parameters ($9.7\%$ of the checkpoint).
+
+Context length scales directly with the RoPE base frequency $\theta$: \code{zen-nano-0.6b} and \code{zen-eco-4b-agent-mlx} configure $\theta = 1{,}000{,}000$ for a $40{,}960$-token window (with \code{zooai/nano-1} declaring $65{,}536$), whereas \code{zen-eco-4b-instruct}, \code{zen-eco-4b-thinking}, and \code{zen-agent-4b} increase $\theta$ fivefold to $5{,}000{,}000$ to support native $262{,}144$-token contexts across all 36 layers (\code{max\_window\_layers = 36}).
+
+\paragraph{Unified chat, reasoning, and tool-calling contract.}
+Inspection of the embedded Jinja chat templates across \code{zen-nano-0.6b}, \code{zen-eco-4b-instruct}, \code{zen-eco-4b-thinking}, and \code{zen-agent-4b} confirms a unified conversation contract delimited by \code{<|im\_start|>} and \code{<|im\_end|>} turn markers. Tool signatures are serialized inside \code{<tools>...</tools>} blocks in the system prompt, structured invocations emit JSON payloads inside \code{<tool\_call>...</tool\_call>} XML tags, and environment outputs return inside \code{<tool\_response>...</tool\_response>} user messages. Reasoning-capable variants (\code{zen-nano-0.6b} and \code{zen-eco-4b-thinking}) additionally wrap chain-of-thought traces in \code{<think>...</think>} spans; \code{zen-eco-4b-thinking} pre-seeds the assistant turn with \code{<think>\textbackslash n}, whereas \code{zen-nano-0.6b} exposes an \code{enable\_thinking} boolean flag to suppress reasoning spans in low-latency paths. Furthermore, \code{zen-eco-4b-instruct} retains two intermediate LoRA adapter directories (\code{checkpoint-10} and \code{checkpoint-15}) alongside the merged FP16 weights, preserving its identity and agentic adaptation checkpoints.
+
+\subsection{Omni-Modal Thinker--Talker MoE vs.\ Dense 31.72B Reasoning}
+
+A central finding of our \code{config.json} audit concerns the two \code{zen-omni-30b-*} checkpoints published four days apart. Although they share a repository prefix, they implement two distinct neural topologies:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{\code{zenlm/zen-omni-30b-instruct} ($35.26\text{B}$ total parameters, Sept~25):} Implements a three-stage Thinker--Talker--Vocoder omni-modal MoE architecture (\code{enable\_audio\_output = true}) supporting text, image, audio, and video inputs alongside native waveform synthesis. The Thinker backbone comprises 48 layers ($d=2{,}048$, 32 query / 4 KV heads, $C=65{,}536$, $V=152{,}064$) routing each token to top-8 of 128 sparse experts ($d_{\text{moe}}=768$). The coupled Talker module comprises 20 layers ($d=1{,}024$, 16 query / 2 KV heads) routing to top-6 of 128 experts ($d_{\text{moe}}=384$) over a $3{,}072$-token speech vocabulary. Finally, an 8-layer \code{code2wav} neural vocoder ($d=1{,}024$, $d_{\text{ffn}}=3{,}072$, 16 vector quantizers with 1 semantic codebook of size $4{,}096$ and acoustic codebook size $2{,}048$, sliding window 72, upsampling factors $[8,5,4,3]$ and $[2,2]$) reconstructs continuous audio waveforms from discrete Talker tokens.
+  \item \emph{\code{zenlm/zen-omni-30b-thinking} ($31.72\text{B}$ total parameters, Sept~29):} Implements a text-only dense decoder with 64 layers, hidden dimension $d=5{,}120$, feed-forward width $d_{\text{ffn}}=27{,}648$, 40 query / 8 KV heads, untied embeddings ($V=152{,}064$), and $32{,}768$-token context across 16 BF16 shards. Every generated token traverses all $31.72\text{B}$ dense parameters rather than a sparse expert subset.
+\end{itemize}
+
+Making this distinction explicit prevents capacity misallocation: inference clusters provisioned for the $\sim 3\text{B}$ active-parameter compute envelope of \code{zen-omni-30b-instruct} incur nearly an order of magnitude higher per-token FLOPs if pointed at \code{zen-omni-30b-thinking}.
+
+\subsection{Frontier Sparse MoE: Designer 235B-A22B and Coder-1 480B}
+
+Zen~1 applies sparse Mixture-of-Experts routing~\cite{fedus2022switch} to two frontier-scale checkpoints targeting visual design reasoning and repository-scale software engineering:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{\code{zenlm/zen-designer-235b-a22b-\{instruct,thinking\}} ($235.67\text{B}$ total / $22\text{B}$ active):} Both repositories publish 96 BF16 Safetensors shards totaling $235{,}670{,}022{,}896$ parameters ($90.6\%$ parameter sparsity per forward pass). The text decoder spans 80 layers with $d=8{,}192$, 64 query heads, 8 KV heads ($8:1$ GQA compression), $V=151{,}936$, and $131{,}072$-token context, coupled to a 48-layer vision encoder ($d_{\text{vis}}=2{,}048$, patch size 14). The \code{-instruct} variant targets UI/UX layout synthesis, visual critique, and component export (CSS, React, design tokens), while \code{-thinking} pairs the same vision-language backbone with extended deliberation.
+  \item \emph{\code{zooai/coder-1-gguf} ($480.15\text{B}$ total parameters):} Released October~1, 2025 to supersede the partial September~12 \code{zooai/coder-1} upload, this repository provides a complete sparse MoE coding distribution ($480{,}154{,}875{,}392$ parameters in GGUF metadata, $262{,}144$-token context) quantized across 24 \code{Q3\_K\_M} shards and 32 \code{Q4\_K\_M} shards totaling $229.25\text{ GB}$ on disk. Unlike the JSON-inside-XML tool syntax of \code{zen-agent-4b}, its embedded Jinja template emits structured parameter-tag XML (\code{<function=...><parameter=...>} inside \code{<tool\_call>}) suited to multi-line source-code edits without JSON escaping overhead.
+\end{itemize}
+
+\subsection{Generative Visual Media: Video and Instruction-Driven Editing}
+
+Two Zen~1 repositories target non-autoregressive diffusion synthesis~\cite{peebles2023dit} in compressed latent space rather than causal next-token prediction:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \emph{\code{zenlm/zen-director} ($5.00\text{B}$ FP32 parameters):} A unified text-and-image-to-video (\code{ti2v}) spatiotemporal Diffusion Transformer comprising 30 layers, hidden width $d=3{,}072$, FFN width $d_{\text{ffn}}=14{,}336$, 24 attention heads, frequency embedding dimension $256$, and 48-channel input/output video latents conditioned on 512-token multilingual text embeddings. Distributed in 3 FP32 shards, it targets 720p synthesis at 24 frames per second within a single 24\,GB GPU envelope when cast to half precision.
+  \item \emph{\code{zenlm/zen-image-edit} ($20.43\text{B}$ BF16 parameters):} An instruction-following image editing and inpainting model built on a 60-layer Multimodal Diffusion Transformer (MMDiT) with 24 attention heads ($d_h=128$), three-axis rotary embeddings (\code{axes\_dims\_rope = [16, 56, 56]}), patch size 2, 64 input latent channels, and 16 output latent channels, conditioned by a 32-layer multimodal encoder ($d=3{,}584$, $V=151{,}936$, $C=32{,}768$) across 10 BF16 shards.
+\end{itemize}
+
+% ============================================================================
+\section{Analytical Memory, KV-Cache, and Quantization Analysis}
+\label{sec:memory}
+% ============================================================================
+
+To answer RQ2 from archived \code{config.json} geometry and Hugging Face artifact byte counts, we evaluate activation memory (KV cache) alongside static weight storage across GGUF and MLX runtimes.
+
+\subsection{Exact KV-Cache Footprints Under Grouped-Query Attention}
+
+For an autoregressive transformer with $L$ layers, $n_{kv}$ key--value heads per layer, head dimension $d_h$, and precision $b$ bytes per scalar ($b=2$ for BF16/FP16), the exact KV-cache memory consumed per token is:
+\begin{equation}
+  M_{\text{KV}}^{\text{tok}} = 2 \cdot L \cdot n_{kv} \cdot d_h \cdot b.
+  \label{eq:kv-formula}
+\end{equation}
+Because Zen~1 systematically replaces multi-head attention with GQA ratios ranging from $2:1$ (\code{zen-nano-0.6b}) to $8:1$ (\code{zen-omni-30b-instruct} Thinker and \code{zen-designer-235b-a22b}), KV-cache growth remains tractable at 64K--256K context lengths. Table~\ref{tab:zen1-kv} reports exact analytical values computed from Equation~\eqref{eq:kv-formula}.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{@{}L c r r r r@{}}
+\toprule
+\textbf{Zen 1 Model} & \textbf{GQA Ratio} & \textbf{BF16 KV / tok} & \textbf{KV @ 32K} & \textbf{KV @ Max Ctx} & \textbf{16-bit Weights} \\
+\midrule
+\code{zen-nano-0.6b} (40K max) & $2:1$ & 112.0\,KB & 3.50\,GB & 4.38\,GB & 1.19\,GB \\
+\code{zen-eco-4b-*} / \code{zen-agent-4b} (256K) & $4:1$ & 144.0\,KB & 4.50\,GB & 36.00\,GB & 8.04\,GB \\
+\code{zen-omni-30b-instruct} Thinker (64K) & $8:1$ & 96.0\,KB & 3.00\,GB & 6.00\,GB & 70.52\,GB \\
+\code{zen-omni-30b-thinking} Dense (32K) & $5:1$ & 256.0\,KB & 8.00\,GB & 8.00\,GB & 63.44\,GB \\
+\code{zen-designer-235b-a22b} Text (128K) & $8:1$ & 320.0\,KB & 10.00\,GB & 40.00\,GB & 471.34\,GB \\
+\bottomrule
+\end{tabularx}
+\caption{Exact analytical BF16/FP16 KV-cache footprints (binary units: $1\,\text{KB}=1{,}024\,\text{B}$, $1\,\text{GB}=2^{30}\,\text{B}$ for KV cache; decimal GB from $2\times\text{params}$ for 16-bit weights) derived from Zen~1 \code{config.json} geometry. The 8:1 GQA Thinker in \code{zen-omni-30b-instruct} uses 62.5\% less KV memory per token than dense \code{zen-omni-30b-thinking}.}
+\label{tab:zen1-kv}
+\end{table}
+
+Two systems implications follow directly from Table~\ref{tab:zen1-kv}. First, at full $262{,}144$-token context in FP16, the KV cache of \code{zen-eco-4b-instruct} ($36.00\text{ GB}$) exceeds its own FP16 weight footprint ($8.04\text{ GB}$) by $4.48\times$, meaning single-GPU or laptop deployments at maximum context require KV-cache quantization or prefix eviction. Second, despite carrying $11.2\%$ more total parameters than \code{zen-omni-30b-thinking}, the Thinker backbone of \code{zen-omni-30b-instruct} cuts per-token KV memory by $62.5\%$ ($96.0\text{ KB/tok}$ vs.\ $256.0\text{ KB/tok}$) because its 48-layer $n_{kv}=4$ design halves KV head count across $25\%$ fewer layers.
+
+\subsection{Multi-Runtime Quantization Hierarchy (GGUF and MLX)}
+
+Zen~1 introduced a three-format publication pattern: canonical 16-bit Safetensors for GPU clusters, GGUF~\cite{gguf2024} for CPU and hybrid offload runtimes, and 4-bit affine MLX~\cite{mlx2024} for Apple Silicon unified memory. Figure~\ref{fig:zen1-quant} compares actual artifact byte counts retrieved from the Hugging Face Hub API across quantization tiers for \code{zen-nano-0.6b} and complete weight files in \code{zen-eco-4b-agent-gguf}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  % Left panel: zen-nano-0.6b GGUF sizes (GB)
+  \begin{scope}[xshift=0cm]
+    \node[anchor=west, font=\scriptsize\scshape, text=ink] at (0.2,3.15) {(a) \code{zen-nano-0.6b} GGUF Artifacts};
+    \draw[borderGray, line width=0.5pt] (1.35,0.2) -- (1.35,2.80);
+    \draw[borderGray, line width=0.5pt] (1.35,0.2) -- (5.85,0.2);
+    % Scale 0 to 1.3 GB -> 3.0 cm per GB
+    \foreach \v/\x in {0.0/1.35, 0.4/2.55, 0.8/3.75, 1.2/4.95}{
+      \draw[borderGray, dashed, line width=0.3pt] (\x,0.2) -- (\x,2.80);
+      \node[below, text=muted] at (\x,0.18) {\v};
+    }
+    \node[below, text=slate] at (3.6,-0.20) {Artifact size (GB, decimal)};
+    % F16: 1.198 GB
+    \fill[slateLight] (1.35,2.24) rectangle ({1.35+1.198*3.0},2.62);
+    \node[left, text=slate] at (1.28,2.43) {\code{F16}};
+    \node[right, text=slate] at ({1.35+1.198*3.0+0.05},2.43) {1.20\,GB};
+    % Q8_0: 0.639 GB
+    \fill[muted] (1.35,1.62) rectangle ({1.35+0.639*3.0},2.00);
+    \node[left, text=slate] at (1.28,1.81) {\code{Q8\_0}};
+    \node[right, text=slate] at ({1.35+0.639*3.0+0.05},1.81) {0.64\,GB (-46.7\%)};
+    % Q5_K_M: 0.444 GB
+    \fill[slateMid] (1.35,1.00) rectangle ({1.35+0.444*3.0},1.38);
+    \node[left, text=slate] at (1.28,1.19) {\code{Q5\_K\_M}};
+    \node[right, text=slate] at ({1.35+0.444*3.0+0.05},1.19) {0.44\,GB (-62.9\%)};
+    % Q4_K_M: 0.397 GB
+    \fill[ink] (1.35,0.38) rectangle ({1.35+0.397*3.0},0.76);
+    \node[left, text=ink] at (1.28,0.57) {\code{Q4\_K\_M}};
+    \node[right, text=ink] at ({1.35+0.397*3.0+0.05},0.57) {0.40\,GB (-66.9\%)};
+  \end{scope}
+
+  % Right panel: zen-eco-4b-agent-gguf complete artifacts (GB)
+  \begin{scope}[xshift=7.65cm]
+    \node[anchor=west, font=\scriptsize\scshape, text=ink] at (0.2,3.15) {(b) \code{zen-eco-4b-agent-gguf} Complete Files};
+    \draw[borderGray, line width=0.5pt] (1.65,0.2) -- (1.65,2.80);
+    \draw[borderGray, line width=0.5pt] (1.65,0.2) -- (6.55,0.2);
+    % Scale 0 to 8.5 GB -> 0.44 cm per GB
+    \foreach \v/\x in {0/1.65, 2/2.53, 4/3.41, 6/4.29, 8/5.17}{
+      \draw[borderGray, dashed, line width=0.3pt] (\x,0.2) -- (\x,2.80);
+      \node[below, text=muted] at (\x,0.18) {\v};
+    }
+    \node[below, text=slate] at (4.05,-0.20) {Artifact size (GB, decimal)};
+    % 4B F16: 8.051 GB
+    \fill[slateLight] (1.65,2.30) rectangle ({1.65+8.051*0.44},2.62);
+    \node[left, text=slate] at (1.58,2.46) {4B \code{F16}};
+    \node[right, text=slate] at ({1.65+8.051*0.44+0.05},2.46) {8.05\,GB};
+    % 3B F16: 6.178 GB
+    \fill[muted] (1.65,1.80) rectangle ({1.65+6.178*0.44},2.12);
+    \node[left, text=slate] at (1.58,1.96) {3B \code{F16}};
+    \node[right, text=slate] at ({1.65+6.178*0.44+0.05},1.96) {6.18\,GB};
+    % 3B Q8_0: 3.285 GB
+    \fill[slateMid] (1.65,1.30) rectangle ({1.65+3.285*0.44},1.62);
+    \node[left, text=slate] at (1.58,1.46) {3B \code{Q8\_0}};
+    \node[right, text=slate] at ({1.65+3.285*0.44+0.05},1.46) {3.29\,GB};
+    % 3B Q4_K_M: 1.930 GB
+    \fill[slate] (1.65,0.80) rectangle ({1.65+1.930*0.44},1.12);
+    \node[left, text=slate] at (1.58,0.96) {3B \code{Q4\_K\_M}};
+    \node[right, text=slate] at ({1.65+1.930*0.44+0.05},0.96) {1.93\,GB};
+    % 4B Q2_K: 1.669 GB
+    \fill[ink] (1.65,0.30) rectangle ({1.65+1.669*0.44},0.62);
+    \node[left, text=ink] at (1.58,0.46) {4B \code{Q2\_K}};
+    \node[right, text=ink] at ({1.65+1.669*0.44+0.05},0.46) {1.67\,GB (-79.3\%)};
+  \end{scope}
+\end{tikzpicture}
+\caption{GGUF artifact sizes on Hugging Face for (a)~\code{zenlm/zen-nano-0.6b} and (b)~complete weight files in \code{zenlm/zen-eco-4b-agent-gguf}, answering RQ2. Solid black bars mark the smallest complete quantized file per repository; percentages indicate reduction relative to the matching \code{F16} build.}
+\label{fig:zen1-quant}
+\end{figure}
+
+Quantizing \code{zen-nano-0.6b} from \code{F16} ($1.20\text{ GB}$) to \code{Q4\_K\_M} ($0.40\text{ GB}$) reduces disk storage by $66.9\%$, while \code{Q8\_0} ($0.64\text{ GB}$) achieves a $46.7\%$ reduction. For the $4.02\text{B}$ agent model, \code{Q2\_K} lowers weight storage by $79.3\%$ relative to \code{F16} ($8.05\text{ GB} \to 1.67\text{ GB}$). On Apple Silicon, \code{zooai/nano-1} (\code{group\_size=128}) and \code{zen-eco-4b-agent-mlx} (\code{group\_size=64}) pack 4-bit affine weights into \code{U32} tensors ($4{,}022{,}272{,}000$ packed elements plus $196{,}096$ BF16 norm/scale scalars), yielding an analytical bit-width of $4.25$ bits per weight at $g=128$ ($73.4\%$ reduction vs.\ 16-bit) and $4.50$ bits per weight at $g=64$ ($71.9\%$ reduction vs.\ 16-bit) after accounting for per-group FP16 scales and biases.
+
+% ============================================================================
+\section{Deployment Status Matrix and Repository Audit}
+\label{sec:audit}
+% ============================================================================
+
+To provide actionable guidance for reproducibility and answer RQ3, Table~\ref{tab:zen1-status} classifies every Zen~1 repository by current lifecycle status (\code{active}, \code{superseded}, or \code{archival/partial}), completeness of weight shards, and empirical evaluation availability.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\textwidth}{@{}l l l l L@{}}
+\toprule
+\textbf{Repository} & \textbf{Status} & \textbf{Weights} & \textbf{Eval Ledger} & \textbf{Audit Notes / Successor} \\
+\midrule
+\code{zooai/nano-1} & Archival & Complete (MLX) & None & Early 4B MLX 4-bit (\code{g=128}) genesis build \\
+\code{zooai/eco-1} & Incomplete & 38/41 shards & None & Missing \code{config.json}, README, and 3 shards \\
+\code{zooai/coder-1} & Superseded & 5/32 shards & None & Replaced by \code{zooai/coder-1-gguf} (Oct~1) \\
+\code{zooai/coder-1-gguf} & Active & Complete (56) & None & Full 480.15B MoE \code{Q3\_K\_M} + \code{Q4\_K\_M} \\
+\code{zenlm/zen-nano-0.6b} & Superseded & Complete & None & Superseded by \code{zenlm/zen3-nano} \\
+\code{zenlm/zen-eco-4b-instruct} & Active & Complete & None & Includes LoRA \code{checkpoint-10/15}, MLX, F16 GGUF \\
+\code{zenlm/zen-eco-4b-thinking} & Active & Complete & None & Native \code{<think>} prompt seed, 256K ctx \\
+\code{zenlm/zen-agent-4b} & Active & Complete & None & Tool-calling XML schema, 3 GGUFs + MLX \\
+\code{zenlm/zen-eco-4b-agent-gguf} & Partial & Mixed & None & 4B F16/Q2\_K + 3B builds complete; 4B Q4--Q8 stubs \\
+\code{zenlm/zen-eco-4b-agent-mlx} & Active & Complete (MLX) & None & 4B MLX 4-bit (\code{g=64}), 40K ctx \\
+\code{zenlm/zen-omni-30b-instruct} & Superseded & Complete (15) & None & Superseded by \code{zenlm/zen3-omni} \\
+\code{zenlm/zen-omni-30b-thinking} & Superseded & Complete (16) & None & 31.72B dense text; superseded by \code{zen3-omni} \\
+\code{zenlm/zen-designer-235b-a22b-*} & Active & Complete (96) & None & Both instruct \& thinking; GGUF in Zen~3 \\
+\code{zenlm/zen-director} & Active & Complete (3) & None & 5.00B FP32 TI2V; supersedes \code{zen-video-i2v} \\
+\code{zenlm/zen-image-edit} & Active & Complete (10) & None & 20.43B BF16 60L MMDiT instruction editor \\
+\bottomrule
+\end{tabularx}
+\caption{Lifecycle and artifact completeness matrix for all sixteen Zen~1 repositories audited against the Hugging Face Hub API. The two 235B Designer repositories share identical completeness status and are grouped on one row.}
+\label{tab:zen1-status}
+\end{table}
+
+\subsection{Limitations and Observed Packaging Gaps}
+
+Five concrete limitations bound the conclusions of this technical report:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Incomplete genesis checkpoint (\code{zooai/eco-1}):} The September~12 upload records \code{model.\allowbreak safetensors.\allowbreak index.json} spanning $162.65\text{ GB}$ across 41 shards ($75{,}944$ tensor keys) and \code{vocab.json}, yet omits shards 12, 17, and 19 along with \code{config.json} and \code{README.md}. It cannot be loaded directly without external reconstruction.
+  \item \emph{Partial initial coding upload (\code{zooai/coder-1}):} Only 5 of 32 \code{Q4\_K\_M} shards reside in \code{zooai/coder-1}; practitioners must pull \code{zooai/coder-1-gguf} (October~1) for complete 24-shard \code{Q3\_K\_M} or 32-shard \code{Q4\_K\_M} weights.
+  \item \emph{Metadata stubs in \code{zenlm/zen-eco-4b-agent-gguf}:} Alongside complete 4B \code{F16} ($8.05\text{ GB}$), 4B \code{Q2\_K} ($1.67\text{ GB}$), and 3.09B agent builds (\code{F16}, \code{Q8\_0}, \code{Q5\_K\_M}, \code{Q4\_K\_M}), four 4B filenames (\code{Q4\_K\_M}, \code{Q4\_K\_M-fixed}, \code{Q5\_K\_M}, \code{Q8\_0}) are $6\text{ MB}$ header stubs. Local GGUF deployment of 4B mid-bit quantizations should re-quantize directly from the complete $8.05\text{ GB}$ \code{F16} GGUF artifact.
+  \item \emph{Prefix asymmetry in \code{zen-omni-30b-*}:} As shown in Table~\ref{tab:zen1-geom}, \code{zen-omni-30b-instruct} ($35.26\text{B}$ sparse MoE omni) and \code{zen-omni-30b-thinking} ($31.72\text{B}$ dense text) differ in active parameter count, layer depth, and modality coverage despite sharing a repository prefix.
+  \item \emph{No archived multi-trial accuracy or latency benchmarks:} None of the sixteen September--October 2025 repositories contains an \code{eval\_report.json} documenting timed trial counts, warmup windows, or confidence intervals on public tasks (such as MMLU, GSM8K, or LiveCodeBench). This paper therefore reports architectural and storage measurements exclusively and makes no comparative task-accuracy claims.
+\end{enumerate}
+
+% ============================================================================
+\section{Generational Lineage: Zen 1 to Zen 2--7}
+\label{sec:bridge}
+% ============================================================================
+
+Every architectural track introduced in Zen~1 anchored a multi-generation evolution across the Zen~LM roadmap, summarized in Table~\ref{tab:zen1-lineage}. In particular, the packaging audit findings documented in Section~\ref{sec:audit} directly shaped later release engineering: canonical repository naming in Zen~3 (\code{zen3-nano} replacing \code{zen-nano-0.6b}, \code{zen3-omni} consolidating \code{zen-omni-30b-*}), explicit \code{SHA256SUMS} and \code{eval\_report.json} verification artifacts in Zen~6 ternary quantization-aware post-training, and hybrid linear-full attention with runtime fast weights in Zen~6 and Zen~7.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l l L L@{}}
+\toprule
+\textbf{Zen 1 Track} & \textbf{Zen 1 Anchor Repos} & \textbf{Zen 2 / Zen 3 Evolution} & \textbf{Zen 4--7 Convergence} \\
+\midrule
+Edge Nano & \code{zen-nano-0.6b}, \code{zooai/nano-1} & \code{zen3-nano} (8.19B canonical) & Zen~6 Nano 2B/4B/9B 1.58-bit ternary \\
+Eco \& Agent & \code{zen-eco-4b-*}, \code{zen-agent-4b} & \code{zen-pro} + 6 domain 8B models & Standardized XML/MCP tool calling \\
+Coding MoE & \code{zooai/coder-1-gguf} (480B) & \code{zen-sql} + Zen~4 Coder series & Zen~5/6 agentic coding specialists \\
+Omni MoE & \code{zen-omni-30b-instruct} & \code{zen3-omni} + dedicated ASR/TTS & Unified multimodal + fast-weight Zen~7 \\
+MoE Vision & \code{zen-designer-235b-a22b-*} & \code{zen-vl-\{4,8,30\}b}, \code{zen-designer-gguf} & Native multimodal projectors (Zen~6) \\
+Video / Image & \code{zen-director}, \code{zen-image-edit} & \code{zen-world}, \code{zen3-image*}, \code{zen-3d} & Consolidated media pipelines \\
+\bottomrule
+\end{tabularx}
+\caption{Generational lineage mapping each Zen~1 track to its successors across Zen~2 through Zen~7.}
+\label{tab:zen1-lineage}
+\end{table}
+
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ============================================================================
+
+Zen~1 established the inaugural open-weight catalog of Zen~LM across sixteen public Hugging Face repositories spanning $0.60\text{B}$ to $480.15\text{B}$ parameters. Auditing every archived \code{config.json}, Safetensors index, and GGUF binary header yields exact GQA and sparse MoE specifications, closed-form BF16 KV-cache bounds showing a $62.5\%$ per-token cache reduction in the sparse Omni Thinker relative to the dense 64-layer reasoning model, and measured disk reductions of $66.9\%$--$79.3\%$ across edge GGUF quantizations. Preserving both the verified architectural record and the concrete genesis packaging gaps establishes an auditable technical foundation for the Zen~2 through Zen~7 series.
+
+\begin{thebibliography}{9}
+
+\bibitem{vaswani2017attention}
+A.~Vaswani, N.~Shazeer, N.~Parmar, J.~Uszkoreit, L.~Jones, A.~N. Gomez, {\L}.~Kaiser, and I.~Polosukhin.
+\newblock Attention is all you need.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2017.
+
+\bibitem{ainslie2023gqa}
+J.~Ainslie, J.~Lee-Thorp, M.~de~Jong, Y.~Zemlyanskiy, F.~Lebr\'on, and S.~Sanghai.
+\newblock GQA: Training generalized multi-query transformer models from multi-head checkpoints.
+\newblock In \emph{Proceedings of EMNLP}, 2023.
+
+\bibitem{su2024roformer}
+J.~Su, M.~Ahmed, Y.~Lu, S.~Pan, W.~Bo, and Y.~Liu.
+\newblock RoFormer: Enhanced transformer with rotary position embedding.
+\newblock \emph{Neurocomputing}, 568:127063, 2024.
+
+\bibitem{fedus2022switch}
+W.~Fedus, B.~Zoph, and N.~Shazeer.
+\newblock Switch transformers: Scaling to trillion parameter models with simple and efficient sparsity.
+\newblock \emph{Journal of Machine Learning Research}, 23(120):1--39, 2022.
+
+\bibitem{peebles2023dit}
+W.~Peebles and S.~Xie.
+\newblock Scalable diffusion models with transformers.
+\newblock In \emph{Proceedings of ICCV}, 2023.
+
+\bibitem{gguf2024}
+G.~Gerganov et~al.
+\newblock GGUF: Binary model format specification for quantized tensor inference.
+\newblock \url{https://github.com/ggml-org/ggml/blob/master/docs/gguf.md}, 2024.
+
+\bibitem{mlx2024}
+A.~Hannun, J.~Digani, A.~Katharopoulos, and R.~Collobert.
+\newblock MLX: Efficient and flexible machine learning on Apple Silicon.
+\newblock \url{https://github.com/ml-explore/mlx}, 2024.
+
+\bibitem{zen1hf2025}
+Zen~LM Research and Zoo Labs Foundation.
+\newblock Zen~1 open-weight model repositories (\code{zooai/*} and \code{zenlm/*}).
+\newblock Hugging Face Hub, \url{https://huggingface.co/zenlm} and \url{https://huggingface.co/zooai}, September--October 2025.
+
+\end{thebibliography}
+
+\end{document}

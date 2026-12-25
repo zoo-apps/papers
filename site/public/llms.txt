@@ -1,0 +1,185 @@
+# Zoo Labs Foundation — Research Papers
+
+> Open-weight AI (ZenLM), formal soundness proofs, Proof of AI, Pure Post-Quantum (ML-KEM-1024 + FIPS 204 ML-DSA-65) infrastructure, decentralized science, and conservation research.
+
+- Site: https://papers.zoo.ngo
+- Machine-Readable Catalog: https://papers.zoo.ngo/papers.json
+- Sitemap: https://papers.zoo.ngo/sitemap.xml
+- Repository: https://github.com/zoo-apps/papers
+- Zoo Improvement Proposals (ZIPs): https://zips.zoo.ngo
+- Formal Proofs Portal: https://proofs.zoo.ngo
+- Hanzo Research Papers: https://papers.hanzo.ai
+- Hanzo HIPs: https://hips.hanzo.ai
+- Lux Research Papers: https://papers.lux.network
+- Lux LPs: https://lps.lux.network
+
+Total published papers: 151
+
+## ZenLM & Foundation Models (96)
+
+- [Zen 8: Neural Mixture of Experts](https://papers.zoo.ngo/zen8-neural-moe/) (2026-12-20, 11p) [ZIP-0413, ZIP-0414, ZIP-0426] — Infinite Context, Continuous Learning, and Adaptive Depth. PDF: https://papers.zoo.ngo/pdfs/zen8-neural-moe.pdf
+- [Zen 7 (35B-A3B) and Learning During Use](https://papers.zoo.ngo/zen7/) (2026-12-15, 10p) [ZIP-0413, ZIP-0414, ZIP-0412] — Fast Weights, Sparse Attention, and Runtime Recurrence. PDF: https://papers.zoo.ngo/pdfs/zen7.pdf
+- [Zen 6: Hybrid Attention-State-Space Architecture, Nano Edge Inference, and Cyber Specialization](https://papers.zoo.ngo/zen6/) (2026-11-20, 5p) [ZIP-0413, ZIP-0427] — Hadamard-Rotated 1.58-Bit Ternary Checkpoints (2B/4B/9B/27B) and Deterministic Oracle-RL. PDF: https://papers.zoo.ngo/pdfs/zen6.pdf
+- [Zen 6 Nano and Zen 6: Hadamard-Rotated 1.58-Bit Ternary Post-Training and Multi-Runtime Open Weights](https://papers.zoo.ngo/zen6-ternary-qat/) (2026-11-15, 5p) [ZIP-0413, ZIP-0427] — Hybrid 3:1 Gated-DeltaNet and GQA Architecture Across 2B, 4B, 9B, and 27B Open-Weight Releases. PDF: https://papers.zoo.ngo/pdfs/zen6-ternary-qat.pdf
+- [Zen-Voyager: Navigable World Exploration](https://papers.zoo.ngo/zen-voyager/) (2026-06-17, 7p) [ZIP-0413, ZIP-0416] — Open-Ended 3D Scene Navigation. PDF: https://papers.zoo.ngo/pdfs/zen-voyager.pdf
+- [Zen-Video: High-Resolution Video Generation](https://papers.zoo.ngo/zen-video/) (2026-06-17, 8p) [ZIP-0413, ZIP-0416] — Temporal Coherence and Frame Interpolation. PDF: https://papers.zoo.ngo/pdfs/zen-video.pdf
+- [Zen-Guard-Stream: Token-Level Streaming Safety Filtering](https://papers.zoo.ngo/zen-guard-stream/) (2026-06-17, 8p) [ZIP-0413, ZIP-0414] — for Real-Time Generative AI Systems [0.5em] Technical Whitepaper v2025.05. PDF: https://papers.zoo.ngo/pdfs/zen-guard-stream_whitepaper.pdf
+- [Zen-Guard-Gen: Generative Safety Classification](https://papers.zoo.ngo/zen-guard-gen/) (2026-06-17, 8p) [ZIP-0413, ZIP-0414] — with Natural Language Explanations and Policy References [0.5em] Technical Whitepaper v2025.05. PDF: https://papers.zoo.ngo/pdfs/zen-guard-gen_whitepaper.pdf
+- [Zen-Video-I2V: Photorealistic Image-to-Video Generation](https://papers.zoo.ngo/zen-video-i2v/) (2026-06-16, 9p) [ZIP-0413, ZIP-0416] — with Controllable Motion Dynamics [0.5em] Technical Whitepaper v2025.04. PDF: https://papers.zoo.ngo/pdfs/zen-video-i2v_whitepaper.pdf
+- [Zen-3D: Controllable 3D Asset Generation](https://papers.zoo.ngo/zen-3d/) (2026-06-16, 9p) [ZIP-0413, ZIP-0416] — Image-to-3D Mesh and Texture Synthesis. PDF: https://papers.zoo.ngo/pdfs/zen-3d.pdf
+- [Zen 5: Reasoning-Native Frontier MoE and Coding Specialists (zen5.8, zen5.8-coder)](https://papers.zoo.ngo/zen5/) (2026-05-30, 4p) [ZIP-0413, ZIP-0415] — Generational Architecture Record Bridging Zen 4 to Zen 6. PDF: https://papers.zoo.ngo/pdfs/zen5.pdf
+- [Zen 3: Unified Omni, Vision, Speech, Safety Guard, and Domain-Specialist Model Suite](https://papers.zoo.ngo/zen3/) (2026-02-24, 9p) [ZIP-0413] — Canonical Consolidation, Vertical 8B Adaptation, 12 Hz Speech Synthesis, and Multi-Tier Guardrails Across Twenty-Seven Releases. PDF: https://papers.zoo.ngo/pdfs/zen3_whitepaper.pdf
+- [Zen 2: Multimodal Vision-Language, World, Audio, Speech, Translation, and Retrieval Models](https://papers.zoo.ngo/zen2/) (2025-11-13, 9p) [ZIP-0413] — Cross-Modal Architectures, Visual Agents, and Quantized Dense Retrieval Across Seventeen Open-Weight Releases. PDF: https://papers.zoo.ngo/pdfs/zen2_whitepaper.pdf
+- [Zen 1: First-Generation Open Edge, Reasoning, Agent, and Omni Models](https://papers.zoo.ngo/zen1/) (2025-09-25, 10p) [ZIP-0413] — Architectural Specifications, Multi-Runtime Quantization, and Open-Weight Lineage Across Sixteen Genesis Releases. PDF: https://papers.zoo.ngo/pdfs/zen1_whitepaper.pdf
+- [Zen Multilingual](https://papers.zoo.ngo/zen-multilingual/) (2026-03-02, 6p) [ZIP-0413, ZIP-0429] — 100+ Language Coverage and Low-Resource NLP. PDF: https://papers.zoo.ngo/pdfs/zen-multilingual.pdf
+- [Zen-Medical: Clinical Reasoning and Biomedical AI](https://papers.zoo.ngo/zen-medical/) (2026-03-02, 19p) [ZIP-0413, ZIP-0414] — Evidence-Grounded Medical Language Models. PDF: https://papers.zoo.ngo/pdfs/zen-medical.pdf
+- [Zen Legal](https://papers.zoo.ngo/zen-legal-ai/) (2026-03-02, 6p) [ZIP-0413, ZIP-0414] — AI-Assisted Legal Research and Analysis. PDF: https://papers.zoo.ngo/pdfs/zen-legal-ai.pdf
+- [Zen Financial](https://papers.zoo.ngo/zen-financial-ai/) (2026-03-02, 6p) [ZIP-0413, ZIP-0414] — AI for Capital Markets and Finance. PDF: https://papers.zoo.ngo/pdfs/zen-financial-ai.pdf
+- [Zen-Pro](https://papers.zoo.ngo/zen-pro/) (2026-02-27, 8p) [ZIP-0413, ZIP-0414] — A High-Performance Language Model for Complex Reasoning. PDF: https://papers.zoo.ngo/pdfs/zen-pro_whitepaper.pdf
+- [Zen 3 VL](https://papers.zoo.ngo/zen3-vl/) (2026-02-24, 7p) [ZIP-0413, ZIP-0416] — Vision-Language Understanding and Document OCR. PDF: https://papers.zoo.ngo/pdfs/zen3-vl_whitepaper.pdf
+- [Zen 3 Omni](https://papers.zoo.ngo/zen3-omni/) (2026-02-24, 7p) [ZIP-0413, ZIP-0414] — Unified Text, Vision, and Audio Model. PDF: https://papers.zoo.ngo/pdfs/zen3-omni_whitepaper.pdf
+- [Zen 3 Nano](https://papers.zoo.ngo/zen3-nano/) (2026-02-24, 7p) [ZIP-0413, ZIP-0414] — Third-Generation Compact Language Model. PDF: https://papers.zoo.ngo/pdfs/zen3-nano_whitepaper.pdf
+- [Zen 3 Guard](https://papers.zoo.ngo/zen3-guard/) (2026-02-24, 8p) [ZIP-0413, ZIP-0414] — Multilingual Policy and Safety Classifier. PDF: https://papers.zoo.ngo/pdfs/zen3-guard_whitepaper.pdf
+- [Zen 3 Embedding](https://papers.zoo.ngo/zen3-embedding/) (2026-02-24, 8p) [ZIP-0420, ZIP-0413] — Multilingual Dense Retrieval Representations. PDF: https://papers.zoo.ngo/pdfs/zen3-embedding_whitepaper.pdf
+- [Zen-Max](https://papers.zoo.ngo/zen-max/) (2026-02-20, 8p) [ZIP-0413, ZIP-0414] — Maximum Capability via Mixture-of-Experts Architecture. PDF: https://papers.zoo.ngo/pdfs/zen-max_whitepaper.pdf
+- [Zen 4 Ultra](https://papers.zoo.ngo/zen4-ultra/) (2026-02-15, 10p) [ZIP-0413, ZIP-0414] — Flagship High-Capacity Zen 4 MoE. PDF: https://papers.zoo.ngo/pdfs/zen4-ultra_whitepaper.pdf
+- [Zen 4 Thinking](https://papers.zoo.ngo/zen4-thinking/) (2026-02-15, 12p) [ZIP-0413, ZIP-0414] — Extended Chain-of-Thought Reasoning Models. PDF: https://papers.zoo.ngo/pdfs/zen4-thinking_whitepaper.pdf
+- [Zen 4 Coder Pro](https://papers.zoo.ngo/zen4-coder-pro/) (2026-02-15, 10p) [ZIP-0413, ZIP-0415] — High-Capacity Agentic Coding Specialist. PDF: https://papers.zoo.ngo/pdfs/zen4-coder-pro_whitepaper.pdf
+- [Zen-Voice: Zero-Shot Speech Synthesis and Cloning](https://papers.zoo.ngo/zen-voice-clone/) (2026-02-15, 17p) [ZIP-0413, ZIP-0414] — Low-Latency Neural Codec Voice Modeling. PDF: https://papers.zoo.ngo/pdfs/zen-voice-clone.pdf
+- [Zen-Reasoning: Structured Deliberation and Math](https://papers.zoo.ngo/zen-reasoning/) (2026-02-15, 17p) [ZIP-0409, ZIP-0410] — Step-Verified Chain-of-Thought Reasoning Models. PDF: https://papers.zoo.ngo/pdfs/zen-reasoning.pdf
+- [Zen-Coder-Flash](https://papers.zoo.ngo/zen-coder-flash/) (2026-02-05, 9p) [ZIP-0413, ZIP-0415] — Ultra-Low-Latency Code Completion via Knowledge Distillation. PDF: https://papers.zoo.ngo/pdfs/zen-coder-flash_whitepaper.pdf
+- [Zen 4 Pro](https://papers.zoo.ngo/zen4-pro/) (2026-01-15, 10p) [ZIP-0413, ZIP-0414] — Workstation and Cluster Production Tier. PDF: https://papers.zoo.ngo/pdfs/zen4-pro_whitepaper.pdf
+- [Zen 4 Mini](https://papers.zoo.ngo/zen4-mini/) (2026-01-15, 11p) [ZIP-0413, ZIP-0414] — Compact Edge and Local Inference Model. PDF: https://papers.zoo.ngo/pdfs/zen4-mini_whitepaper.pdf
+- [Zen 4 Max](https://papers.zoo.ngo/zen4-max/) (2026-01-15, 11p) [ZIP-0413, ZIP-0414] — High-Throughput Production MoE. PDF: https://papers.zoo.ngo/pdfs/zen4-max_whitepaper.pdf
+- [Zen 4 Coder Flash](https://papers.zoo.ngo/zen4-coder-flash/) (2026-01-15, 8p) [ZIP-0413, ZIP-0415] — Ultra-Low-Latency IDE Completion and Edit Model. PDF: https://papers.zoo.ngo/pdfs/zen4-coder-flash_whitepaper.pdf
+- [Zen 4 Coder](https://papers.zoo.ngo/zen4-coder/) (2026-01-15, 9p) [ZIP-0413, ZIP-0415] — Software Engineering and Repository Synthesis. PDF: https://papers.zoo.ngo/pdfs/zen4-coder_whitepaper.pdf
+- [Zen 4: Hierarchical Hybrid Attention Foundation Models](https://papers.zoo.ngo/zen4/) (2026-01-15, 10p) [ZIP-0413, ZIP-0414] — Fourth-Generation Open-Weight Architecture Overview. PDF: https://papers.zoo.ngo/pdfs/zen4_whitepaper.pdf
+- [Zen-Live: A Real-Time Conversational AI Model](https://papers.zoo.ngo/zen-live/) (2025-12-01, 8p) [ZIP-0413, ZIP-0414] — with Native Turn Management and Voice Interaction [0.5em] Technical Whitepaper v2025.03. PDF: https://papers.zoo.ngo/pdfs/zen-live_whitepaper.pdf
+- [Zen-Dub-Live: Real-Time Streaming AI Dubbing](https://papers.zoo.ngo/zen-dub-live/) (2025-12-01, 8p) [ZIP-0413, ZIP-0414] — for Live Video Content [0.5em] Technical Whitepaper v2025.04. PDF: https://papers.zoo.ngo/pdfs/zen-dub-live_whitepaper.pdf
+- [Zen-Dub](https://papers.zoo.ngo/zen-dub/) (2025-12-01, 6p) [ZIP-0413, ZIP-0414] — AI Voice Dubbing and Localization. PDF: https://papers.zoo.ngo/pdfs/zen-dub_whitepaper.pdf
+- [Zen-Translator: Neural Machine Translation](https://papers.zoo.ngo/zen-translator/) (2025-11-27, 11p) [ZIP-0413, ZIP-0429] — for Low-Resource Languages A Mixture-of-Distilled-Experts Architecture with Script-Aware Tokenization and Cultural Context Preservation. PDF: https://papers.zoo.ngo/pdfs/zen-translator.pdf
+- [Zen Privacy](https://papers.zoo.ngo/zen-privacy-federated/) (2025-11-15, 6p) [ZIP-0413, ZIP-0423] — Federated Learning and Privacy-Preserving AI. PDF: https://papers.zoo.ngo/pdfs/zen-privacy-federated.pdf
+- [Zen-World: Interactive World Simulation](https://papers.zoo.ngo/zen-world/) (2025-11-13, 8p) [ZIP-0413, ZIP-0416] — Physics-Aware 3D Environment Generation. PDF: https://papers.zoo.ngo/pdfs/zen-world.pdf
+- [Zen-Scribe: Speech Recognition and Transcription](https://papers.zoo.ngo/zen-scribe/) (2025-11-13, 7p) [ZIP-0413, ZIP-0414] — Multi-Language Speech-to-Text. PDF: https://papers.zoo.ngo/pdfs/zen-scribe_whitepaper.pdf
+- [Zen-Musician: Full-Length Music Generation](https://papers.zoo.ngo/zen-musician/) (2025-11-13, 7p) [ZIP-0413, ZIP-0414] — Lyric-Conditioned Multi-Genre Audio Synthesis. PDF: https://papers.zoo.ngo/pdfs/zen-musician.pdf
+- [Zen Embeddings](https://papers.zoo.ngo/zen-embeddings-retrieval/) (2025-11-13, 6p) [ZIP-0420, ZIP-0413] — Dense Retrieval and Semantic Search. PDF: https://papers.zoo.ngo/pdfs/zen-embeddings-retrieval.pdf
+- [Zen-VL](https://papers.zoo.ngo/zen-vl/) (2025-11-04, 6p) [ZIP-0413, ZIP-0416] — Vision-Language Understanding at 7B Scale. PDF: https://papers.zoo.ngo/pdfs/zen-vl_whitepaper.pdf
+- [Zen-Reranker: 7680-Dimensional Embeddings](https://papers.zoo.ngo/zen-reranker/) (2025-10-28, 12p) [ZIP-0420, ZIP-0413] — Semantic Optimization with BitDelta Compression. PDF: https://papers.zoo.ngo/pdfs/zen-reranker.pdf
+- [BitDelta](https://papers.zoo.ngo/zen-quantization/) (2025-10-15, 5p) [ZIP-0413, ZIP-0427] — Extreme Model Compression for the Zen Family. PDF: https://papers.zoo.ngo/pdfs/zen-quantization.pdf
+- [HLLM: Hamiltonian LLMs with Training-Free GRPO](https://papers.zoo.ngo/hllm-training-free-grpo/) (2025-10-15, 31p) [ZIP-0418, ZIP-0421] — 99.8% Cost Reduction via Semantic Optimization. PDF: https://papers.zoo.ngo/pdfs/hllm-training-free-grpo.pdf
+- [ZenLM: Group Sequence Policy Optimization and Open-Weight Architecture](https://papers.zoo.ngo/zenlm-gspo/) (2025-10-05, 14p) [ZIP-0413, ZIP-0414] — Sequence-Level Policy Gradients, Ring All-Reduce Training, 256K Long-Context Integration, and Post-Quantum Artifact Security. PDF: https://papers.zoo.ngo/pdfs/zenlm-gspo.pdf
+- [Zen-Next: Flagship Model](https://papers.zoo.ngo/zen-next/) (2025-09-30, 7p) [ZIP-0413, ZIP-0414] — Next-Generation Frontier Model. PDF: https://papers.zoo.ngo/pdfs/zen-next_whitepaper.pdf
+- [Zen-Guard: Multilingual Safety Moderation](https://papers.zoo.ngo/zen-guard/) (2025-09-30, 3p) [ZIP-0413, ZIP-0414] — AI Safety and Content Moderation. PDF: https://papers.zoo.ngo/pdfs/zen-guard_whitepaper.pdf
+- [Zen-Foley: Video-to-Audio Sound Effects](https://papers.zoo.ngo/zen-foley/) (2025-09-30, 7p) [ZIP-0413, ZIP-0414] — Synchronized Spatial Foley Synthesis. PDF: https://papers.zoo.ngo/pdfs/zen-foley.pdf
+- [Zen Coder: Agentic Code Generation Models](https://papers.zoo.ngo/zen-coder/) (2025-09-30, 8p) [ZIP-0413, ZIP-0415] — 4B-1T Parameter Code Generation. PDF: https://papers.zoo.ngo/pdfs/zen-coder_whitepaper.pdf
+- [Zen-Code: Code Completion and Intelligence at 14B Scale](https://papers.zoo.ngo/zen-code/) (2025-09-30, 9p) [ZIP-0413, ZIP-0415] — Repository-Scale Fill-in-the-Middle Code Model. PDF: https://papers.zoo.ngo/pdfs/zen-code_whitepaper.pdf
+- [Zen-Artist: Text-to-Image Generation](https://papers.zoo.ngo/zen-artist/) (2025-09-30, 7p) [ZIP-0413, ZIP-0416] — High-Quality Image Synthesis. PDF: https://papers.zoo.ngo/pdfs/zen-artist_whitepaper.pdf
+- [Zen-Director: Text-to-Video Generation](https://papers.zoo.ngo/zen-director/) (2025-09-29, 7p) [ZIP-0413, ZIP-0416] — Temporal Dynamics and Storyboard Synthesis. PDF: https://papers.zoo.ngo/pdfs/zen-director.pdf
+- [Zen-Agent: Autonomous Tool-Calling Model](https://papers.zoo.ngo/zen-agent/) (2025-09-28, 9p) [ZIP-0413, ZIP-0414] — MCP-Native Multi-Step Planning and Execution. PDF: https://papers.zoo.ngo/pdfs/zen-agent.pdf
+- [Zen Model Family Overview](https://papers.zoo.ngo/zen-family-overview/) (2025-09-25, 11p) [ZIP-0413, ZIP-0414, ZIP-0416, ZIP-0429] — Open-Weight Frontier Language, Multimodal, Vision, Audio, and Specialist Models. PDF: https://papers.zoo.ngo/pdfs/zen-family-overview.pdf
+- [Zen-Eco: Consumer Hardware Models](https://papers.zoo.ngo/zen-eco/) (2025-09-25, 7p) [ZIP-0413, ZIP-0414] — Optimized for Consumer-Grade Hardware. PDF: https://papers.zoo.ngo/pdfs/zen-eco_whitepaper.pdf
+- [Zen-Designer-Thinking: Visual Reasoning](https://papers.zoo.ngo/zen-designer-thinking/) (2025-09-25, 8p) [ZIP-0413, ZIP-0416] — Visual Reasoning and Analysis. PDF: https://papers.zoo.ngo/pdfs/zen-designer-thinking_whitepaper.pdf
+- [Zen-Designer-Instruct: Design Generation](https://papers.zoo.ngo/zen-designer-instruct/) (2025-09-25, 7p) [ZIP-0413, ZIP-0416] — Instruction-Following Design Model. PDF: https://papers.zoo.ngo/pdfs/zen-designer-instruct_whitepaper.pdf
+- [Zen-Artist-Edit: Image Editing and Inpainting](https://papers.zoo.ngo/zen-artist-edit/) (2025-09-25, 7p) [ZIP-0413, ZIP-0416] — Instruction-Following Image Editing. PDF: https://papers.zoo.ngo/pdfs/zen-artist-edit_whitepaper.pdf
+- [Zen-Nano: Mobile and IoT Intelligence](https://papers.zoo.ngo/zen-nano/) (2025-09-24, 7p) [ZIP-0413, ZIP-0414] — Ultra-Efficient Models for Edge Deployment. PDF: https://papers.zoo.ngo/pdfs/zen-nano_whitepaper.pdf
+- [Zen](https://papers.zoo.ngo/zen-base/) (2025-09-24, 8p) [ZIP-0413, ZIP-0414] — A Foundation Language Model for Instruction Following. PDF: https://papers.zoo.ngo/pdfs/zen-base_whitepaper.pdf
+- [Zen-Omni: Multimodal Text Model](https://papers.zoo.ngo/zen-omni/) (2025-09-23, 7p) [ZIP-0413, ZIP-0414] — Multimodal Text Understanding and Generation. PDF: https://papers.zoo.ngo/pdfs/zen-omni_whitepaper.pdf
+- [Comprehensive Code Intelligence Benchmarking for Zen](https://papers.zoo.ngo/zen-code-benchmarks/) (2025-09-15, 6p) [ZIP-0413, ZIP-0415] — Zen LM Technical Whitepaper. PDF: https://papers.zoo.ngo/pdfs/zen-code-benchmarks.pdf
+- [ZenBench: A Comprehensive AI Evaluation Suite with](https://papers.zoo.ngo/zen-benchmark-suite/) (2025-09-15, 7p) [ZIP-0413, ZIP-0414] — Contamination Detection and Adaptive Calibration. PDF: https://papers.zoo.ngo/pdfs/zen-benchmark-suite.pdf
+- [Zen Synthetic Data](https://papers.zoo.ngo/zen-synthetic-data/) (2025-08-15, 6p) [ZIP-0413, ZIP-0414] — Scalable Training Data Generation. PDF: https://papers.zoo.ngo/pdfs/zen-synthetic-data.pdf
+- [Mathematical Reasoning in Zen Models](https://papers.zoo.ngo/zen-mathematical-reasoning/) (2025-08-15, 6p) [ZIP-0409, ZIP-0410] — Zen LM Technical Whitepaper. PDF: https://papers.zoo.ngo/pdfs/zen-mathematical-reasoning.pdf
+- [Reducing Hallucinations in Zen Models: Retrieval Augmentation,](https://papers.zoo.ngo/zen-hallucination-reduction/) (2025-08-15, 8p) [ZIP-0413, ZIP-0414] — Confidence Calibration, and Citation-Grounded Generation. PDF: https://papers.zoo.ngo/pdfs/zen-hallucination-reduction.pdf
+- [Zen Enterprise](https://papers.zoo.ngo/zen-enterprise-deployment/) (2025-08-15, 7p) [ZIP-0413, ZIP-0414] — Deployment Architecture and Operations. PDF: https://papers.zoo.ngo/pdfs/zen-enterprise-deployment.pdf
+- [Knowledge Distillation for Efficient Zen Models:](https://papers.zoo.ngo/zen-knowledge-distillation/) (2025-07-15, 7p) [ZIP-0413, ZIP-0414] — Semantic-Preserving Multi-Teacher Distillation. PDF: https://papers.zoo.ngo/pdfs/zen-knowledge-distillation.pdf
+- [Long Context Scaling in Zen Models](https://papers.zoo.ngo/zen-context-extension/) (2025-07-15, 6p) [ZIP-0413, ZIP-0426] — 1M Token Extension. PDF: https://papers.zoo.ngo/pdfs/zen-context-extension.pdf
+- [Zen Agent Framework](https://papers.zoo.ngo/zen-agent-framework/) (2025-07-15, 7p) [ZIP-0413, ZIP-0414] — Autonomous AI Systems. PDF: https://papers.zoo.ngo/pdfs/zen-agent-framework.pdf
+- [Zen MoDE](https://papers.zoo.ngo/zen-mixture-of-experts/) (2025-06-15, 6p) [ZIP-0413, ZIP-0414] — Mixture of Distilled Experts Architecture. PDF: https://papers.zoo.ngo/pdfs/zen-mixture-of-experts.pdf
+- [Zen Hardware Optimization: GPU, TPU, and Edge Deployment](https://papers.zoo.ngo/zen-hardware-optimization/) (2025-06-15, 8p) [ZIP-0413, ZIP-0414] — FlashAttention, Custom CUDA Kernels, and Architecture-Aware Quantization. PDF: https://papers.zoo.ngo/pdfs/zen-hardware-optimization.pdf
+- [DSO](https://papers.zoo.ngo/zen-dso-protocol/) (2025-06-15, 8p) [ZIP-0409, ZIP-0410] — Decentralized Semantic Optimization Protocol. PDF: https://papers.zoo.ngo/pdfs/zen-dso-protocol.pdf
+- [DSO](https://papers.zoo.ngo/zen-distributed-training/) (2025-06-15, 6p) [ZIP-0413, ZIP-0434] — Decentralized Training Infrastructure for Zen. PDF: https://papers.zoo.ngo/pdfs/zen-distributed-training.pdf
+- [Zen Safety Framework](https://papers.zoo.ngo/zen-safety-evaluation/) (2025-05-15, 6p) [ZIP-0413, ZIP-0414] — Evaluation and Mitigation. PDF: https://papers.zoo.ngo/pdfs/zen-safety-evaluation.pdf
+- [Zen Inference Optimization](https://papers.zoo.ngo/zen-inference-optimization/) (2025-05-15, 7p) [ZIP-0413, ZIP-0414] — Serving at Scale. PDF: https://papers.zoo.ngo/pdfs/zen-inference-optimization.pdf
+- [Chain-of-Thought Reasoning in Zen Models:](https://papers.zoo.ngo/zen-chain-of-thought/) (2025-05-15, 7p) [ZIP-0413, ZIP-0414] — Verified CoT Training with Step-Level Supervision. PDF: https://papers.zoo.ngo/pdfs/zen-chain-of-thought.pdf
+- [Zen Audio Architecture](https://papers.zoo.ngo/zen-audio-architecture/) (2025-05-15, 6p) [ZIP-0413, ZIP-0414] — Universal Speech and Sound. PDF: https://papers.zoo.ngo/pdfs/zen-audio-architecture.pdf
+- [ASO](https://papers.zoo.ngo/zen-aso-protocol/) (2025-05-15, 9p) [ZIP-0409, ZIP-0410] — Active Semantic Optimization for Distributed AI. PDF: https://papers.zoo.ngo/pdfs/zen-aso-protocol.pdf
+- [Zen Vision Architecture](https://papers.zoo.ngo/zen-vision-architecture/) (2025-04-15, 6p) [ZIP-0413, ZIP-0416] — From Pixels to Understanding. PDF: https://papers.zoo.ngo/pdfs/zen-vision-architecture.pdf
+- [Reward Modeling for Zen Alignment:](https://papers.zoo.ngo/zen-reward-modeling/) (2025-04-15, 8p) [ZIP-0413, ZIP-0414] — Multi-Reward Ensembles and Synthetic Preference Generation. PDF: https://papers.zoo.ngo/pdfs/zen-reward-modeling.pdf
+- [Fine-Tuning Zen Models](https://papers.zoo.ngo/zen-finetuning/) (2025-04-15, 6p) [ZIP-0413, ZIP-0434] — Methods and Best Practices. PDF: https://papers.zoo.ngo/pdfs/zen-finetuning.pdf
+- [Zen Alignment](https://papers.zoo.ngo/zen-alignment/) (2025-04-15, 6p) [ZIP-0413, ZIP-0414] — RLHF and Constitutional AI at Scale. PDF: https://papers.zoo.ngo/pdfs/zen-alignment.pdf
+- [Zen Training Methodology](https://papers.zoo.ngo/zen-training-methodology/) (2025-03-15, 7p) [ZIP-0413, ZIP-0434] — From Pretraining to Deployment. PDF: https://papers.zoo.ngo/pdfs/zen-training-methodology.pdf
+- [Zen Multimodal Architecture](https://papers.zoo.ngo/zen-multimodal-architecture/) (2025-03-15, 5p) [ZIP-0413, ZIP-0416] — Unified Vision-Language-Audio. PDF: https://papers.zoo.ngo/pdfs/zen-multimodal-architecture.pdf
+- [Eco-1: A Z-JEPA Hyper-Modal MoE Architecture](https://papers.zoo.ngo/zoo-eco1-zjepa/) (2025-01-20, 10p) [ZIP-0413, ZIP-0414, ZIP-0416] — Joint-Embedding Predictive Architectures with Active Inference Alignment. PDF: https://papers.zoo.ngo/pdfs/zoo-eco1-zjepa.pdf
+- [BitDelta and DeltaSoup](https://papers.zoo.ngo/zoo-bitdelta-deltasoup/) (2025-01-15, 10p) [ZIP-0427, ZIP-0410] — Personalized and Community AI through 1-Bit Compact Model Updates. PDF: https://papers.zoo.ngo/pdfs/zoo-bitdelta-deltasoup.pdf
+- [High-Dimensional Embedding Spaces for Semantic Search](https://papers.zoo.ngo/embedding-7680/) (2025-01-15, 10p) [ZIP-0420] — The Case for 7680 Dimensions. PDF: https://papers.zoo.ngo/pdfs/embedding-7680.pdf
+- [Hamiltonian Large Language Models](https://papers.zoo.ngo/zoo-hamiltonian-llm/) (2024-12-15, 11p) [ZIP-0418, ZIP-0421] — Energy-Based Inference and Symplectic Dynamics for Zoo AI. PDF: https://papers.zoo.ngo/pdfs/zoo-hamiltonian-llm.pdf
+- [User-Owned AI Models on Zoo](https://papers.zoo.ngo/zoo-user-owned-models/) (2024-12-10, 10p) [ZIP-0402, ZIP-0701] — NFT-Based Model Ownership, Provenance, and Sovereign Fine-Tuning. PDF: https://papers.zoo.ngo/pdfs/zoo-user-owned-models.pdf
+
+## Formal Soundness Proofs (5)
+
+- [Proof-of-Inference: End-to-End Emission and On-Chain Enforcement](https://papers.zoo.ngo/proof-of-inference-emission/) (2026-06-24, 8p) [ZIP-0419, ZIP-0822, ZIP-0902] — Activation-Trace Commitments Making "No Real Compute, No Mint" a Theorem. PDF: https://papers.zoo.ngo/pdfs/proof-of-inference-emission.pdf
+- [Proof-of-Inference: Formal Soundness, Determinism Liveness, and Floating-Point No-Go](https://papers.zoo.ngo/proof-of-inference-soundness/) (2026-06-23, 8p) [ZIP-0419, ZIP-0822] — Companion Soundness Proofs for the Proof-of-AI Execution Verifier. PDF: https://papers.zoo.ngo/pdfs/proof-of-inference-soundness.pdf
+- [Thinking Chains (Proof of AI): Adversarial Soundness Review](https://papers.zoo.ngo/thinking-chains-soundness/) (2026-06-22, 7p) [ZIP-0901, ZIP-0902, ZIP-0419] — Red-Team Audit of Tier-0 Governance Contracts, Visibility Surface, and Issuance Claims. PDF: https://papers.zoo.ngo/pdfs/thinking-chains-soundness.pdf
+- [Zoo Per-LLM Chain Soundness](https://papers.zoo.ngo/zoo-per-llm-chain-soundness/) (2026-04-26, 5p) [ZIP-0434, ZIP-0811, ZIP-0822] — Deterministic Gradient Ordering, Attribution-Graph Correctness, and Byte-Identical Reproducibility. PDF: https://papers.zoo.ngo/pdfs/zoo-per-llm-chain-soundness.pdf
+- [Zoo DAO Governance Soundness](https://papers.zoo.ngo/zoo-dao-governance-soundness/) (2026-04-26, 5p) [ZIP-0017, ZIP-0603] — Homomorphic / Holographic-Consensus Voting with FHE-Tallied Secrecy and Sybil Bounds. PDF: https://papers.zoo.ngo/pdfs/zoo-dao-governance-soundness.pdf
+
+## Proof of AI & Consensus (8)
+
+- [Proof of AI](https://papers.zoo.ngo/zoo-poai-consensus/) (2026-08-18, 52p) [ZIP-0419, ZIP-0822, ZIP-0902] — CPU-Verifiable Useful Work with PQ-Rooted Omnichain Settlement. PDF: https://papers.zoo.ngo/pdfs/zoo-poai-consensus.pdf
+- [Proof of AI: Native Execution Proofs and the Hamiltonian Market Maker](https://papers.zoo.ngo/hanzo-proof-of-ai/) (2026-06-23, 22p) [ZIP-0419, ZIP-0801, ZIP-0822] — Freivalds Integer Verification and Symplectic Pricing for Verified Compute. PDF: https://papers.zoo.ngo/pdfs/hanzo-proof-of-ai.pdf
+- [Thinking Chains](https://papers.zoo.ngo/thinking-chains/) (2026-06-21, 14p) [ZIP-0901, ZIP-0902, ZIP-0419] — Proof of AI: Trustless Money from Useful Intelligence. PDF: https://papers.zoo.ngo/pdfs/thinking-chains.pdf
+- [Beluga Application Chain](https://papers.zoo.ngo/beluga-l3/) (2026-01-15, 18p) [ZIP-0901, ZIP-0500] — AI Model Economics and Ocean Conservation. PDF: https://papers.zoo.ngo/pdfs/beluga-l3-whitepaper.pdf
+- [Zoo Per-LLM Chains](https://papers.zoo.ngo/zoo-per-llm-chains/) (2025-12-15, 20p) [ZIP-0434, ZIP-0811, ZIP-0822] — One Sovereign Chain per Model: Unified Training, Research, and Pooled GPU Hosting on Quasar. PDF: https://papers.zoo.ngo/pdfs/zoo-per-llm-chains.pdf
+- [Zoo Network Consensus: Quasar + PoAI Dual-Layer Verification](https://papers.zoo.ngo/zoo-quasar-benchmarks/) (2025-11-01, 10p) [ZIP-0811, ZIP-0822, ZIP-0823] — Benchmarks and Latency Analysis for Post-Quantum Finality and Useful-Work Proofs. PDF: https://papers.zoo.ngo/pdfs/zoo-quasar-benchmarks.pdf
+- [Zoo Network Architecture](https://papers.zoo.ngo/network-architecture/) (2025-09-15, 23p) [ZIP-0000, ZIP-0015] — Decentralized AI Applications and Research Infrastructure. PDF: https://papers.zoo.ngo/pdfs/zoo-network-architecture.pdf
+- [Quasar Consensus on Zoo Network](https://papers.zoo.ngo/zoo-consensus/) (2024-07-15, 11p) [ZIP-0811, ZIP-0812, ZIP-0823] — Post-Quantum Threshold Finality and Dual-Path Lattice Verification. PDF: https://papers.zoo.ngo/pdfs/zoo-consensus.pdf
+
+## Post-Quantum & Infrastructure (9)
+
+- [Z-Chain: Universal Zero-Knowledge Proof and PQ Identity Rollup](https://papers.zoo.ngo/zoo-zchain-zkp/) (2026-02-15, 7p) [ZIP-0810, ZIP-0811] — Transparent Post-Quantum Proofs and Validator Commitments on Zoo Network. PDF: https://papers.zoo.ngo/pdfs/zoo-zchain-zkp.pdf
+- [ZIP-0803: Encrypted Streaming Replication for Zoo Services](https://papers.zoo.ngo/zip-0803-encrypted-sqlite-replication/) (2026-01-15, 6p) [ZIP-0803, ZIP-0823] — Pure Post-Quantum ZAP Binary Frame Replication and S3 Backup Protocol. PDF: https://papers.zoo.ngo/pdfs/zip-0803-encrypted-sqlite-replication.pdf
+- [Chain-Native Threshold Signatures on Zoo Network](https://papers.zoo.ngo/zoo-threshold-signatures/) (2025-12-15, 13p) [ZIP-0812, ZIP-0014] — Replacing External MPC with Consensus-Secured Threshold Cryptography. PDF: https://papers.zoo.ngo/pdfs/zoo-threshold-signatures.pdf
+- [Threshold Fully Homomorphic Encryption on Zoo Network](https://papers.zoo.ngo/zoo-fhe/) (2025-09-15, 13p) [ZIP-0005, ZIP-0017] — GPU-Accelerated Confidential Computation for Smart Contracts. PDF: https://papers.zoo.ngo/pdfs/zoo-fhe.pdf
+- [Zoo–Hanzo Settlement Integration](https://papers.zoo.ngo/zoo-hanzo-settlement/) (2025-03-15, 10p) [ZIP-0801, ZIP-0822] — AI Compute Payments and Cross-Network Receipt Finality. PDF: https://papers.zoo.ngo/pdfs/zoo-hanzo-settlement.pdf
+- [Zoo–Lux Bridge Protocol](https://papers.zoo.ngo/zoo-lux-bridge-protocol/) (2025-02-25, 10p) [ZIP-0800, ZIP-0818] — Multi-Chain Asset Transfer via Post-Quantum Warp Messaging. PDF: https://papers.zoo.ngo/pdfs/zoo-lux-bridge-protocol.pdf
+- [Post-Quantum Cryptography Suite for Zoo Network](https://papers.zoo.ngo/zoo-pq-crypto/) (2024-10-15, 9p) [ZIP-0005, ZIP-0816, ZIP-0818, ZIP-0823, ZIP-0824] — NIST FIPS 203 ML-KEM-1024, FIPS 204 ML-DSA-65/87, FIPS 205 SLH-DSA, and Lattice Threshold Security. PDF: https://papers.zoo.ngo/pdfs/zoo-pq-crypto.pdf
+- [Zoo Omnichain Teleport](https://papers.zoo.ngo/zoo-omnichain-teleport/) (2024-09-10, 9p) [ZIP-0802, ZIP-0818] — Unified Liquidity and NFT Bridging Across 18+ Chains. PDF: https://papers.zoo.ngo/pdfs/zoo-omnichain-teleport.pdf
+- [Zoo FHE-AI: Privacy-Preserving AI Training and Inference](https://papers.zoo.ngo/zoo-fhe-ai/) (2024-08-25, 11p) [ZIP-0423, ZIP-0005] — Encrypted Neural Computation on the Zoo Network. PDF: https://papers.zoo.ngo/pdfs/zoo-fhe-ai.pdf
+
+## DSO, ASO & Semantic Memory (10)
+
+- [Active Semantic Optimization (ASO)](https://papers.zoo.ngo/hanzo-aso/) (2025-09-15, 19p) [ZIP-0409, ZIP-0421] — Training-Free Adaptation via Bayesian Product-of-Experts Decoding. PDF: https://papers.zoo.ngo/pdfs/hanzo-aso.pdf
+- [Experience Ledger: Decentralized Semantic Optimization for LLMs](https://papers.zoo.ngo/experience-ledger-dso/) (2025-09-15, 28p) [ZIP-0404, ZIP-0410, ZIP-0420] — Three-Layer Storage with 7680-Dim Embeddings. PDF: https://papers.zoo.ngo/pdfs/experience-ledger-dso.pdf
+- [ZIP-002: Zen-Reranker Integration](https://papers.zoo.ngo/zip-002-zen-reranker/) (2025-01-15, 23p) [ZIP-0420, ZIP-0427, ZIP-0410] — Native 7680-Dimensional Embeddings with BitDelta Compression. PDF: https://papers.zoo.ngo/pdfs/zip-002-zen-reranker.pdf
+- [Federated DSO: Privacy-Preserving Distributed Learning](https://papers.zoo.ngo/federated-dso/) (2024-12-01, 9p) [ZIP-0410, ZIP-0423] — Privacy-Preserving LLM Learning Across Decentralized Networks. PDF: https://papers.zoo.ngo/pdfs/federated-dso.pdf
+- [Zoo DSO: Decentralized Semantic Optimization](https://papers.zoo.ngo/zoo-dso/) (2024-10-28, 6p) [ZIP-0410, ZIP-0409] — Byzantine-Robust Prior Aggregation for Collective Intelligence. PDF: https://papers.zoo.ngo/pdfs/zoo-dso.pdf
+- [Zoo Gym Protocol](https://papers.zoo.ngo/zoo-gym-protocol/) (2024-09-05, 14p) [ZIP-0434, ZIP-0421] — Decentralized Generalized Yield Mining for GSPO Training. PDF: https://papers.zoo.ngo/pdfs/zoo-gym-protocol.pdf
+- [Experience Ledgers: Learning from Human-AI Interaction](https://papers.zoo.ngo/experience-ledger/) (2024-08-15, 8p) [ZIP-0401, ZIP-0404] — Persistent Semantic Memory. PDF: https://papers.zoo.ngo/pdfs/experience-ledger.pdf
+- [Decentralized Semantic Optimization (DSO)](https://papers.zoo.ngo/hanzo-dso/) (2023-12-15, 20p) [ZIP-0410, ZIP-0404] — Byzantine-Robust Prior Aggregation for Collective Model Adaptation. PDF: https://papers.zoo.ngo/pdfs/hanzo-dso.pdf
+- [Gym: Democratizing AI Model Training](https://papers.zoo.ngo/gym-training-platform/) (2023-05-28, 24p) [ZIP-0434] — Open-Source Training Infrastructure. PDF: https://papers.zoo.ngo/pdfs/gym-training-platform.pdf
+- [Zoo Experience Ledger](https://papers.zoo.ngo/zoo-experience-ledger/) (2021-10-15, 13p) [ZIP-0401, ZIP-0404] — Content-Addressable Semantic Memory. PDF: https://papers.zoo.ngo/pdfs/zoo-experience-ledger.pdf
+
+## Conservation, DeSci & DAO (23)
+
+- [The Zoo DAO](https://papers.zoo.ngo/zoo-dao/) (2026-06-22, 6p) [ZIP-0017, ZIP-0104, ZIP-0603] — How a Model Zoo Builds a Community, Rewards Its Builders, and Forks Itself. PDF: https://papers.zoo.ngo/pdfs/zoo-dao.pdf
+- [Zoo Tokenomics](https://papers.zoo.ngo/tokenomics/) (2025-09-15, 42p) [ZIP-0016, ZIP-0002] — 100% Airdrop Community-Owned AI Infrastructure. PDF: https://papers.zoo.ngo/pdfs/zoo-tokenomics.pdf
+- [Hamiltonian Market Maker (HMM)](https://papers.zoo.ngo/hanzo-hmm/) (2025-09-15, 15p) [ZIP-0801, ZIP-0805] — Physics-Inspired Automated Market Making for AI Compute. PDF: https://papers.zoo.ngo/pdfs/hanzo-hmm.pdf
+- [Decentralized Research Coordination](https://papers.zoo.ngo/research-coordination/) (2025-08-15, 14p) [ZIP-0600, ZIP-0603] — Multi-Institution Scientific Collaboration. PDF: https://papers.zoo.ngo/pdfs/zoo-research-coordination.pdf
+- [Research DAO Governance](https://papers.zoo.ngo/zoo-dao-research-governance/) (2025-07-15, 19p) [ZIP-0603, ZIP-0104] — On-Chain Peer Review and Funding for Open Science. PDF: https://papers.zoo.ngo/pdfs/zoo-dao-research-governance.pdf
+- [Conservation Impact Bonds](https://papers.zoo.ngo/impact-bonds/) (2025-07-15, 15p) [ZIP-0500, ZIP-0501] — Tokenized Environmental Impact Finance. PDF: https://papers.zoo.ngo/pdfs/zoo-impact-bonds.pdf
+- [AI-Verified Carbon Credits](https://papers.zoo.ngo/carbon-credits/) (2025-06-15, 14p) [ZIP-0425, ZIP-0500] — Satellite-Validated Carbon Offset Protocol. PDF: https://papers.zoo.ngo/pdfs/zoo-carbon-credits.pdf
+- [AI Habitat Modeling](https://papers.zoo.ngo/habitat-modeling/) (2025-03-15, 19p) [ZIP-0500, ZIP-0425] — Predictive Habitat Analysis and Restoration. PDF: https://papers.zoo.ngo/pdfs/zoo-habitat-modeling.pdf
+- [Satellite Ecology with Deep Learning](https://papers.zoo.ngo/satellite-ecology/) (2025-02-20, 14p) [ZIP-0425, ZIP-0501] — Remote Sensing for Ecosystem Monitoring. PDF: https://papers.zoo.ngo/pdfs/zoo-satellite-ecology.pdf
+- [Federated Learning for Wildlife Data](https://papers.zoo.ngo/federated-wildlife/) (2025-01-15, 14p) [ZIP-0423, ZIP-0424] — Privacy-Preserving Cross-Organization Learning. PDF: https://papers.zoo.ngo/pdfs/zoo-federated-wildlife.pdf
+- [Mobile AI Inference for Field Research](https://papers.zoo.ngo/mobile-inference/) (2024-12-15, 13p) [ZIP-0424, ZIP-0427] — Edge AI for Wildlife Monitoring. PDF: https://papers.zoo.ngo/pdfs/zoo-mobile-inference.pdf
+- [Agent NFTs: Tokenized AI Ownership and Governance](https://papers.zoo.ngo/agent-nft/) (2024-07-15, 10p) [ZIP-0402, ZIP-0703] — Governance Framework for Autonomous AI Agents. PDF: https://papers.zoo.ngo/pdfs/agent-nft.pdf
+- [Zoo DEX: Decentralized Exchange for AI Assets and Research Tokens](https://papers.zoo.ngo/zoo-dex/) (2024-06-15, 9p) [ZIP-0805, ZIP-0700] — Native AMM Liquidity and Conservation Fee Routing. PDF: https://papers.zoo.ngo/pdfs/zoo-dex.pdf
+- [Decentralized Science on Zoo Network](https://papers.zoo.ngo/zoo-desci-platform/) (2023-11-15, 14p) [ZIP-0600, ZIP-0601, ZIP-0602] — Open Research Coordination with Verifiable Provenance. PDF: https://papers.zoo.ngo/pdfs/zoo-desci-platform.pdf
+- [Citizen Science Platform](https://papers.zoo.ngo/citizen-science/) (2023-09-15, 16p) [ZIP-0602, ZIP-0601] — Crowdsourced Data Collection for Conservation. PDF: https://papers.zoo.ngo/pdfs/zoo-citizen-science.pdf
+- [Open Data Commons for Conservation](https://papers.zoo.ngo/data-commons/) (2023-07-15, 13p) [ZIP-0601, ZIP-0600] — Shared Scientific Data Infrastructure. PDF: https://papers.zoo.ngo/pdfs/zoo-data-commons.pdf
+- [Wildlife Tracking with Computer Vision](https://papers.zoo.ngo/wildlife-tracking/) (2023-05-15, 14p) [ZIP-0501, ZIP-0424] — Real-Time Animal Detection and Monitoring. PDF: https://papers.zoo.ngo/pdfs/zoo-wildlife-tracking.pdf
+- [Deep Learning for Species Classification](https://papers.zoo.ngo/species-classification/) (2023-03-15, 17p) [ZIP-0416, ZIP-0501] — Multi-Modal Species Identification. PDF: https://papers.zoo.ngo/pdfs/zoo-species-classification.pdf
+- [Educational AI for Conservation](https://papers.zoo.ngo/educational-ai/) (2023-01-15, 14p) [ZIP-0600] — Adaptive Learning for Environmental Education. PDF: https://papers.zoo.ngo/pdfs/zoo-educational-ai.pdf
+- [Conservation AI: Species Protection Systems](https://papers.zoo.ngo/conservation-ai/) (2022-11-15, 15p) [ZIP-0500, ZIP-0501] — AI for Wildlife Conservation. PDF: https://papers.zoo.ngo/pdfs/zoo-conservation-ai.pdf
+- [Zoo DAO Governance](https://papers.zoo.ngo/dao-governance/) (2022-09-15, 12p) [ZIP-0017, ZIP-0603] — Quadratic Voting and Scientific Governance. PDF: https://papers.zoo.ngo/pdfs/zoo-dao-governance.pdf
+- [Agent NFTs: Token Standard for Autonomous AI Agents](https://papers.zoo.ngo/zoo-agent-nft/) (2021-10-15, 15p) [ZIP-0402, ZIP-0701, ZIP-0703] — AI Agent Tokenization and Token-Bound Accounts. PDF: https://papers.zoo.ngo/pdfs/zoo-agent-nft.pdf
+- [Zoo Labs Foundation Mission](https://papers.zoo.ngo/foundation-mission/) (2021-10-15, 15p) [ZIP-0000, ZIP-0500] — AI-Blockchain Research for Conservation, Education, and Science. PDF: https://papers.zoo.ngo/pdfs/zoo-foundation-mission.pdf

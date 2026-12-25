@@ -1,29 +1,24 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Zen, ZenMono } from '@hanzo/font'
 import { ThemeProvider } from 'next-themes'
 import { siteConfig } from '@/config/papers'
 import './global.css'
 
-const geist = Geist({
-  subsets: ['latin'],
-  variable: '--font-geist',
-  display: 'swap',
-})
-
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
-  variable: '--font-geist-mono',
-  display: 'swap',
-})
+const sans = Zen
+const mono = ZenMono
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name} Research Papers`,
+  metadataBase: new URL('https://papers.zoo.ngo'),
+  title: {
+    default: `${siteConfig.name} Research Papers`,
+    template: `%s | ${siteConfig.name} Papers`,
+  },
   description: siteConfig.description,
   openGraph: {
     title: `${siteConfig.name} Research Papers`,
     description: siteConfig.description,
-    url: siteConfig.website,
-    siteName: `${siteConfig.name} Papers`,
+    url: 'https://papers.zoo.ngo',
+    siteName: `${siteConfig.name} Research Papers`,
     type: 'website',
   },
   twitter: {
@@ -41,7 +36,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${geistMono.variable}`}
+      className={`${sans.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <head>

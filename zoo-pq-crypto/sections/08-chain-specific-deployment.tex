@@ -8,11 +8,11 @@
 \toprule
 \textbf{Chain / Layer} & \textbf{Primitives} & \textbf{Usage} \\
 \midrule
-\KChain{} & \MLKEM{}-768, \MLDSA{}-65 & User transactions, key exchange, contract auth \\
+\KChain{} & \MLKEM{}-1024, \MLDSA{}-65 & User transactions, key exchange, contract auth \\
 \QChain{} & \Corona{} & Validator threshold ops, collective signing, DKG \\
-Consensus & BLS12-381 + \Corona{} & Hybrid dual-path finality \cite{zoo-consensus} \\
+Consensus & \MLDSA{}-65 / \Corona{} (+ opt-out BLS12-381) & ZIP-0823 Pure-PQ finality default \cite{zoo-consensus} \\
 PKI / Governance & \SLHDSA{}-SHA2-192s & Root certs, constitutional amendments \\
-P2P Networking & \MLKEM{}-768 + X25519 & Hybrid encrypted validator channels \\
+P2P Networking & \MLKEM{}-1024 + \MLDSA{}-65 & Pure-PQ TLS 1.3 mTLS validator channels (ZIP-0823 default; X25519MLKEM768 browser edge) \\
 \bottomrule
 \end{tabular}
 \caption{Cryptographic deployment across Zoo chains}
