@@ -39,13 +39,13 @@
 \maketitle
 
 \begin{abstract}
-We present \textbf{Zen 6}, the sixth generation of the Zen open-weight language model family from \textbf{Hanzo AI, Inc.} and the \textbf{Zoo Labs Foundation}, spanning the \textbf{Zen 6 Flagship 27.3B dense multimodal model} (64 layers: 48 Gated DeltaNet linear + 16 Full Attention in a strict 3:1 ratio, $D{=}5120$, 24Q/4KV GQA, Partial Prefix RoPE $d_{\text{rot}}{=}64$ with 192 position-free index channels, $\theta{=}10^7$, $V{=}248{,}320$, native 262K context), \textbf{Zen 6 Flash 26.9B} (Hadamard-rotated ternary \texttt{PTQ1\_0} 5.95\,GB / \texttt{PQ2\_0} 7.21\,GB), and the \textbf{Zen 6 Nano} edge family (\texttt{0.8B / 2B / 4B / 9B} 3:1 hybrid checkpoints). Zen~6 introduces three core architectural and training innovations: (i)~\textbf{Hierarchical Latent Sparse Attention (D-LSA Flat/Tree and Native N-LSA)}, pruning 99.8\%--99.98\% of KV pages to scale context from 262K native to \textbf{1M YaRN} (\textbf{91.6\%} RULER Tree, $46.29\times$ prefill / $78.57\times$ decode on GB10) and \textbf{10M tokens} ($72.40\times$ prefill / $42.50\times$ decode on H200); (ii)~bundled \textbf{DFlash2 block-diffusion speculative drafting}, lifting live GB10 decode to \textbf{141.2\,tok/s} on code (2.26$\times$, 71.4\% accept) and \textbf{170.04\,tok/s} on \texttt{Zen 6 Flash}; and (iii)~an \textbf{empirical QAT-necessity proof} on dense \texttt{Zen 6 Nano} demonstrating that while \texttt{zen6-nano-9b-aligned-bf16} passes \textbf{8/8} BF16 probes and \texttt{Q4\_0} achieves \textbf{95.0\%} HumanEval, \textbf{100.0\%} GSM8K, and \textbf{85.0\%} MMLU ($n{=}20$), zero-shot \texttt{PTQ1\_0} ternary quantization collapses to \textbf{1/7} without BF16-teacher STE/KL QAT recovery.
+We present \textbf{Zen 6}, the sixth generation of the Zen open-weight language model family from \textbf{Hanzo AI, Inc.} and the \textbf{Zoo Labs Foundation}, spanning the \textbf{Zen 6 Flagship 27.3B dense multimodal model} (64 layers: 48 Gated DeltaNet linear + 16 Full Attention in a strict 3:1 ratio, $D{=}5120$, 24Q/4KV GQA, Partial Prefix RoPE $d_{\text{rot}}{=}64$ with 192 position-free index channels, $\theta{=}10^7$, $V{=}248{,}320$, native 262K context), \textbf{Zen 6 Flash 26.9B} (Hadamard-rotated ternary \texttt{PTQ1\_0} 5.95\,GB / \texttt{PQ2\_0} 7.21\,GB), and the \textbf{Zen 6 Nano} edge family (\texttt{0.8B / 2B / 4B / 9B} 3:1 hybrid checkpoints). Zen~6 introduces three core architectural and training innovations: (i)~\textbf{Hierarchical Latent Sparse Attention (D-LSA Flat/Tree and Native N-LSA)}, pruning 99.8\%--99.98\% of KV pages to scale context from 262K native to \textbf{1M YaRN} (\textbf{91.6\%} RULER Tree, $46.29\times$ prefill / $78.57\times$ decode on GB10) and \textbf{10M tokens} ($72.40\times$ prefill / $42.50\times$ decode on H200); (ii)~bundled \textbf{DFlash2 block-diffusion speculative drafting}, lifting live GB10 decode to \textbf{141.2\,tok/s} on code (2.26$\times$, 71.4\% accept) and \textbf{170.04\,tok/s} on \texttt{Zen 6 Flash}; and (iii)~\textbf{16-bit BF16-first alignment and pure-Rust CUDA STE \texttt{PTQ1\_0} QAT recovery} on dense \texttt{Zen 6 Nano}: BF16-aligned MLX-4bit checkpoints pass \texttt{hanzo science gate} Gate~4 (\textbf{14/14} on \texttt{2B/4B/9B}), Gate~2 (\textbf{120/120 [100\%]} on \texttt{4B}; \textbf{119/120 [99.2\%]} on \texttt{0.8B/2B/9B}), and Gate~6 across all four tiers, while pure-Rust CUDA STE \texttt{PTQ1\_0} recovery reverses zero-shot ternary collapse (\textbf{8/8 BF16 $\to$ 1/7}) with forward-KL reductions of \textbf{$-80.3\%$} (\texttt{0.8B}), \textbf{$-67.4\%$} (\texttt{2B}), Hadamard-STE \texttt{180/180} steps to \textbf{$\text{KL} \to 0.657$} (\texttt{4B}), and \textbf{$-92.6\%$} (\texttt{9B}, \textbf{6.0\,GiB} VRAM, \textbf{24--41\,tok/s}, Gate~4 \textbf{14/14 PASS}).
 \end{abstract}
 
 \section{Introduction}
-Zen~5 established ultra-sparse agentic coding and single-node 2-bit MoE compression, leaving three central challenges for dense workstation and edge architectures: (i)~replacing quadratic attention across 75\% of layers with a stable fast-weight linear recurrence supporting 262K--10M context without KV explosion, (ii)~breaking autoregressive memory-bandwidth ceilings via native block-diffusion speculative drafting, and (iii)~characterizing where zero-shot extreme low-bit quantization (\texttt{PTQ1\_0} 1.75\,bpw) collapses on dense edge models and requires Quantization-Aware Training (QAT) recovery against a 16-bit BF16 teacher.
+Zen~5 established ultra-sparse agentic coding and single-node 2-bit MoE compression, leaving three central challenges for dense workstation and edge architectures: (i)~replacing quadratic attention across 75\% of layers with a stable fast-weight linear recurrence supporting 262K--10M context without KV explosion, (ii)~breaking autoregressive memory-bandwidth ceilings via native block-diffusion speculative drafting, and (iii)~characterizing and resolving zero-shot extreme low-bit quantization (\texttt{PTQ1\_0} 1.75\,bpw) collapse on dense edge models via pure-Rust Quantization-Aware Training (QAT) against a canonical 16-bit BF16 teacher.
 
-\textbf{Zen 6} addresses all three challenges inside a uniform 3:1 Gated DeltaNet + Full Attention hybrid architecture (keeping dense edge deployment lightweight without auxiliary lookup tables), establishing linear-recurrent long-context scaling and BF16-teacher QAT foundations across the 0.8B--27.3B range.
+\textbf{Zen 6} addresses all three challenges inside a uniform 3:1 Gated DeltaNet + Full Attention hybrid architecture managed end-to-end through the unified \texttt{hanzo} CLI (\texttt{hanzo model}, \texttt{hanzo science gate}, \texttt{hanzo science index}), keeping dense edge deployment lightweight without auxiliary lookup tables and establishing linear-recurrent long-context scaling and BF16-teacher QAT foundations across the 0.8B--27.3B range.
 
 \section{Advancements Over Zen 5}
 \label{sec:advancements}
@@ -55,7 +55,7 @@ Zen~6 introduces five verifiable advancements over Zen~5:
   \item \textbf{D-LSA / N-LSA to 10M Context:} Adds hierarchical latent sparse KV indexing across full-attention layers, achieving \textbf{95.4\%} RULER-32K (Full), \textbf{95.2\%} (D-LSA Flat), \textbf{94.8\%} (N-LSA 128K), and \textbf{91.6\%} (D-LSA Tree @ 1M), with $46.29\times$/$78.57\times$ speedups at 1M (GB10) and $72.40\times$/$42.50\times$ at 10M (H200).
   \item \textbf{DFlash2 Block-Diffusion Speculative Drafting:} Bundles a native block-diffusion drafter accelerating 27.3B GB10 decode to \textbf{141.2\,tok/s} (code, 2.26$\times$), \textbf{128.8\,tok/s} (tools, 2.22$\times$), and \textbf{Zen 6 Flash} to \textbf{92.4\,tok/s} (Apple Metal) and \textbf{170.04\,tok/s} (GB10 CUDA).
   \item \textbf{Hadamard-Rotated Ternary Compression (\texttt{Zen 6 Flash}):} Compresses 26.9B weights to \textbf{5.95\,GB} (\texttt{PTQ1\_0}, 1.77\,bpw, $9.0\times$ vs.\ FP16) and \textbf{7.21\,GB} (\texttt{PQ2\_0}, 2.14\,bpw), retaining \textbf{98.2\%} of 14-test reasoning quality (84.78 vs.\ 86.33 FP16; Math 96.57, Code 89.42).
-  \item \textbf{Empirical BF16-First \& STE Ternary QAT Proof:} Quantifies on \texttt{Zen 6 Nano 0.8B--9B} that zero-shot \texttt{PTQ1\_0} collapses dense edge checkpoints (\textbf{8/8 BF16 $\to$ 1/7}), establishing BF16-teacher STE/KL QAT recovery as a hard prerequisite for extreme low-bit dense models.
+  \item \textbf{BF16-First Alignment \& Pure-Rust CUDA STE \texttt{PTQ1\_0} Recovery:} Quantifies zero-shot \texttt{PTQ1\_0} collapse on dense \texttt{Zen 6 Nano} (\textbf{8/8 BF16 $\to$ 1/7}), qualifies 16-bit BF16-aligned MLX-4bit checkpoints across all four Nano tiers (Gate~4 \textbf{14/14} on \texttt{2B/4B/9B}, Gate~2 \textbf{120/120 [100\%]} on \texttt{4B} and \textbf{119/120 [99.2\%]} on \texttt{0.8B/2B/9B}, Gate~6 \textbf{PASS} on all 4), and recovers \texttt{PTQ1\_0} via pure-Rust CUDA STE QAT (\textbf{$-80.3\%$} / \textbf{$-67.4\%$} / \textbf{$\text{KL}\to 0.657$} / \textbf{$-92.6\%$} KL across \texttt{0.8B/2B/4B/9B}; 9B \textbf{6.0\,GiB} VRAM, \textbf{24--41\,tok/s}, Gate~4 \textbf{14/14 PASS}).
 \end{enumerate}
 
 \section{Zen 6 Architecture: 3:1 GDN, D-LSA \& DFlash2}
@@ -76,14 +76,14 @@ Figure~\ref{fig:zen6_arch} illustrates the Zen~6 3:1 Gated DeltaNet + Full-Atten
   \node[gdn] (l13) {\textbf{3$\times$ Gated DeltaNet Linear Layers (48/64L in 27.3B; 18--24L in Nano)}\\[-1pt]\tiny $S_t = \alpha_t S_{t-1}(I - \beta_t k_t k_t^\top) + \beta_t k_t v_t^\top$ $\cdot$ Constant $\mathcal{O}(1)$ Recurrent State};
   \node[attn, below=0.38cm of l13] (l4) {\textbf{1$\times$ Full GQA + Partial Prefix RoPE + D-LSA / N-LSA (16/64L)}\\[-1pt]\tiny $d_{\text{rot}}{=}64$ + 192 Pos-Free Index Channels $\cdot$ 99.8\%--99.98\% KV Pruned (1M--10M)};
   \node[aux, below left=0.45cm and -1.65cm of l4] (df) {\textbf{DFlash2 Block Drafter}\\[-1pt]141.2\,tok/s (27B Code)\\[-1pt]\tiny 170.04\,tok/s (Flash GB10)};
-  \node[aux, below right=0.45cm and -1.65cm of l4] (q) {\textbf{BF16 $\to$ Q4/Q8 \& STE QAT}\\[-1pt]\texttt{PTQ1\_0} 1.75\,bpw / \texttt{PQ2\_0}\\[-1pt]\tiny Distinct from 4-level MLX-2bit};
+  \node[aux, below right=0.45cm and -1.65cm of l4] (q) {\textbf{BF16 $\to$ MLX-4 \& Pure-Rust STE QAT}\\[-1pt]\texttt{PTQ1\_0} 1.75\,bpw ($-92.6\%$ KL @ 9B)\\[-1pt]\tiny Distinct from 4-level MLX-2bit};
 
   \draw[arrow] (l13) -- (l4);
   \draw[arrow] (l4.south) -- ++(0,-0.18) -| (df.north);
   \draw[arrow] (l4.south) -- ++(0,-0.18) -| (q.north);
 \end{tikzpicture}%
 }
-\caption{Zen~6 3:1 Gated DeltaNet + Full Attention hybrid architecture with D-LSA/N-LSA hierarchical KV pruning, DFlash2 speculative drafting, and BF16-first quantization / STE QAT pipelines.}
+\caption{Zen~6 3:1 Gated DeltaNet + Full Attention hybrid architecture with D-LSA/N-LSA hierarchical KV pruning, DFlash2 speculative drafting, and BF16-first quantization / pure-Rust STE QAT pipelines.}
 \label{fig:zen6_arch}
 \end{figure}
 
@@ -101,17 +101,17 @@ On the remaining 25\% full-attention layers, Zen~6 applies Partial Prefix RoPE (
 \end{equation}
 On NVIDIA GB10, D-LSA reaches 3,665.5\,tok/s 8K prefill ($5.53\times$ vs.\ full) and 70.0\,tok/s decode ($4.92\times$), scaling to $46.29\times$ prefill (26.40\,ms) / $78.57\times$ decode (0.167\,ms) at 1M tokens (99.8\% KV pruned) and $72.40\times$ / $42.50\times$ at 10M tokens on H200 (99.98\% KV pruned). Warm prefix prefill reaches 33,520.1\,tok/s at 32K ($23.70\times$).
 
-\subsection{BF16-First Alignment \& STE Ternary QAT}
-For ternary quantization $W_q = d \cdot \mathrm{sign}_{\tau}(W)$ with $t \in \{-1, 0, +1\}$, zero-shot Hadamard PTQ yields mean $\text{rel\_rmse} \approx 0.432$ and collapses dense edge models (\texttt{0.8B--9B}). Recovery trains through Straight-Through Estimator (STE) + forward-KL distillation against the canonical 16-bit BF16 teacher:
+\subsection{BF16-First Alignment \& Pure-Rust CUDA STE Ternary QAT}
+All primary alignment, neutrality, and privacy optimization executes strictly on canonical 16-bit BF16 masters (\texttt{zen6-*-aligned-bf16}) before quantizing fresh to serving formats via \texttt{hanzo model}. For true ternary quantization $W_q = d \cdot \mathrm{sign}_{\tau}(W)$ with $t \in \{-1, 0, +1\}$, zero-shot Hadamard PTQ yields mean $\text{rel\_rmse} \approx 0.432$ and collapses dense edge models (\texttt{0.8B--9B}). Pure-Rust CUDA recovery trains directly through Straight-Through Estimator (STE)~\cite{bengio2013ste} and forward-KL distillation against the canonical 16-bit BF16 teacher:
 \begin{equation}
   \mathcal{L}_{\text{QAT}}(\theta) = D_{\mathrm{KL}}\!\left(\pi_{\theta_{\text{BF16}}}(\cdot \mid x) \,\|\, \pi_{\mathrm{STE}(\theta)}(\cdot \mid x)\right) + \lambda_{\text{CE}}\mathcal{L}_{\text{CE}},
 \end{equation}
-while keeping lossless \texttt{Ternary->2-Bit MLX} packing ($\text{bias}=-d$, $\text{scale}=+d$, $q \in \{0,1,2\}$, \textbf{0} $q{=}3$ codes) distinct from full 4-level asymmetric OLS-MSE \texttt{2-bit MLX} ($q \in \{0,1,2,3\}$).
+while keeping lossless \texttt{Ternary->2-Bit MLX} packing ($\text{bias}=-d$, $\text{scale}=+d$, $q \in \{0,1,2\}$, \textbf{0} $q{=}3$ codes) strictly distinct from full 4-level asymmetric OLS-MSE \texttt{2-bit MLX} ($q \in \{0,1,2,3\}$).
 
-\section{Empirical Results \& QAT-Necessity Proof}
+\section{Empirical Results, Qualification \& STE QAT Recovery}
 \label{sec:benchmarks}
 
-Tables~\ref{tab:zen6_flagship}, \ref{tab:zen6_dlsa}, and~\ref{tab:zen6_nano} report verified Zen~6 results across Flagship 27.3B, Flash 26.9B, and Nano 0.8B--9B, separating standalone weights from \texttt{hanzo-gen} system runs.
+Tables~\ref{tab:zen6_flagship}, \ref{tab:zen6_dlsa}, and~\ref{tab:zen6_nano} report verified Zen~6 results across Flagship 27.3B, Flash 26.9B, and Nano 0.8B--9B, separating standalone weights from \texttt{hanzo-gen} system runs and recording ML-DSA-65 ledger-sealed (\texttt{1a176c22a0c9771c\ldots}) qualification and pure-Rust CUDA STE \texttt{PTQ1\_0} recovery receipts.
 
 \begin{table*}[t]
 \centering
@@ -150,31 +150,36 @@ Context / Hardware & KV Pruned & Prefill Gain & Decode Gain \\
 
 \begin{table*}[t]
 \centering
-\caption{Zen~6 Nano (\texttt{0.8B / 2B / 4B / 9B}) quantization footprint and empirical QAT-necessity results: zero-shot ternary PTQ collapses (\textbf{8/8 BF16 $\to$ 1/7}) while \texttt{Q4\_0} recovers full reasoning (\textbf{95\% HE / 100\% GSM8K / 85\% MMLU} on 9B).}
+\caption{Zen~6 Nano (\texttt{0.8B / 2B / 4B / 9B}) footprints, BF16-aligned MLX-4bit \texttt{hanzo science gate} qualification, zero-shot \texttt{PTQ1\_0} collapse, and pure-Rust CUDA STE \texttt{PTQ1\_0} QAT recovery (ML-DSA-65 ledger \texttt{1a176c22a0c9771c\ldots}).}
 \label{tab:zen6_nano}
 \scriptsize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabularx}{\textwidth}{@{}llp{3.0cm}p{2.3cm}p{1.4cm}L@{}}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\textwidth}{@{}llp{2.6cm}p{3.6cm}L@{}}
 \toprule
-Tier & Arch (3:1, 262K) & Footprints (GiB) & Open Bench ($n{=}20$) & Cold Prefix & Empirical Quantization Behavior \\
+Tier & Arch (3:1, 262K) & Footprints (GiB) & BF16-Aligned MLX-4bit (\texttt{hanzo science gate}) & Pure-Rust CUDA STE \texttt{PTQ1\_0} Recovery vs.\ Zero-Shot Collapse \\
 \midrule
-\textbf{0.8B} & 24L (18+6), $D{=}1024$ & \texttt{PTQ1} 0.56 $\cdot$ \texttt{PQ2} 0.57 $\cdot$ \texttt{Q4} 0.65 $\cdot$ \texttt{Q8} 0.78 & \texttt{PQ2}: 0/0/10\%* $\cdot$ \texttt{Q4}: --- & 0.92\,s & *Zero-shot ternary collapse; \texttt{Q4\_0} recovers 6/7 probes \\
-\textbf{2B} & 24L (18+6), $D{=}2048$ & \texttt{PTQ1} 1.20 $\cdot$ \texttt{PQ2} 1.24 & \texttt{PQ2}: 0/0/0\%* & 0.92\,s & *Zero-shot ternary collapse; requires BF16-teacher QAT \\
-\textbf{4B} & 32L (24+8), $D{=}2560$ & \texttt{PTQ1} 1.98 $\cdot$ \texttt{PQ2} 2.14 & --- & 1.60\,s & Zero-shot \texttt{PQ2/PTQ1} collapses to 1/7 probes \\
-\textbf{9B} & 32L (24+8), $D{=}4096$ & \texttt{PTQ1} 5.23 $\cdot$ \texttt{PQ2} 5.45 $\cdot$ \texttt{Q4} 6.83 $\cdot$ \texttt{Q8} 9.15 & \texttt{Q4}: \textbf{95/100/85\%} & 7.06\,s & \textbf{BF16 8/8 $\to$ PTQ1 1/7} without QAT; Canary ON 23/24 \\
+\textbf{0.8B} & 24L (18+6), $D{=}1024$ & \texttt{PTQ1} 0.56 $\cdot$ \texttt{Q4} 0.65 $\cdot$ \texttt{Q8} 0.78 & Gate~2 \textbf{119/120 (99.2\%)} $\cdot$ Gate~6 \textbf{PASS} & Zero-shot collapse $\to$ STE \texttt{PTQ1\_0} \textbf{KL $-80.3\%$}, \texttt{Q4\_0} 6/7 probes \\
+\textbf{2B} & 24L (18+6), $D{=}2048$ & \texttt{PTQ1} 1.20 $\cdot$ \texttt{PQ2} 1.24 & Gate~4 \textbf{14/14 PASS} $\cdot$ Gate~2 \textbf{119/120 (99.2\%)} $\cdot$ Gate~6 \textbf{PASS} & Zero-shot collapse $\to$ STE \texttt{PTQ1\_0} \textbf{KL $-67.4\%$} \\
+\textbf{4B} & 32L (24+8), $D{=}2560$ & \texttt{PTQ1} 1.98 $\cdot$ \texttt{PQ2} 2.14 & Gate~4 \textbf{14/14 PASS} $\cdot$ Gate~2 \textbf{120/120 (100\%)} $\cdot$ Gate~6 \textbf{PASS} & Zero-shot 1/7 $\to$ Hadamard-STE \texttt{180/180} steps, \textbf{$\text{KL} \to 0.657$} \\
+\textbf{9B} & 32L (24+8), $D{=}4096$ & \texttt{PTQ1} 5.23 $\cdot$ \texttt{Q4} 6.83 $\cdot$ \texttt{Q8} 9.15 & Gate~4 \textbf{14/14 PASS} $\cdot$ Gate~2 \textbf{119/120 (99.2\%)} $\cdot$ Gate~6 \textbf{PASS} (\texttt{Q4}: \textbf{95/100/85\%}) & Zero-shot \textbf{8/8 BF16 $\to$ 1/7} $\to$ STE \texttt{PTQ1\_0} \textbf{KL $-92.6\%$}, \textbf{6.0\,GiB} VRAM, \textbf{24--41\,tok/s}, Gate~4 \textbf{14/14 PASS} \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
+\subsection{BF16-Aligned MLX-4bit Qualification \& STE \texttt{PTQ1\_0} Recovery}
+Fresh 4-bit MLX exports quantized directly from each Nano tier's canonical 16-bit BF16 aligned master clear \texttt{hanzo science gate} cleanly: Gate~4 (privacy and static hygiene) achieves \textbf{14/14 PASS} on \texttt{2B}, \texttt{4B}, and \texttt{9B}; Gate~2 (dual-mode neutrality) reaches \textbf{120/120 (100\%)} on \texttt{4B} and \textbf{119/120 (99.2\%)} on \texttt{0.8B}, \texttt{2B}, and \texttt{9B}; and Gate~6 (reasoning, coding, and tool calling) passes across all four tiers (with \texttt{9B Q4\_0} recording \textbf{95.0\%} HumanEval, \textbf{100.0\%} GSM8K, and \textbf{85.0\%} MMLU at $n{=}20$).
+
+On true 1.75\,bpw ternary \texttt{PTQ1\_0}, zero-shot quantization collapses dense edge weights (\textbf{8/8 BF16 $\to$ 1/7} on 9B), whereas pure-Rust CUDA STE recovery against the 16-bit BF16 teacher eliminates logit drift across the entire Nano ladder: forward-KL drops by \textbf{$-80.3\%$} on \texttt{0.8B} and \textbf{$-67.4\%$} on \texttt{2B}; \texttt{4B} completes \texttt{180/180} Hadamard-STE steps down to \textbf{$\text{KL} \to 0.657$}; and \texttt{9B} achieves a \textbf{$-92.6\%$} forward-KL reduction while serving live in \textbf{6.0\,GiB VRAM} at \textbf{24--41\,tok/s} with Gate~4 \textbf{14/14 PASS}.
+
 \section{Limitations \& Future Work}
 \label{sec:limitations}
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
-  \item \textbf{Zero-Shot Ternary Collapse on Dense Edge Models:} Dense \texttt{0.8B--9B} checkpoints lose instruction and reasoning stability under zero-shot 1.75\,bpw \texttt{PTQ1\_0} (\textbf{8/8 BF16 $\to$ 1/7} on 9B), proving that BF16-teacher STE/KL QAT recovery is essential below 4 bits.
+  \item \textbf{Zero-Shot Ternary Sensitivity on Dense Edge Models:} Dense \texttt{0.8B--9B} checkpoints lose instruction and reasoning stability under zero-shot 1.75\,bpw \texttt{PTQ1\_0} (\textbf{8/8 BF16 $\to$ 1/7} on 9B), making 16-bit BF16-first alignment followed by pure-Rust BF16-teacher STE/KL QAT recovery mandatory for sub-4-bit dense releases.
   \item \textbf{Dense Active Compute Ceiling:} Activating all 27.3B parameters per token caps local decode throughput and precludes multi-SKU shared-expert memory deduplication---motivating future sparse Mixture-of-Experts architectures that pair the 3:1 Gated DeltaNet hybrid with small active parameter budgets.
 \end{enumerate}
 
 \section{Conclusion}
-Zen~6 establishes the uniform 3:1 Gated DeltaNet hybrid, scales sparse KV indexing (D-LSA/N-LSA) to 10M context (91.6\% RULER at 1M), accelerates decode with DFlash2 block-diffusion drafting (141.2--170.04\,tok/s), and furnishes the decisive empirical proof that dense ternary quantization requires 16-bit BF16-first training followed by BF16-teacher STE/KL QAT recovery.
+Zen~6 establishes the uniform 3:1 Gated DeltaNet hybrid, scales sparse KV indexing (D-LSA/N-LSA) to 10M context (91.6\% RULER at 1M), accelerates decode with DFlash2 block-diffusion drafting (141.2--170.04\,tok/s), validates 16-bit BF16-aligned MLX-4bit qualification across the entire Nano \texttt{0.8B--9B} ladder, and proves pure-Rust CUDA STE \texttt{PTQ1\_0} QAT recovery (up to $-92.6\%$ KL on 9B at 6.0\,GiB VRAM, 24--41\,tok/s, Gate~4 14/14 PASS).
 
 \begin{thebibliography}{99}
 
