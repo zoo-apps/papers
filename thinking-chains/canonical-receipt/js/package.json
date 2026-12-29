@@ -1,0 +1,11 @@
+{
+  "name": "@zoo/thinking-chains-canonical-receipt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "description": "Independent Node.js FIPS 204 ML-DSA-65 verifier for Zoo Thinking Chains canonical execution receipts",
+  "dependencies": {
+    "@noble/post-quantum": "0.8.1"
+  }
+}
