@@ -1,0 +1,44 @@
+{
+  "seed": 1352,
+  "fips204_mldsa65_parity_vectors": "3/3",
+  "jobs_100_cross_runtime_parity": "100/100",
+  "adversarial_24_cross_runtime_parity": "24/24",
+  "diffs_100": [],
+  "diffs_adv": [],
+  "python_benchmark": {
+    "runtime": "python-3.11-stdlib-mldsa65",
+    "elapsed_ms": 691.353,
+    "jobs_per_sec": 144.64,
+    "summary": {
+      "VERIFIED": 100,
+      "REJECTED": 0,
+      "UNVERIFIED": 0,
+      "settlement_authorized": 100
+    }
+  },
+  "node_benchmark": {
+    "runtime": "node-v26.15.1-noble-pq-0.8.1-mldsa65",
+    "elapsed_ms": 58.761,
+    "jobs_per_sec": 1701.81,
+    "summary": {
+      "VERIFIED": 100,
+      "REJECTED": 0,
+      "UNVERIFIED": 0,
+      "settlement_authorized": 100
+    }
+  },
+  "speedup_node_vs_python": 11.77,
+  "wire_size_metrics": {
+    "avg_body_bytes": 2269.3,
+    "avg_full_receipt_bytes": 9761.6,
+    "mldsa65_raw_pk_bytes": 1952,
+    "mldsa65_raw_sig_bytes": 3309,
+    "mldsa65_b64_pk_chars": 2604,
+    "mldsa65_b64_sig_chars": 4412,
+    "attestation_overhead_ratio": 4.3
+  },
+  "audit_merkle_sample_job0": {
+    "provenance_root": "19231485a02b96c3c1158f61579cc1b1b39545f67154ff0d30006bdc4081d1c6",
+    "canonical_receipt_hash": "ee18f5510eac4b13f82121cc6e16850032529197b9510aa69a01aa265dbd53c9"
+  }
+}
