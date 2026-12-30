@@ -1,52 +1,38 @@
-# Zoo Labs Research Papers
+# Scientific Contribution Attribution and Reputation
 
-Technical papers covering decentralized AI training (DSO, PoAI), open-weight foundation models (including the complete **Zen 1 → Zen 8 Chronological Technical Report Series** co-developed with **Hanzo AI, Inc.**), conservation technology, DAO governance, tokenomics, and the Zoo Network application layer built on Hanzo and Lux infrastructure.
+## Overview
 
-## Zen 1 → Zen 8 Chronological Technical Report Series
+This repository provides a CPU-only Python reference implementation for attributing reusable scientific contributions without double-counting copied work or allowing colluding identities to manufacture reputation.
 
-All eight generation-by-generation technical reports (`zen1-foundation` through `zen8-adaptive-intelligence`, `.tex` + `.md` + `.pdf`) are published at [papers.zoo.ngo](https://papers.zoo.ngo) and mirrored at [papers.zenlm.org](https://papers.zenlm.org) and [papers.hanzo.ai](https://papers.hanzo.ai), with open weights at [huggingface.co/zooai](https://huggingface.co/zooai) and [huggingface.co/zenlm](https://huggingface.co/zenlm).
+## Files
 
-## Structure
+- `attribution.py`: Core module with `Contribution`, `AttributionGraph`, and `compute_attribution()`.
+- `test_attribution.py`: Pytest test suite.
+- `SPEC.md`: Versioned method note (v0.1.0).
+- `requirements.txt`: Dependencies.
 
-Each paper lives in its own subdirectory:
+## Usage
+
+```python
+from attribution import Contribution, compute_attribution
+
+# Create contributions
+root = Contribution("Original idea")
+child = Contribution("Extension", parents=[root])
+
+# Compute attribution
+scores = compute_attribution([root, child])
+print(scores)
+# Output: {root_hash: 2.0, child_hash: 1.0}
 ```
-papers/
-├── shared/             # cover styles, lstlang.tex, paperkit
-│   ├── zoocover.sty
-│   └── lstlang.tex
-├── <paper-slug>/
-│   ├── <paper-slug>.tex          # main file (\input's sections)
-│   ├── <paper-slug>.pdf          # compiled output
-│   └── sections/                 # modular sections
-│       ├── 01-intro.tex
-│       ├── 02-architecture.tex
-│       ├── 03-protocol.tex
-│       ├── ...
-│       └── 99-bibliography.tex
-└── INDEX.md                      # auto-generated catalogue
-```
 
-## Building
+## Testing
 
 ```bash
-cd <paper-slug>
-TEXINPUTS=".:..:" latexmk -pdf <paper-slug>.tex
+pip install -r requirements.txt
+pytest test_attribution.py -v
 ```
 
-Or build all:
-```bash
-make all
-```
+## License
 
-## Index
-
-See [INDEX.md](INDEX.md) for full catalogue of papers.
-
-## Conventions
-
-1. **One paper, one directory**. No top-level .tex files.
-2. **Modular sections**. Main .tex \input's `sections/NN-name.tex` files for easy editing.
-3. **Shared cover**. All papers use `\usepackage{shared/zoocover}` and `\zoocoverpage`.
-4. **Shared lstlang**. All papers use `\input{shared/lstlang}` after `\usepackage{listings}`.
-5. **No AI slop**. Technical, dense, citation-supported.
-6. **One paper per concept**. Updates over time via versioning, not duplication.
+Apache-2.0
